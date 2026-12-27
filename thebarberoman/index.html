@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Barber — دورك واضح | معاينة RATM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#14110d;color:#f5efe4}
+.wrap{max-width:520px;margin:auto;padding:0 16px 36px}
+.hero{margin:0 -16px;position:relative}.hero img{width:100%;height:300px;object-fit:cover;display:block;filter:brightness(.72)}
+.hero .over{position:absolute;inset:auto 18px 16px}.badge{display:inline-block;background:#c9a24b;color:#17130c;font-weight:800;border-radius:999px;padding:5px 12px;font-size:13px}
+h1{margin:8px 0 2px;font-size:34px;letter-spacing:.5px}.sub{opacity:.92;font-size:15px}
+.card{background:#211c15;border:1px solid #3a3226;border-radius:18px;padding:16px;margin-top:14px}
+h2{margin:0 0 8px;font-size:20px}.muted{color:#cfc4ae;font-size:14px;line-height:1.7}
+.rule{display:flex;gap:10px;background:#2b2418;border-right:4px solid #c9a24b;border-radius:12px;padding:12px;line-height:1.7;font-size:14px}
+label{display:block;font-weight:700;margin:14px 0 6px}select,input{width:100%;padding:13px;border-radius:12px;border:1px solid #554a37;background:#17130e;color:#fff;font-size:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{padding:13px;border-radius:12px;border:1px solid #554a37;background:#17130e;color:#f5efe4;font-size:15px;font-weight:700;cursor:pointer}
+.seg button.on{background:#c9a24b;color:#17130c;border-color:#c9a24b}
+.cta{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:#c9a24b;color:#17130c;font-size:17px;font-weight:900;cursor:pointer}
+.ghost{width:100%;margin-top:10px;padding:13px;border-radius:14px;background:transparent;color:#f5efe4;border:1px solid #554a37;font-weight:700;cursor:pointer}
+.queue{display:grid;gap:8px;margin-top:10px}.q{display:flex;justify-content:space-between;align-items:center;background:#17130e;border:1px solid #3a3226;border-radius:12px;padding:11px 12px}
+.q b{font-size:15px}.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:#3a3226}.tag.book{background:#c9a24b;color:#17130c;font-weight:800}
+.ticket{display:none;text-align:center;background:#f5efe4;color:#17130c;border-radius:18px;padding:18px;margin-top:14px}
+.ticket .code{font-size:42px;font-weight:900;letter-spacing:2px}.ticket p{margin:6px 0;line-height:1.7}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:8px}.svc{background:#17130e;border:1px solid #3a3226;border-radius:12px;padding:12px}.svc b{display:block}.svc span{color:#c9a24b;font-weight:800}
+a{color:#e8c877}.foot{font-size:12px;color:#a99c83;line-height:1.8;margin-top:16px;text-align:center}
+.staff{display:grid;grid-template-columns:1fr 1fr;gap:8px}.staff button{padding:12px;border-radius:12px;border:1px solid #554a37;background:#17130e;color:#fff;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body><div class="wrap">
+<div class="hero">
+<img src="https://cdn.top-rated.online/places/ChIJDWZeIBD_kT4RTG5A93sdXrY/f1a1150c98382a25857b95b9acf569c5fee2135146bebd1797492cc1d14d0e9a.webp" alt="The Barber Al Khuwair interior">
+<div class="over"><span class="badge">معاينة حل — ليست صفحة رسمية</span><h1>THE BARBER</h1><div class="sub">الخوير، مسقط • دورك واضح قبل ما توصل</div></div>
+</div>
+
+<div class="card">
+<h2>ما عاد تنتظر بدون ما تعرف دورك</h2>
+<p class="muted">اختر نوع وصولك وخدمتك، وخذ رقم دور ووقت انتظار تقديري. القاعدة معلنة من البداية، بدون مفاجآت عند الكرسي.</p>
+<div class="rule"><div>📌</div><div><b>قاعدة الأولوية:</b> الحجز المؤكد يدخل في وقته. الدخول المباشر يأخذ أول كرسي متاح بعد الحجوزات القائمة، ورقمك ووقتك التقديري يظهران لك فورًا.</div></div>
+</div>
+
+<div class="card">
+<h2>الدور الآن <span class="tag">بيانات تجريبية للمعاينة</span></h2>
+<div class="queue" id="queue"></div>
+<p class="muted" id="waitLine"></p>
+<div class="staff">
+<button onclick="advance()">👨‍💼 الموظف: التالي</button>
+<button onclick="resetDemo()">↺ إعادة المعاينة</button>
+</div>
+</div>
+
+<div class="card">
+<h2>خذ دورك</h2>
+<label>كيف واصل؟</label>
+<div class="seg">
+<button id="btnWalk" class="on" onclick="setType('walk')">🚶 دخول مباشر</button>
+<button id="btnBook" onclick="setType('book')">📅 عندي حجز</button>
+</div>
+<label>الخدمة والسعر المعلن</label>
+<select id="service">
+<option value="Hair Cut and Style|30|4">قص وتصفيف — 30 دقيقة — 4 ر.ع</option>
+<option value="Beard Shave|15|2">حلاقة لحية — 15 دقيقة — 2 ر.ع</option>
+<option value="Beard Dye|30|2">صبغة لحية — 30 دقيقة — 2 ر.ع</option>
+<option value="Blade Hair Cut|5|2">قص بالموس — 5 دقائق — 2 ر.ع</option>
+<option value="Summer Package|105|20">باقة الصيف — ساعة و45 دقيقة — 20 ر.ع</option>
+<option value="Groom Package|150|36">باقة العريس — ساعتان ونصف — 36 ر.ع</option>
+</select>
+<label>الحلاق المفضل</label>
+<select id="barber"><option>أول متاح</option><option>Raj</option><option>Rimon</option></select>
+<label>الاسم الأول (اختياري)</label>
+<input id="name" placeholder="مثال: سالم" maxlength="20">
+<button class="cta" onclick="join()">أعطني رقم الدور</button>
+<div class="ticket" id="ticket"></div>
+<button class="ghost" id="copyBtn" style="display:none" onclick="copySummary()">نسخ ملخص الدور</button>
+</div>
+
+<div class="card">
+<h2>خدمات وأسعار معلنة</h2>
+<div class="services">
+<div class="svc"><b>قص وتصفيف</b><span>4 ر.ع</span> • 30 دقيقة</div>
+<div class="svc"><b>حلاقة لحية</b><span>2 ر.ع</span> • 15 دقيقة</div>
+<div class="svc"><b>صبغة لحية</b><span>2 ر.ع</span> • 30 دقيقة</div>
+<div class="svc"><b>قص بالموس</b><span>2 ر.ع</span> • 5 دقائق</div>
+<div class="svc"><b>باقة الصيف</b><span>20 ر.ع</span> • 1:45</div>
+<div class="svc"><b>باقة العريس</b><span>36 ر.ع</span> • 2:30</div>
+</div>
+<p class="muted">الأسعار والمدد من صفحة الحجز العامة للفرع وقت إعداد المعاينة، وتُثبّت نهائيًا بموافقة المحل قبل الإطلاق.</p>
+</div>
+
+<div class="card">
+<h2>الفرع</h2>
+<p class="muted">شارع الخوير، بوشر، مسقط<br>
+السبت–الخميس: 8:30 صباحًا – 10 مساءً<br>
+الجمعة: 8:30–11:30 صباحًا، و2–10 مساءً<br>
+الهاتف: <a href="tel:+96891714668">+968 9171 4668</a><br>
+الموقع الحالي: <a href="https://www.thebarberoman.com/" target="_blank" rel="noopener">thebarberoman.com</a> •
+الحجز الحالي: <a href="https://www.fresha.com/a/the-barber-al-khuwair-branch-muscat-the-barber-al-khuwair-bibw13jg" target="_blank" rel="noopener">Fresha</a></p>
+</div>
+
+<p class="foot">معاينة أعدّتها RATM لعرض الحل على صاحب المحل. الدور في هذه النسخة تجريبي على هذا الجهاز فقط وغير مرتبط بنظام Fresha أو بكراسي المحل الحقيقية. لا يُرسل أي طلب من هذه الصفحة.</p>
+</div>
+<script>
+let type='walk', seq=8;
+const seed=[
+ {code:'B-14',kind:'book',label:'حجز مؤكد',service:'قص وتصفيف',mins:30},
+ {code:'W-06',kind:'walk',label:'دخول مباشر',service:'حلاقة لحية',mins:15},
+ {code:'B-15',kind:'book',label:'حجز مؤكد',service:'قص وتصفيف',mins:30}
+];
+let queue=JSON.parse(localStorage.getItem('barberQueue')||'null')||[...seed];
+function save(){localStorage.setItem('barberQueue',JSON.stringify(queue))}
+function render(){
+ const q=document.getElementById('queue');
+ q.innerHTML=queue.length?queue.map((x,i)=>`<div class="q"><div><b>${i+1}. ${x.code}</b><div class="muted">${x.service} • ${x.mins} دقيقة</div></div><span class="tag ${x.kind==='book'?'book':''}">${x.label}</span></div>`).join(''):'<p class="muted">لا يوجد انتظار في المعاينة الآن.</p>';
+ const wait=queue.reduce((s,x)=>s+x.mins,0);
+ document.getElementById('waitLine').textContent=queue.length?`الانتظار التقديري لمن يدخل الآن: نحو ${wait} دقيقة إذا عمل كرسي واحد، ويقل مع تعدد الكراسي المتاحة.`:'يمكنك الدخول مباشرة في هذه المعاينة.';
+ save();
+}
+function setType(t){type=t;document.getElementById('btnWalk').classList.toggle('on',t==='walk');document.getElementById('btnBook').classList.toggle('on',t==='book')}
+function join(){
+ const [service,mins,price]=document.getElementById('service').value.split('|');
+ const barber=document.getElementById('barber').value;
+ const name=document.getElementById('name').value.trim();
+ const waitBefore=queue.reduce((s,x)=>s+Number(x.mins),0);
+ const code=(type==='book'?'B-':'W-')+String(seq++).padStart(2,'0');
+ const entry={code,kind:type,label:type==='book'?'حجز مؤكد':'دخول مباشر',service,mins:Number(mins)};
+ queue.push(entry);render();
+ const pos=queue.length;
+ const t=document.getElementById('ticket');t.style.display='block';
+ t.innerHTML=`<div>رقم دورك</div><div class="code">${code}</div>
+ <p>${name?('أهلًا '+name+'، '):''}أنت رقم <b>${pos}</b> في الدور.</p>
+ <p>${service} • ${price} ر.ع • الحلاق: ${barber}</p>
+ <p>الانتظار التقديري: <b>${waitBefore===0?'بدون انتظار':('نحو '+waitBefore+' دقيقة')}</b></p>
+ <p>${type==='book'?'حجزك المؤكد له الأولوية في وقته.':'الحجوزات المؤكدة القائمة تسبق الدخول المباشر، وهذا وقتك التقديري المعلن.'}</p>`;
+ const b=document.getElementById('copyBtn');b.style.display='block';
+ b.dataset.text=`The Barber الخوير — رقم الدور ${code}، المركز ${pos}، ${service} (${price} ر.ع)، الحلاق: ${barber}، الانتظار التقديري: ${waitBefore} دقيقة.`;
+ t.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function advance(){if(queue.length)queue.shift();render()}
+function resetDemo(){queue=[...seed];seq=8;document.getElementById('ticket').style.display='none';document.getElementById('copyBtn').style.display='none';render()}
+async function copySummary(){const b=document.getElementById('copyBtn');try{await navigator.clipboard.writeText(b.dataset.text);b.textContent='تم النسخ ✓'}catch(e){b.textContent=b.dataset.text}}
+render();
+</script>
+</body></html>
