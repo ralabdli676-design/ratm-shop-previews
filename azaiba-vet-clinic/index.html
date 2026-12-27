@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيادة العذيبة البيطرية — موعدك وانتظارك واضحين</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#eef6f5;color:#12312e}
+header{background:linear-gradient(135deg,#0d5c55,#12836f);color:#fff;padding:28px 20px 22px;border-radius:0 0 26px 26px}
+h1{margin:0 0 6px;font-size:26px}.sub{opacity:.92;line-height:1.7;font-size:15px}
+main{max-width:560px;margin:auto;padding:16px 14px 110px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(13,92,85,.08)}
+h2{font-size:18px;margin:0 0 12px}.note{background:#fff7e6;border:1px solid #f2d492;border-radius:12px;padding:12px;line-height:1.7;font-size:14px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+select,input,textarea{width:100%;padding:13px;border:1.5px solid #cfe3e0;border-radius:12px;font-size:16px;background:#fff;color:#12312e}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.quick{background:#e2f4e8;color:#146c2e}.appt{background:#e3ecfd;color:#1d4fa1}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:#0d5c55;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+button.sec{background:#fff;color:#0d5c55;border:1.5px solid #0d5c55;margin-top:10px}
+.err{color:#b3261e;font-weight:700;margin-top:10px;display:none;line-height:1.6}
+#result{display:none}.ref{font-size:30px;font-weight:900;letter-spacing:1px;color:#0d5c55}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #dcebe8;font-size:15px}
+.kv b{text-align:left}.status{font-weight:800;color:#b26a00}
+.staff{display:none}.staff button{width:auto;padding:10px 14px;font-size:14px;margin:4px 2px}
+footer{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #dcebe8;padding:12px 16px;text-align:center;font-size:14px}
+footer a{color:#0d5c55;font-weight:800;text-decoration:none}
+.small{font-size:13px;color:#5b7672;line-height:1.7}
+</style></head><body>
+<header><h1>عيادة العذيبة البيطرية</h1>
+<div class="sub">موعدك وانتظارك واضحين قبل ما توصل<br>العذيبة، شارع 18 نوفمبر — الأحد–الخميس 8ص–7م، الجمعة والسبت 9ص–6م</div></header>
+<main>
+<div class="card"><h2>كيف يشتغل الحجز؟</h2>
+<p><span class="badge quick">خدمة سريعة</span> التطعيم والعناية والفحص البسيط: تختار وقت وصول تقريبي وتشوف دورك.</p>
+<p><span class="badge appt">موعد مؤكد</span> الجراحة والإجراءات الكبيرة والإيواء والسفر: موعد ثابت تؤكده العيادة.</p>
+<div class="note">إذا تأخر دورك، الاستقبال يحدّث الانتظار المتوقع هنا قبل وصولك — والسعر التقديري تؤكده العيادة قبل بدء الخدمة، بلا مفاجآت عند الدفع.</div></div>
+
+<div class="card"><h2>احجز زيارتك</h2>
+<label>الخدمة</label>
+<select id="service">
+<option value="التطعيم" data-type="quick">التطعيم — خدمة سريعة</option>
+<option value="العناية والتجميل" data-type="quick">العناية والتجميل — خدمة سريعة</option>
+<option value="فحص بيطري" data-type="quick">فحص بيطري — خدمة سريعة</option>
+<option value="جراحة بيطرية" data-type="appt">جراحة بيطرية — موعد مؤكد</option>
+<option value="الإيواء" data-type="appt">الإيواء — موعد مؤكد</option>
+<option value="تصدير واستيراد الحيوانات" data-type="appt">تصدير واستيراد الحيوانات — موعد مؤكد</option>
+</select>
+<div class="row"><div><label>اسم الحيوان</label><input id="pet" placeholder="مثال: لولو"></div>
+<div><label>النوع</label><select id="kind"><option>قط</option><option>كلب</option><option>أخرى</option></select></div></div>
+<div class="row"><div><label>اليوم</label><input type="date" id="date"></div>
+<div><label>الوقت</label><input type="time" id="time" value="10:00"></div></div>
+<label>ملاحظة للعيادة (اختياري)</label><textarea id="note" rows="2" placeholder="أي شيء تريد العيادة تعرفه قبل وصولك"></textarea>
+<div class="err" id="err"></div>
+<p><button id="book">تأكيد طلب الحجز</button></p>
+<p class="small">هذه معاينة تجريبية: الحجز لا يُرسل تلقائيًا للعيادة، وتؤكده العيادة هاتفيًا. للطوارئ بعد الدوام: ‎+968 7707 0073‎</p></div>
+
+<div class="card" id="result"><h2>طلبك جاهز</h2>
+<div class="ref" id="ref"></div>
+<div class="kv"><span>الخدمة</span><b id="rService"></b></div>
+<div class="kv"><span>النوع</span><b id="rType"></b></div>
+<div class="kv"><span>الحيوان</span><b id="rPet"></b></div>
+<div class="kv"><span>الموعد</span><b id="rWhen"></b></div>
+<div class="kv"><span>الانتظار المتوقع</span><b id="rWait">يُحدَّث من الاستقبال</b></div>
+<div class="kv"><span>السعر التقديري</span><b id="rPrice">بانتظار تأكيد العيادة قبل البدء</b></div>
+<div class="kv"><span>الحالة</span><b class="status" id="rStatus">بانتظار تأكيد العيادة</b></div>
+<button class="sec" id="copy">نسخ ملخص الحجز</button>
+<a href="tel:+96891250400"><button class="sec">اتصال بالعيادة ‎9125 0400‎</button></a></div>
+
+<div class="card staff" id="staff"><h2>وضع الاستقبال (تجريبي)</h2>
+<button data-wait="بدون انتظار — دورك الآن">بدون انتظار</button>
+<button data-wait="نحو 15 دقيقة">تأخير 15د</button>
+<button data-wait="نحو 30 دقيقة">تأخير 30د</button>
+<button data-wait="نحو 45 دقيقة">تأخير 45د</button>
+<div class="row"><input id="price" placeholder="السعر التقديري ر.ع"><button id="setPrice">اعتماد السعر</button></div>
+<button id="confirm">تأكيد الموعد</button></div>
+<p class="small" style="text-align:center"><a href="#" id="staffToggle">وضع الاستقبال</a></p>
+</main>
+<footer>عيادة العذيبة البيطرية · <a href="tel:+96891250400">‎+968 9125 0400‎</a> · طوارئ <a href="tel:+96877070073">‎+968 7707 0073‎</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date();$('date').value=today.toISOString().slice(0,10);$('date').min=$('date').value;
+function hours(d){const day=d.getDay();return (day===5||day===6)?[9,18]:[8,19]}
+$('book').onclick=()=>{
+ const pet=$('pet').value.trim(),err=$('err');
+ const d=new Date($('date').value+'T'+$('time').value);
+ const [open,close]=hours(d),h=d.getHours()+d.getMinutes()/60;
+ let msg='';
+ if(!pet)msg='اكتب اسم الحيوان عشان نكمل الحجز.';
+ else if(isNaN(d))msg='اختر يومًا ووقتًا صحيحين.';
+ else if(h<open||h>=close)msg='الوقت خارج دوام العيادة: الأحد–الخميس 8ص–7م، الجمعة والسبت 9ص–6م.';
+ err.textContent=msg;err.style.display=msg?'block':'none';if(msg)return;
+ const opt=$('service').selectedOptions[0],quick=opt.dataset.type==='quick';
+ $('ref').textContent='AV-'+Math.floor(100+Math.random()*900);
+ $('rService').textContent=opt.value;
+ $('rType').textContent=quick?'خدمة سريعة — وصول تقريبي ودور واضح':'موعد مؤكد من العيادة';
+ $('rPet').textContent=pet+' ('+$('kind').value+')';
+ $('rWhen').textContent=$('date').value+' — '+$('time').value;
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+};
+$('copy').onclick=async()=>{
+ const t='حجز عيادة العذيبة البيطرية '+$('ref').textContent+'\n'+$('rService').textContent+' — '+$('rPet').textContent+'\nالموعد: '+$('rWhen').textContent+'\nالحالة: '+$('rStatus').textContent;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='تم النسخ ✓'}catch(e){$('copy').textContent=t}
+};
+$('staffToggle').onclick=e=>{e.preventDefault();const s=$('staff');s.style.display=s.style.display==='block'?'none':'block'};
+document.querySelectorAll('[data-wait]').forEach(b=>b.onclick=()=>{$('rWait').textContent=b.dataset.wait});
+$('setPrice').onclick=()=>{const p=parseFloat($('price').value);if(p>0)$('rPrice').textContent=p.toFixed(3)+' ر.ع (مؤكد قبل البدء)'};
+$('confirm').onclick=()=>{$('rStatus').textContent='مؤكد من العيادة ✓';$('rStatus').style.color='#146c2e'};
+</script></body></html>
