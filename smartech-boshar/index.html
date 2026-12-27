@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMARTECH بوشر — دورك وسعرك واضحين | معاينة RATM</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial;background:#eef6fb;color:#102a43}main{max-width:480px;margin:auto;padding:18px 16px 40px}
+.hero{background:linear-gradient(135deg,#075e9e,#0aa2c0);color:#fff;border-radius:22px;padding:24px 20px}.brand{font-weight:900;letter-spacing:2px;font-size:28px}.hero h1{margin:8px 0 6px;font-size:26px}.hero p{margin:0;opacity:.92;line-height:1.7}
+.card{background:#fff;border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 4px 18px rgba(16,42,67,.08)}h2{margin:0 0 12px;font-size:19px}
+label{display:block;font-weight:700;margin:12px 0 6px}select,input{width:100%;padding:13px;border:1.5px solid #cbd6e2;border-radius:12px;font-size:16px;background:#fff}
+button{width:100%;padding:15px;border:0;border-radius:13px;background:#075e9e;color:#fff;font-size:17px;font-weight:800;margin-top:16px;cursor:pointer}
+button.alt{background:#e6f2f9;color:#075e9e}.row{display:flex;gap:10px}.row>*{flex:1}
+.queue{display:flex;justify-content:space-between;text-align:center}.queue b{font-size:30px;display:block;color:#075e9e}.queue span{color:#627d98;font-size:13px}
+.note{background:#fff7e6;border:1px solid #f0d48a;border-radius:12px;padding:12px;line-height:1.7}.result{display:none}.big{font-size:34px;font-weight:900;color:#075e9e;text-align:center}
+a.btn{display:block;text-align:center;text-decoration:none;background:#25d366;color:#fff;padding:14px;border-radius:13px;font-weight:800;margin-top:12px}
+small{color:#627d98;line-height:1.7;display:block;margin-top:10px}.staff{border-top:2px dashed #cbd6e2;margin-top:18px;padding-top:14px}
+</style></head><body><main>
+<section class="hero"><div class="brand">SMARTECH</div><h1>دورك وسعرك واضحين قبل ما تبدأ</h1>
+<p>فرع بوشر، مسقط • غسيل خارجي وداخلي وآلي وعناية كاملة بالسيارة</p></section>
+
+<section class="card"><h2>حالة الدور في الفرع الآن</h2>
+<div class="queue"><div><b id="ahead">3</b><span>سيارات قبلك</span></div><div><b id="wait">45</b><span>دقيقة انتظار تقديري</span></div><div><b id="bays">2</b><span>مسارات تعمل</span></div></div>
+<small>الانتظار تقديري ويحدّثه موظف الفرع حسب السيارات الفعلية، فتعرف وقتك قبل ما توقف في الصف.</small></section>
+
+<section class="card"><h2>خذ رقم دورك</h2>
+<label>الخدمة</label><select id="service">
+<option value="غسيل خارجي" data-min="15">غسيل خارجي</option>
+<option value="غسيل خارجي + تنظيف داخلي" data-min="30" selected>غسيل خارجي + تنظيف داخلي</option>
+<option value="غسيل آلي" data-min="10">غسيل آلي</option>
+<option value="غسيل كامل + أسفل السيارة" data-min="40">غسيل كامل + أسفل السيارة</option>
+<option value="عناية وتلميع" data-min="60">عناية وتلميع</option></select>
+<label>نوع السيارة</label><select id="car"><option>صالون</option><option>دفع رباعي / SUV</option><option>بيك أب</option></select>
+<label>اسمك أو رقم لوحتك (اختياري)</label><input id="name" placeholder="مثال: أبو فهد">
+<div class="note" style="margin-top:14px"><b>السعر يثبت قبل البدء:</b> سعر خدمتك من كتالوج الفرع يُكتب لك هنا ويُعتمد قبل غسيل سيارتك، فلا يتغير بعد ما تخلص.</div>
+<label>السعر المعتمد من الفرع (ر.ع) — يعبّيه الموظف عند الوصول</label><input id="price" inputmode="decimal" placeholder="يُعتمد قبل البدء">
+<button onclick="join()">أعطني رقم الدور</button>
+<div class="result" id="result"><div class="big" id="ticket"></div><p id="summary" style="line-height:1.9"></p>
+<a class="btn" id="wa" target="_blank" rel="noopener">إرسال ملخص الدور واتساب</a>
+<button class="alt" onclick="copySum()">نسخ الملخص</button></div>
+<div class="staff"><h2>وضع الموظف</h2><div class="row"><button class="alt" onclick="move(-1)">تقديم الدور</button><button class="alt" onclick="move(1)">إضافة سيارة</button></div>
+<small>الموظف يحدّث عدد السيارات والمسارات، فيتحدث الانتظار عند كل زبون بدل التخمين.</small></div>
+</section>
+<small style="text-align:center">معاينة RATM توضيحية لفرع بوشر • الدور في المعاينة على جهاز واحد • للتواصل: ‎+968 7667 7159‎</small>
+</main><script>
+let ahead=3,bays=2,last="";
+function upd(){document.getElementById('ahead').textContent=ahead;document.getElementById('bays').textContent=bays;
+document.getElementById('wait').textContent=Math.max(0,Math.ceil(ahead/bays)*15)}
+function move(d){ahead=Math.max(0,ahead+d);upd()}
+function join(){const s=document.getElementById('service'),mins=+s.selectedOptions[0].dataset.min;
+const wait=Math.ceil(ahead/bays)*15+mins,price=document.getElementById('price').value.trim();
+const ticket='B-'+String(104+ahead);document.getElementById('ticket').textContent=ticket;
+last=`SMARTECH بوشر — رقم الدور ${ticket}\nالخدمة: ${s.value}\nالسيارة: ${document.getElementById('car').value}\nقبلك: ${ahead} سيارات\nالانتظار والخدمة تقديريًا: ${wait} دقيقة\nالسعر المعتمد قبل البدء: ${price?price+' ر.ع':'يُعتمد من كتالوج الفرع قبل البدء'}`;
+document.getElementById('summary').innerText=last;
+document.getElementById('wa').href='https://wa.me/96877696677?text='+encodeURIComponent(last);
+document.getElementById('result').style.display='block'}
+function copySum(){navigator.clipboard&&navigator.clipboard.writeText(last)}
+upd();
+</script></body></html>
