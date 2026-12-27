@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيادات لافورا — موعدك واضح</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f7f2ea;color:#173b3a;line-height:1.65}
+.wrap{max-width:980px;margin:auto;padding:18px}
+.hero{background:linear-gradient(135deg,#0d3b3a,#17615d);color:#fff;border-radius:26px;padding:30px 24px;box-shadow:0 18px 45px rgba(13,59,58,.22)}
+.eyebrow{color:#e8c98a;font-weight:700;letter-spacing:.2px}.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:8px 0}.hero p{max-width:720px;color:#eef7f4;margin:8px 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:14px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:18px}@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:12px}.hero{padding:24px 18px}}
+.card{background:#fff;border:1px solid #e7ddcd;border-radius:22px;padding:22px;box-shadow:0 10px 28px rgba(80,60,30,.08)}
+.card h2{margin:0 0 6px;font-size:24px}.sub{color:#63706d;margin:0 0 16px}
+label{display:block;font-weight:700;margin:14px 0 6px}select,input,textarea{width:100%;padding:13px 14px;border:1.5px solid #cfd8d3;border-radius:13px;font:inherit;background:#fff;color:#173b3a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+button,.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.primary{background:#0d5c57;color:#fff;width:100%;margin-top:18px}.gold{background:#c99b4a;color:#fff}.ghost{background:#eef4f2;color:#0d5c57}.danger{background:#fbeae8;color:#9b2c24}
+.note{background:#fff8e9;border:1px solid #ecd9ae;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:14px}
+.status{border-radius:18px;padding:18px;background:#f2f7f5;border:1.5px dashed #9db8b1;min-height:150px}
+.badge{display:inline-block;padding:4px 11px;border-radius:999px;background:#f3d9a4;color:#6b4a12;font-weight:800;font-size:13px}
+.badge.ok{background:#d7efdf;color:#17633a}.badge.bad{background:#f8d7d2;color:#8c2b21}.badge.change{background:#ffe4b8;color:#7a4a00}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:14px 0}.kv dt{color:#63706d}.kv dd{margin:0;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.actions button,.actions .btn{flex:1;min-width:140px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.rule{background:#fff;border-top:4px solid #c99b4a;border-radius:16px;padding:16px}.rule b{display:block;margin-bottom:4px}
+.staff{margin-top:18px}.staff .actions button{min-width:120px}
+footer{color:#63706d;text-align:center;padding:24px 8px;font-size:14px}
+:focus-visible{outline:3px solid #c99b4a;outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">عيادات لافورا · Lavora Clinic · مسقط</div>
+<h1>موعدك واضح،<br>من الطلب إلى التأكيد</h1>
+<p>اختر الخدمة والأخصائي أو الأخصائية المفضلة والوقت المناسب. لا يصبح الموعد مؤكدًا إلا عندما تؤكده العيادة صراحة، وأي تغيير أو إلغاء يصلك كإشعار واضح — لا تغيير صامت.</p>
+<div class="meta">
+<span class="pill">شارع 18 نوفمبر، شارع المعرفة، بوشر</span>
+<span class="pill">السبت–الخميس 9 صباحًا–10 مساءً</span>
+<span class="pill">الجمعة مغلق</span>
+<span class="pill" dir="ltr">+968 7111 5617</span>
+</div>
+</section>
+
+<div class="grid">
+<section class="card" aria-labelledby="req">
+<h2 id="req">اطلب موعدك</h2>
+<p class="sub">طلبك يحفظ تفضيلك كما كتبته. التأكيد النهائي من العيادة.</p>
+<form id="form">
+<label for="service">الخدمة</label>
+<select id="service" required>
+<option value="">اختر الخدمة</option>
+<option>إزالة الشعر بالليزر للنساء</option>
+<option>إزالة الشعر بالليزر للرجال</option>
+<option>علاجات الليزر الطبية للبشرة</option>
+<option>تقشير كيميائي</option>
+<option>تجديد وشد البشرة</option>
+<option>علاج الندبات وعلامات التمدد</option>
+<option>علاجات الأوعية الدموية</option>
+<option>استشارة جلدية وتجميلية</option>
+</select>
+<label for="specialist">الأخصائي / الأخصائية المفضلة</label>
+<select id="specialist" required>
+<option value="">اختر التفضيل</option>
+<option>لا تفضيل — أول موعد مناسب</option>
+<option>د. ندى — جلدية وتجميل</option>
+<option>د. حسين — جلدية وتجميل وليزر</option>
+<option>د. أماني — جلدية وتجميل</option>
+<option>أخصائية ليزر محددة (اكتب اسمها في الملاحظة)</option>
+</select>
+<div class="row">
+<div><label for="date">اليوم</label><input id="date" type="date" required></div>
+<div><label for="time">الوقت المفضل</label>
+<select id="time" required>
+<option value="">اختر الوقت</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option>
+</select></div>
+</div>
+<label for="note">ملاحظة للعيادة (اختياري)</label>
+<textarea id="note" rows="2" placeholder="مثال: أفضّل أخصائية الليزر نفسها في الجلسة السابقة"></textarea>
+<button class="primary" type="submit">إرسال طلب الموعد</button>
+<div class="note">هذه معاينة تجريبية على جهازك فقط، وليست حجزًا فعليًا ولا مرتبطة بنظام العيادة. لا أسعار هنا؛ السعر والملاءمة الطبية تؤكدهما العيادة.</div>
+</form>
+</section>
+
+<section class="card" aria-labelledby="st">
+<h2 id="st">حالة موعدك</h2>
+<p class="sub">سترى هنا الفرق بين «طلب مستلم» و«موعد مؤكد».</p>
+<div class="status" id="status" aria-live="polite">
+<span class="badge">لا طلب بعد</span>
+<p>املأ النموذج وستظهر حالة طلبك هنا برقم مرجعي وكل تفاصيله.</p>
+</div>
+<div class="actions">
+<a class="btn gold" id="wa" href="https://wa.me/96871115617" target="_blank" rel="noopener">مراسلة العيادة واتساب</a>
+<a class="btn ghost" href="tel:+96871115617">اتصال بالعيادة</a>
+<a class="btn ghost" href="https://www.lavoraclinic.om/" target="_blank" rel="noopener">موقع العيادة</a>
+</div>
+</section>
+</div>
+
+<section class="rules" aria-label="قواعد وضوح الموعد">
+<div class="rule"><b>1 · تفضيلك محفوظ</b>الخدمة والأخصائي المفضل يظهران في الطلب كما اخترتهما، ولا يُستبدلان دون موافقتك.</div>
+<div class="rule"><b>2 · التأكيد صريح</b>«بانتظار التأكيد» لا تعني موعدًا مؤكدًا. التأكيد يظهر بحالة واضحة ورقم مرجعي.</div>
+<div class="rule"><b>3 · التغيير بإشعار</b>أي تأجيل أو إلغاء أو تأخير متوقع يظهر هنا مع سببه، وتقبل التغيير أو ترفضه بنفسك.</div>
+</section>
+
+<section class="card staff" aria-labelledby="staff">
+<h2 id="staff">لوحة الاستقبال — وضع تجريبي</h2>
+<p class="sub">هكذا تدير العيادة الطلب نفسه: تأكيد، أو اقتراح تغيير ينتظر موافقة العميل، أو إلغاء مع إشعار وسبب. جرّبها بعد إرسال طلب.</p>
+<div class="actions">
+<button class="gold" id="confirmBtn" type="button">تأكيد الموعد</button>
+<button class="ghost" id="changeBtn" type="button">اقتراح وقت بديل</button>
+<button class="ghost" id="delayBtn" type="button">إشعار تأخير 20 دقيقة</button>
+<button class="danger" id="cancelBtn" type="button">إلغاء مع إشعار</button>
+</div>
+<div class="note">في النسخة التشغيلية تُربط اللوحة بحساب العيادة وقناة إشعاراتها الرسمية، ويُضبط جدول كل أخصائي ومدة كل خدمة ببيانات العيادة المؤكدة.</div>
+</section>
+<footer>معاينة إضافة مواعيد لعيادات لافورا · RATM — ليست حجزًا طبيًا فعليًا</footer>
+</main>
+<script>
+let req=null,seq=104;
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ if(!req)return;
+ const map={pending:['بانتظار تأكيد العيادة','badge'],confirmed:['موعد مؤكد','badge ok'],change:['تغيير مقترح — بانتظار موافقتك','badge change'],cancelled:['ملغي — وصلك إشعار الإلغاء','badge bad']};
+ const [label,cls]=map[req.state];
+ let extra='';
+ if(req.state==='change')extra=`<div class="note">تقترح العيادة نقل موعدك إلى <b>${esc(req.alt)}</b> مع بقاء الخدمة والأخصائي كما هما. لن يتغير موعدك إلا إذا وافقت.</div><div class="actions"><button class="gold" onclick="acceptChange()">أوافق على الوقت البديل</button><button class="ghost" onclick="rejectChange()">أرفض وأبقى على طلبي</button></div>`;
+ if(req.state==='cancelled')extra=`<div class="note">سبب الإلغاء من العيادة: <b>${esc(req.reason)}</b>. يمكنك طلب موعد جديد أو مراسلة العيادة واتساب.</div>`;
+ if(req.delay)extra+=`<div class="note">تنبيه انتظار: تتوقع العيادة تأخيرًا نحو <b>${req.delay} دقيقة</b> عن وقت موعدك. حدّثنا الحالة بدل أن تنتظر دون خبر.</div>`;
+ $('status').innerHTML=`<span class="${cls}">${label}</span>
+ <dl class="kv"><dt>الرقم المرجعي</dt><dd dir="ltr">${req.code}</dd><dt>الخدمة</dt><dd>${esc(req.service)}</dd><dt>التفضيل</dt><dd>${esc(req.specialist)}</dd><dt>الموعد المطلوب</dt><dd>${esc(req.date)} · ${esc(req.time)}</dd>${req.note?`<dt>ملاحظتك</dt><dd>${esc(req.note)}</dd>`:''}</dl>${extra}`;
+ const text=`مرحبًا عيادات لافورا، طلب موعد ${req.code}: ${req.service}، التفضيل: ${req.specialist}، ${req.date} الساعة ${req.time}. الحالة في المعاينة: ${label}.`;
+ $('wa').href='https://wa.me/96871115617?text='+encodeURIComponent(text);
+}
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=new Date($('date').value+'T12:00:00');
+ if(d.getDay()===5){alert('العيادة مغلقة يوم الجمعة. اختر يومًا من السبت إلى الخميس.');return;}
+ req={code:'LV-'+(++seq),service:$('service').value,specialist:$('specialist').value,date:$('date').value,time:$('time').value,note:$('note').value.trim(),state:'pending',delay:0,alt:'',reason:''};
+ render();$('status').scrollIntoView({behavior:'smooth',block:'center'});
+});
+function need(){if(!req){alert('أرسل طلب موعد أولًا من النموذج.');return false}return true}
+$('confirmBtn').onclick=()=>{if(need()){req.state='confirmed';render()}};
+$('changeBtn').onclick=()=>{if(need()){req.state='change';req.alt=req.date+' · '+(req.time==='21:00'?'20:00':'21:00');render()}};
+$('delayBtn').onclick=()=>{if(need()){req.delay=20;if(req.state==='pending')req.state='confirmed';render()}};
+$('cancelBtn').onclick=()=>{if(need()){req.state='cancelled';req.reason='تعذر تنفيذ الموعد في وقته، وسيتواصل الاستقبال لاقتراح بديل';render()}};
+function acceptChange(){const p=req.alt.split(' · ');req.date=p[0];req.time=p[1];req.state='confirmed';render()}
+function rejectChange(){req.state='pending';req.alt='';render()}
+</script>
+</body>
+</html>
