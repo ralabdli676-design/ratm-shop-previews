@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سمكمك — طلبك ووقته واضح</title>
+<style>
+:root{--sea:#073b4c;--sea2:#0b5563;--teal:#118ab2;--sand:#f4e9d8;--cream:#fffaf1;--ink:#17323b;--mut:#5c737b;--gold:#e9a13b;--ok:#1b8a5a;--line:#e3d8c4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 110px}
+.hero{margin:0 -16px;padding:26px 20px 20px;background:linear-gradient(160deg,var(--sea),var(--sea2) 60%,var(--teal));color:#fff;border-radius:0 0 26px 26px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;font-size:13px}
+h1{margin:10px 0 4px;font-size:34px} .sub{opacity:.92;line-height:1.7;margin:0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.meta span{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 10px;font-size:13px}
+h2{font-size:20px;margin:26px 0 6px}.hint{color:var(--mut);line-height:1.7;margin:0 0 12px;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(7,59,76,.05)}
+.promise{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.promise div{background:var(--sand);border-radius:14px;padding:12px 6px;font-size:13px;line-height:1.6}
+.promise b{display:block;font-size:15px;color:var(--sea)}
+.seg{display:flex;background:#eef3f4;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;padding:11px;border-radius:11px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--sea);color:#fff}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item .n{flex:1}.item .n b{display:block}.item .n small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:8px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--teal);background:#fff;color:var(--sea2);font-size:18px;cursor:pointer}
+.qty output{min-width:20px;text-align:center;font-weight:800}
+label{display:block;font-weight:700;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;background:#fff7e8;border:1px solid #f0dcb4;border-radius:14px;padding:12px;line-height:1.7}
+.check input{width:20px;height:20px;margin-top:3px}
+.cta{position:fixed;bottom:0;right:0;left:0;background:rgba(255,250,241,.96);border-top:1px solid var(--line);padding:12px 16px}
+.cta .in{max-width:480px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.cta .sum{flex:1;font-size:14px;line-height:1.5}.cta .sum b{color:var(--sea)}
+.cta button{background:var(--gold);border:0;color:#3a2403;font:inherit;font-weight:800;padding:14px 20px;border-radius:14px;cursor:pointer}
+.ticket{border:2px dashed var(--teal);background:#f2fbfd}
+.tnum{font-size:40px;font-weight:900;color:var(--sea);text-align:center}
+.steps{display:flex;justify-content:space-between;margin:16px 0 4px;text-align:center;font-size:12px;color:var(--mut)}
+.steps div{flex:1}.steps i{display:block;width:16px;height:16px;margin:0 auto 5px;border-radius:50%;background:#d7e3e6}
+.steps div.done{color:var(--ok);font-weight:700}.steps div.done i{background:var(--ok)}
+.btn{display:block;text-align:center;background:var(--sea);color:#fff;text-decoration:none;padding:13px;border-radius:13px;font-weight:800;margin-top:10px;border:0;width:100%;font:inherit;cursor:pointer}
+.btn.alt{background:#fff;color:var(--sea);border:1px solid var(--sea)}
+.staff{border-color:#cfe0e5}.staff .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
+.staff button{background:var(--teal);color:#fff;border:0;border-radius:9px;padding:7px 12px;font:inherit;cursor:pointer}
+.note{font-size:13px;color:var(--mut);line-height:1.8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">معاينة حل — ليست صفحة رسمية بعد</span>
+    <h1>سمكمك 🐟</h1>
+    <p class="sub">سمك طازج من صيد اليوم، تختاره ويُطهى على ذوقك. والحين: <b>طلبك ووقت تجهيزه واضح من قبل ما تطلب</b> — لا انتظار بلا خبر، ولا طلب يسبق طلبك بدون ما تعرف.</p>
+    <div class="meta"><span>📍 الخوير، قرب جامع محمد الأمين</span><span>🕚 يوميًا حتى 11:20 مساءً</span><span>📞 94956026</span></div>
+  </header>
+
+  <h2>كيف نحل الانتظار؟</h2>
+  <div class="promise">
+    <div><b>رقم طلب</b>دورك محفوظ بترتيب وصوله</div>
+    <div><b>وقت معلن</b>تقدير تجهيز قبل التأكيد</div>
+    <div><b>حالة حية</b>استُلم ← يُطهى ← جاهز</div>
+  </div>
+  <p class="hint">إذا كان المطبخ مضغوطًا أو عندهم حجوزات مسبقة، يظهر لك الوقت الحقيقي المتوقع قبل ما تأكد — وتقرر بنفسك تنتظر أو تأجل.</p>
+
+  <h2>اطلب</h2>
+  <div class="card">
+    <div class="seg" id="mode">
+      <button type="button" data-m="داخل المطعم" class="on">داخل المطعم</button>
+      <button type="button" data-m="استلام">استلام</button>
+    </div>
+    <div id="menu"></div>
+    <p class="note">السمك الطازج يُسعَّر حسب الوزن عند الاختيار من العرض، وباقي الأسعار يؤكدها المطعم عند الطلب — ما حطينا أسعار من عندنا.</p>
+    <label for="load">ضغط المطبخ الآن (يحدّثه الموظف)</label>
+    <select id="load">
+      <option value="0">هادئ — لا طلبات قبلك</option>
+      <option value="15" selected>متوسط — طلبات قليلة قبلك</option>
+      <option value="35">مضغوط — حجوزات وطلبات كثيرة</option>
+    </select>
+    <label for="name">الاسم أو رقم الطاولة</label>
+    <input type="text" id="name" placeholder="مثال: أبو سالم / طاولة 4">
+    <div style="height:12px"></div>
+    <label class="check"><input type="checkbox" id="drinks"><span><b>تأكيد المشروبات:</b> أضفت مشروباتي للطلب أو لا أحتاجها — عشان ما تُنسى مع الطلب.</span></label>
+  </div>
+
+  <div class="card ticket" id="ticket" hidden>
+    <div class="tnum" id="tnum">S-101</div>
+    <p style="text-align:center;margin:4px 0" id="tsum"></p>
+    <p style="text-align:center;margin:4px 0"><b id="teta"></b></p>
+    <div class="steps" id="steps">
+      <div class="done"><i></i>استُلم</div><div><i></i>يُطهى</div><div><i></i>جاهز</div>
+    </div>
+    <button class="btn alt" id="copy" type="button">نسخ ملخص الطلب</button>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener">إرسال الملخص للمطعم واتساب</a>
+    <p class="note">المعاينة على جهاز واحد؛ التشغيل الحقيقي يربط الطلبات بشاشة المطبخ بحيث تتقدم الحالة عند الموظف وتظهر لك مباشرة.</p>
+  </div>
+
+  <h2>وضع الموظف</h2>
+  <div class="card staff" id="staff"><p class="note" style="margin:0">طلبات اليوم تظهر هنا بترتيب وصولها، وتقديم الحالة خطوة واحدة. لا طلب يتجاوز اللي قبله إلا بحجز مسبق معلن.</p><div id="queue"></div></div>
+
+  <p class="note">أطباق مذكورة علنًا للمطعم: لوبستر ثرميدور، روبيان مشوي، سمك مشوي وكنعد، بلح البحر المشوي، ملوخية بالروبيان، طحينة، سمك مقلي. الساعات والهاتف والموقع من قائمة المطعم العامة، وتُؤكَّد معه قبل الإطلاق.</p>
+</div>
+
+<div class="cta"><div class="in">
+  <div class="sum" id="sum">اختر أطباقك</div>
+  <button id="order" type="button">أكد الطلب</button>
+</div></div>
+
+<script>
+const MENU=[
+ {n:"سمك مشوي (حسب الوزن)",d:"تختار السمكة وطريقة الطهي",min:25},
+ {n:"روبيان مشوي",d:"من أطباق المطعم المعروفة",min:18},
+ {n:"لوبستر ثرميدور",d:"يُطهى في الفرن",min:30},
+ {n:"بلح البحر المشوي",d:"",min:15},
+ {n:"سمك مقلي",d:"",min:20},
+ {n:"ملوخية بالروبيان",d:"",min:15},
+ {n:"طحينة وخبز",d:"بداية خفيفة",min:5},
+];
+let mode="داخل المطعم", qty=MENU.map(()=>0), tickets=JSON.parse(localStorage.getItem("smk")||"[]"), seq=100+tickets.length;
+const $=id=>document.getElementById(id);
+$("menu").innerHTML=MENU.map((m,i)=>`<div class="item"><div class="n"><b>${m.n}</b><small>${m.d}</small></div>
+<div class="qty"><button type="button" data-i="${i}" data-d="-1">−</button><output id="q${i}">0</output><button type="button" data-i="${i}" data-d="1">+</button></div></div>`).join("");
+function eta(){const items=qty.reduce((a,b)=>a+b,0);if(!items)return 0;
+ const cook=Math.max(...MENU.map((m,i)=>qty[i]?m.min:0))+Math.max(0,items-1)*4;
+ return cook+ +$("load").value;}
+function render(){qty.forEach((q,i)=>$("q"+i).textContent=q);
+ const items=qty.reduce((a,b)=>a+b,0);
+ $("sum").innerHTML=items?`<b>${items}</b> صنف — تجهيز تقديري <b>${eta()}–${eta()+10} دقيقة</b>`:"اختر أطباقك";}
+document.querySelectorAll(".qty button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;qty[i]=Math.max(0,Math.min(9,qty[i]+ +b.dataset.d));render();});
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x===b));});
+$("load").onchange=render;
+function save(){localStorage.setItem("smk",JSON.stringify(tickets));}
+function drawQueue(){$("queue").innerHTML=tickets.map((t,i)=>`<div class="row"><span><b>${t.no}</b> — ${t.who} (${t.items} صنف)</span>
+<span>${["استُلم","يُطهى","جاهز"][t.st]} ${t.st<2?`<button type="button" data-adv="${i}">تقديم</button>`:"✓"}</span></div>`).join("");
+ document.querySelectorAll("[data-adv]").forEach(b=>b.onclick=()=>{tickets[+b.dataset.adv].st++;save();drawQueue();syncTicket();});}
+let mine=null;
+function syncTicket(){if(mine==null)return;const t=tickets[mine];if(!t)return;
+ [...$("steps").children].forEach((s,i)=>s.classList.toggle("done",i<=t.st));}
+$("order").onclick=()=>{
+ if(!qty.some(q=>q)){alert("اختر طبقًا واحدًا على الأقل");return;}
+ if(!$("drinks").checked){alert("أكد المشروبات أولًا عشان ما تُنسى");return;}
+ seq++;const no="S-"+seq, items=qty.reduce((a,b)=>a+b,0), e=eta();
+ const lines=MENU.map((m,i)=>qty[i]?`${m.n} ×${qty[i]}`:null).filter(Boolean);
+ const who=$("name").value.trim()||"زبون";
+ tickets.push({no,who,items,st:0});mine=tickets.length-1;save();drawQueue();syncTicket();
+ $("ticket").hidden=false;$("tnum").textContent=no;
+ $("tsum").textContent=`${who} — ${mode}: ${lines.join("، ")}`;
+ $("teta").textContent=`الجاهزية التقديرية: بعد ${e}–${e+10} دقيقة من التأكيد`;
+ const msg=`طلب ${no} (${mode}) — ${who}\n${lines.join("\n")}\nالوقت التقديري المعروض: ${e}–${e+10} دقيقة`;
+ $("wa").href="https://wa.me/96894956026?text="+encodeURIComponent(msg);
+ $("copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(msg);
+ $("ticket").scrollIntoView({behavior:"smooth"});};
+render();drawQueue();
+</script>
+</body>
+</html>
