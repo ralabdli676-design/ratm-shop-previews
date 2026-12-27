@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الفيروز للنظارات | نموذج تجريبي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f7f3ec;color:#17323a}
+header{background:linear-gradient(135deg,#0d3b46,#14707e);color:#fff;padding:34px 20px;text-align:center}
+h1{margin:0 0 6px;font-size:32px}.sub{color:#d8f0ee}main{max-width:960px;margin:auto;padding:18px}
+.card{background:#fff;border:1px solid #e3d9c8;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.chip{border:1px solid #cfe3e1;background:#f2faf9;border-radius:14px;padding:16px;text-align:center;font-weight:700}
+.btn{display:inline-block;background:#14707e;color:#fff;text-decoration:none;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;margin:4px}
+.btn.gold{background:#b98a2f}.muted{color:#68777c;font-size:14px;line-height:1.8}
+label{display:block;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #ccd6d8;border-radius:10px;font:inherit}
+#result{font-size:22px;font-weight:900;color:#0d5c68}
+#stage{position:relative;background:#e9f2f1;border-radius:16px;min-height:320px;overflow:hidden;display:grid;place-items:center}
+#photo{max-width:100%;max-height:460px;display:none}
+#frame{position:absolute;width:260px;cursor:grab;touch-action:none;filter:drop-shadow(0 4px 8px #0005)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+footer{text-align:center;color:#68777c;padding:24px;font-size:13px}
+</style></head><body>
+<header><h1>الفيروز للنظارات</h1><div class="sub">ALFAIRUZ OPTICALS · Luxury Eyewear | Precision Vision</div>
+<p>رؤية أوضح • أناقة أعلى</p>
+<a class="btn gold" href="https://wa.me/96877161221">واتساب فرع بوشر</a>
+<a class="btn" href="https://maps.app.goo.gl/fGcLU8qYTgvz7ma39">موقع الفرع</a></header>
+<main>
+<section class="card"><h2>وين الفرع؟</h2><p><strong>بوشر – شارع الكليات، سلطنة عُمان</strong></p>
+<p class="muted">كل معلومات التواصل والموقع في صفحة واحدة، بدل البحث بين المنشورات والتعليقات.</p></section>
+
+<section class="card"><h2>تشكيلة من حساب المتجر</h2><div class="grid">
+<div class="chip">نظارات شمسية فاخرة</div><div class="chip">إطارات طبية</div><div class="chip">فحص نظر</div>
+<div class="chip">Gucci</div><div class="chip">Celine</div><div class="chip">Balenciaga</div>
+<div class="chip">Ferragamo</div><div class="chip">Chanel</div><div class="chip">Dior Eyewear</div><div class="chip">BOSS</div>
+</div><p class="muted">أسماء العلامات مأخوذة من منشورات الحساب العامة. التوفر والسعر النهائي يؤكدهما المتجر قبل الطلب.</p></section>
+
+<section class="card"><h2>السعر قبل وبعد الخصم — بوضوح</h2>
+<p class="muted">أداة توضيحية للمتجر: يعرض السعر قبل الخصم ونسبة الخصم والسعر النهائي معًا، حتى تكون المقارنة واضحة للعميل.</p>
+<label>السعر قبل الخصم (ريال عُماني)</label><input id="before" type="number" min="0" step="0.001" placeholder="يُدخله المتجر">
+<label>نسبة الخصم ٪</label><input id="pct" type="number" min="0" max="100" step="0.1" placeholder="مثال: 75">
+<p id="result">السعر النهائي: —</p></section>
+
+<section class="card"><h2>جرّب شكل الإطار على صورتك</h2>
+<p class="muted">ارفع صورة من جوالك وحرّك الإطار التوضيحي وكبّره ودوّره. الصورة تبقى على جهازك ولا تُرفع لأي خادم. الإطار للتوضيح فقط وليس منتجًا حقيقيًا من المتجر، والمقاس والوصفة يحتاجان تأكيد المتجر.</p>
+<input id="upload" type="file" accept="image/*">
+<div id="stage"><span id="hint">اختر صورة للبدء</span><img id="photo" alt="صورتك">
+<svg id="frame" viewBox="0 0 300 90" aria-label="إطار توضيحي"><g fill="none" stroke="#17323a" stroke-width="9"><rect x="12" y="18" width="112" height="58" rx="24"/><rect x="176" y="18" width="112" height="58" rx="24"/><path d="M124 34 Q150 18 176 34"/><path d="M12 30 L0 20M288 30 L300 20"/></g></svg></div>
+<div class="controls"><label>الحجم<input id="scale" type="range" min="120" max="460" value="260"></label>
+<label>التدوير<input id="rot" type="range" min="-25" max="25" value="0"></label></div></section>
+
+<section class="card"><h2>طلب استشارة سريع</h2>
+<label>أبحث عن</label><select id="need"><option>نظارة شمسية</option><option>إطار طبي</option><option>فحص نظر</option><option>سعر موديل معين</option></select>
+<label>تفاصيل إضافية</label><textarea id="details" rows="3" placeholder="اسم الموديل أو سؤالك"></textarea>
+<button class="btn" id="copy">تجهيز نص الطلب ونسخه</button>
+<p class="muted" id="copied"></p></section>
+</main><footer>نموذج تجريبي لعرض الفكرة على المتجر — ليس الموقع الرسمي، ولا يثبت توفر منتج أو سعر.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const b=parseFloat($('before').value),p=parseFloat($('pct').value);
+$('result').textContent=(isFinite(b)&&isFinite(p)&&b>=0&&p>=0&&p<=100)?'السعر النهائي: '+(b*(1-p/100)).toFixed(3)+' ريال عُماني':'السعر النهائي: —';}
+$('before').addEventListener('input',calc);$('pct').addEventListener('input',calc);
+$('upload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=$('photo');img.src=URL.createObjectURL(f);img.style.display='block';$('hint').style.display='none';});
+const frame=$('frame');let drag=null;
+function transform(){frame.style.width=$('scale').value+'px';frame.style.transform='rotate('+$('rot').value+'deg)';}
+$('scale').addEventListener('input',transform);$('rot').addEventListener('input',transform);
+frame.addEventListener('pointerdown',e=>{drag={x:e.clientX-frame.offsetLeft,y:e.clientY-frame.offsetTop};frame.setPointerCapture(e.pointerId);});
+frame.addEventListener('pointermove',e=>{if(!drag)return;frame.style.left=(e.clientX-drag.x)+'px';frame.style.top=(e.clientY-drag.y)+'px';});
+frame.addEventListener('pointerup',()=>drag=null);
+$('copy').addEventListener('click',async()=>{const t='هلا الفيروز للنظارات، أبحث عن: '+$('need').value+($('details').value.trim()?'\nالتفاصيل: '+$('details').value.trim():'');
+try{await navigator.clipboard.writeText(t);$('copied').textContent='تم نسخ نص الطلب. الصقه في واتساب المتجر.';}
+catch(e){$('copied').textContent=t;}});
+transform();
+</script></body></html>
