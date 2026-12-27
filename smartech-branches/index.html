@@ -1,0 +1,72 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMARTECH — سعر فرعك واضح قبل ما تبدأ</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:#eef6fb;color:#102a43}
+.wrap{max-width:520px;margin:auto;padding:16px}
+header{background:linear-gradient(135deg,#075e9e,#0aa2c0);color:#fff;border-radius:20px;padding:22px}
+h1{margin:0 0 6px;font-size:26px}.sub{opacity:.92;line-height:1.7}
+.card{background:#fff;border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 4px 18px rgba(16,42,67,.08)}
+h2{margin:0 0 12px;font-size:19px}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.branch{border:2px solid #cbd6e2;background:#fff;border-radius:14px;padding:14px;text-align:right;cursor:pointer;font:inherit}
+.branch b{display:block;font-size:17px}.branch span{color:#627d98;font-size:13px}
+.branch.on{border-color:#075e9e;background:#e6f2f9}
+.queue{display:flex;justify-content:space-between;align-items:center;background:#fff7e6;border:1px solid #f0d48a;border-radius:14px;padding:14px}
+.queue b{font-size:24px;color:#075e9e}
+label{display:block;margin:12px 0 6px;font-weight:700}
+select,input{width:100%;padding:13px;border:1.5px solid #cbd6e2;border-radius:12px;font:inherit;background:#fff}
+.price{background:#e6f2f9;border-radius:14px;padding:16px;text-align:center;margin-top:14px}
+.price b{font-size:30px;color:#075e9e}
+.btn{width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-weight:800;cursor:pointer;margin-top:12px}
+.go{background:#075e9e;color:#fff}.wa{background:#25d366;color:#fff}
+a.map{display:block;text-align:center;margin-top:10px;color:#075e9e;font-weight:700}
+.note{color:#627d98;font-size:13px;line-height:1.8}
+.ticket{display:none;background:#102a43;color:#fff;border-radius:16px;padding:18px;margin-top:14px;text-align:center}
+.ticket b{font-size:34px;letter-spacing:2px}
+footer{text-align:center;color:#627d98;font-size:12px;padding:18px}
+</style></head><body><div class="wrap">
+<header><h1>SMARTECH</h1><div class="sub">سعر فرعك واضح قبل ما تبدأ 🚗<br>كل فرع له أسعاره، وانت تختار فرعك وتشوف دورك وسعرك مثبتين قبل الغسيل.</div></header>
+
+<div class="card"><h2>١) اختر فرعك</h2><div class="branches" id="branches"></div>
+<a class="map" id="mapLink" target="_blank" rel="noopener">📍 موقع الفرع وأسعاره على خرائط Google</a></div>
+
+<div class="card"><h2>٢) دورك في هذا الفرع</h2>
+<div class="queue"><div>سيارات قبلك<br><b id="ahead">٣</b></div><div>الانتظار التقديري<br><b id="wait">٣٠ دقيقة</b></div></div>
+<p class="note">الدور يحدّثه موظف الفرع، فما توصل وتنتظر بدون ما تعرف متى دورك.</p></div>
+
+<div class="card"><h2>٣) خدمتك وسعرك المثبت</h2>
+<label>الخدمة</label><select id="service">
+<option>غسيل خارجي</option><option>غسيل خارجي + تنظيف داخلي</option>
+<option>غسيل كامل + أسفل السيارة</option><option>غسيل آلي</option><option>عناية وتلميع</option></select>
+<label>نوع السيارة</label><select id="car"><option>صالون</option><option>دفع رباعي / SUV</option><option>بيك أب</option></select>
+<div class="price">سعر فرع <span id="branchName">بوشر</span> المعتمد<br><b id="price">يُعتمد من كتالوج الفرع</b>
+<div class="note">السعر يُثبت لك هنا قبل بدء الخدمة، فما يتغير عند الدفع ولا يختلف عن الكتالوج.</div></div>
+<button class="btn go" id="book">ثبّت سعري وخذ رقم دوري</button>
+<div class="ticket" id="ticket">رقم دورك<br><b id="num"></b><div id="summary"></div></div>
+<a class="btn wa" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/96877696677" target="_blank" rel="noopener">تواصل واتساب مع SMARTECH</a>
+</div>
+<footer>معاينة تجريبية — الأسعار النهائية من كتالوج كل فرع على خرائط Google · RATM</footer>
+</div>
+<script>
+const B=[
+ {id:'boshar',name:'بوشر',area:'شارع دوحة الأدب',ahead:3,wait:'٣٠ دقيقة',map:'https://share.google/jG21SWkPHK3zYTmK3'},
+ {id:'ghubra',name:'الغبرة',area:'شارع 18 نوفمبر',ahead:2,wait:'٢٠ دقيقة',map:'https://share.google/Wwh4EgMpww8FsBYmA'},
+ {id:'amerat',name:'العامرات',area:'العامرات',ahead:1,wait:'١٥ دقيقة',map:'https://share.google/hLFtuxI92CI1VnK9B'},
+ {id:'wadi',name:'وادي عدي',area:'وادي عدي',ahead:4,wait:'٤٥ دقيقة',map:'https://share.google/sgPR7p6xz0KTgtwfr'}];
+let cur=B[0];
+const box=document.getElementById('branches');
+function render(){box.innerHTML=B.map(b=>`<button class="branch ${b.id===cur.id?'on':''}" data-id="${b.id}"><b>${b.name}</b><span>${b.area} · قبلك ${b.ahead} سيارات</span></button>`).join('');
+ document.getElementById('ahead').textContent=cur.ahead;
+ document.getElementById('wait').textContent=cur.wait;
+ document.getElementById('branchName').textContent=cur.name;
+ document.getElementById('mapLink').href=cur.map;
+ box.querySelectorAll('.branch').forEach(el=>el.onclick=()=>{cur=B.find(b=>b.id===el.dataset.id);render();});}
+render();
+document.getElementById('book').onclick=()=>{
+ const n='SM-'+Math.floor(100+Math.random()*900);
+ document.getElementById('num').textContent=n;
+ document.getElementById('summary').textContent=`فرع ${cur.name} · ${document.getElementById('service').value} · ${document.getElementById('car').value} · الانتظار ${cur.wait} · السعر مثبت من كتالوج الفرع قبل البدء`;
+ document.getElementById('ticket').style.display='block';
+ document.getElementById('ticket').scrollIntoView({behavior:'smooth'});};
+</script></body></html>
