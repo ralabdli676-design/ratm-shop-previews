@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anna café — قائمة الطاولة وطلبك من مكانك</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#faf6f0;color:#3b2d23;line-height:1.6}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+  .preview{background:#3b2d23;color:#faf6f0;text-align:center;padding:8px 12px;font-size:13px;border-radius:0 0 14px 14px}
+  header{text-align:center;padding:26px 0 8px}
+  h1{font-size:40px;font-weight:800;letter-spacing:.5px}
+  .sub{color:#8a7460;font-size:15px;margin-top:4px}
+  .branches{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+  .chip{background:#fff;border:1px solid #e7dccb;border-radius:999px;padding:5px 14px;font-size:13px}
+  .hours{text-align:center;color:#8a7460;font-size:13px;margin-top:8px}
+  h2{font-size:19px;margin:26px 0 10px}
+  .hint{color:#8a7460;font-size:13px;margin-bottom:12px}
+  .item{background:#fff;border:1px solid #e7dccb;border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .item .name{font-weight:600;font-size:15px}
+  .item .en{color:#8a7460;font-size:12px;direction:ltr;text-align:right}
+  .qty{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .qty button{width:34px;height:34px;border-radius:50%;border:1px solid #d8c8ae;background:#faf6f0;font-size:18px;cursor:pointer;color:#3b2d23}
+  .qty button:active{background:#e7dccb}
+  .qty .n{min-width:20px;text-align:center;font-weight:700}
+  label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+  input,textarea{width:100%;padding:12px;border:1px solid #d8c8ae;border-radius:12px;font-size:15px;font-family:inherit;background:#fff;color:#3b2d23}
+  .gen{width:100%;margin-top:20px;padding:15px;border:none;border-radius:14px;background:#3b2d23;color:#faf6f0;font-size:16px;font-weight:700;cursor:pointer}
+  .gen:active{opacity:.85}
+  #out{display:none;margin-top:18px;background:#fff;border:1px dashed #b39b78;border-radius:14px;padding:16px}
+  #out pre{white-space:pre-wrap;font-family:inherit;font-size:15px}
+  .copy{width:100%;margin-top:12px;padding:12px;border:1px solid #3b2d23;border-radius:12px;background:#fff;color:#3b2d23;font-size:15px;font-weight:700;cursor:pointer}
+  .note{color:#8a7460;font-size:12.5px;text-align:center;margin-top:22px}
+  .err{color:#b3402a;font-size:13px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="preview">معاينة تجريبية — صفحة مقترحة لقائمة الطاولة، ليست الصفحة الرسمية بعد</div>
+<div class="wrap">
+  <header>
+    <h1>anna café</h1>
+    <div class="sub">شوف القائمة واطلب من طاولتك، بدون ما تقوم للكاونتر</div>
+    <div class="branches">
+      <span class="chip">مدينة السلطان قابوس — سوق المدينة</span>
+      <span class="chip">مطرح</span>
+      <span class="chip">بوشر</span>
+    </div>
+    <div class="hours">الأحد – الخميس: 7 صباحًا – 11 مساءً &nbsp;|&nbsp; الجمعة والسبت: 11:30 صباحًا – 11 مساءً</div>
+  </header>
+
+  <h2>القائمة</h2>
+  <div class="hint">اختر أصنافك والكمية، والأسعار تُؤكَّد عند الكاونتر.</div>
+  <div id="menu"></div>
+
+  <h2>بيانات الطلب</h2>
+  <label for="table">رقم الطاولة</label>
+  <input id="table" type="text" inputmode="numeric" placeholder="مثال: 5">
+  <label for="name">الاسم (اختياري)</label>
+  <input id="name" type="text" placeholder="اسمك">
+  <label for="notes">ملاحظات (اختياري)</label>
+  <textarea id="notes" rows="2" placeholder="مثال: السكر خفيف، الحليب نباتي..."></textarea>
+
+  <button class="gen" id="gen">جهّز نص الطلب</button>
+  <div class="err" id="err">اختر صنفًا واحدًا على الأقل، واكتب رقم الطاولة.</div>
+
+  <div id="out">
+    <pre id="outText"></pre>
+    <button class="copy" id="copy">نسخ النص</button>
+    <div class="note">انسخ النص وأرسله أو اعرضه على فريق الكافيه — هذه المعاينة لا ترسل شيئًا تلقائيًا.</div>
+  </div>
+
+  <div class="note">معاينة من RATM — الأصناف من قائمة anna café المنشورة، وتُحدَّث القائمة والأسعار باعتماد الكافيه قبل الإطلاق.</div>
+</div>
+
+<script>
+var MENU = [
+  {ar:"كيكة الشوكولاتة", en:"Chocolate Cake"},
+  {ar:"كابتشينو", en:"Cappuccino"},
+  {ar:"كافيه لاتيه", en:"Café Latte"},
+  {ar:"أمريكانو", en:"Americano"},
+  {ar:"كرك آنا", en:"Anna Karak"},
+  {ar:"فرابتشينو آنا", en:"Anna Frappuccino"},
+  {ar:"آساي آنا", en:"Anna Acai"},
+  {ar:"فطور آنا", en:"Anna Breakfast"},
+  {ar:"كروك مسيو", en:"Croque Monsieur"},
+  {ar:"رول الجبن والبطاطس", en:"Anna Cheese And Chips Roll"},
+  {ar:"ساندويتش الجبن والخضار", en:"Cheese & Vegetables Sandwiches"},
+  {ar:"كيكة جوز الهند", en:"Coconut Velvet Cake"}
+];
+var counts = MENU.map(function(){return 0;});
+var menuEl = document.getElementById('menu');
+MENU.forEach(function(item, i){
+  var row = document.createElement('div');
+  row.className = 'item';
+  row.innerHTML = '<div><div class="name"></div><div class="en"></div></div>' +
+    '<div class="qty"><button type="button" data-d="-1" aria-label="إنقاص">−</button>' +
+    '<span class="n">0</span>' +
+    '<button type="button" data-d="1" aria-label="زيادة">+</button></div>';
+  row.querySelector('.name').textContent = item.ar;
+  row.querySelector('.en').textContent = item.en;
+  var nEl = row.querySelector('.n');
+  row.querySelectorAll('button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      counts[i] = Math.max(0, counts[i] + parseInt(btn.dataset.d, 10));
+      nEl.textContent = counts[i];
+    });
+  });
+  menuEl.appendChild(row);
+});
+document.getElementById('gen').addEventListener('click', function(){
+  var table = document.getElementById('table').value.trim();
+  var name = document.getElementById('name').value.trim();
+  var notes = document.getElementById('notes').value.trim();
+  var lines = [];
+  MENU.forEach(function(item, i){
+    if (counts[i] > 0) lines.push('- ' + item.ar + ' × ' + counts[i]);
+  });
+  var err = document.getElementById('err');
+  if (!lines.length || !table) { err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  var text = 'طلب من الطاولة رقم ' + table + ' — anna café\n' + lines.join('\n');
+  if (name) text += '\nالاسم: ' + name;
+  if (notes) text += '\nملاحظات: ' + notes;
+  document.getElementById('outText').textContent = text;
+  document.getElementById('out').style.display = 'block';
+  document.getElementById('out').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('copy').addEventListener('click', function(){
+  var t = document.getElementById('outText').textContent;
+  var btn = this;
+  function done(){ btn.textContent = 'تم النسخ ✓'; setTimeout(function(){btn.textContent='نسخ النص';}, 1800); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done, done);
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); done();
+  }
+});
+</script>
+</body>
+</html>
