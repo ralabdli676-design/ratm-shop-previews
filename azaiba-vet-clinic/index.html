@@ -1,106 +1,290 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عيادة العذيبة البيطرية — موعدك وانتظارك واضحين</title>
+<title>عيادة العذيبة البيطرية — دورك واضح قبل ما توصل</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#eef6f5;color:#12312e}
-header{background:linear-gradient(135deg,#0d5c55,#12836f);color:#fff;padding:28px 20px 22px;border-radius:0 0 26px 26px}
-h1{margin:0 0 6px;font-size:26px}.sub{opacity:.92;line-height:1.7;font-size:15px}
-main{max-width:560px;margin:auto;padding:16px 14px 110px}
-.card{background:#fff;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(13,92,85,.08)}
-h2{font-size:18px;margin:0 0 12px}.note{background:#fff7e6;border:1px solid #f2d492;border-radius:12px;padding:12px;line-height:1.7;font-size:14px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6e9;color:#1d1f4b}
+header{background:linear-gradient(150deg,#23255f,#31347c);color:#fff;padding:24px 18px 20px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#c6d92e;opacity:.16;left:-70px;top:-90px}
+.hrow{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.logo{width:74px;height:74px;border-radius:50%;border:3px solid #c6d92e;object-fit:cover;background:#23255f}
+h1{margin:0 0 4px;font-size:24px}.sub{opacity:.92;line-height:1.7;font-size:14px}
+.pill{display:inline-block;background:#c6d92e;color:#23255f;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px;margin-top:8px}
+main{max-width:560px;margin:auto;padding:14px 14px 116px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 6px 22px rgba(35,37,95,.09);animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font-size:18px;margin:0 0 6px}.hint{font-size:13px;color:#5a5d8a;line-height:1.7;margin:0 0 10px}
+.live{display:flex;align-items:center;gap:8px;font-weight:800;color:#4c7a00}
+.dot{width:10px;height:10px;border-radius:50%;background:#7ac70c;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(122,199,12,.5)}70%{box-shadow:0 0 0 9px rgba(122,199,12,0)}100%{box-shadow:0 0 0 0 rgba(122,199,12,0)}}
+.queue{display:grid;gap:8px;margin-top:12px}
+.case{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f7f8ef;border:1.5px solid #e4e8c8;border-radius:14px;padding:11px 13px;transition:all .5s ease}
+.case.now{background:#23255f;color:#fff;border-color:#23255f;transform:scale(1.015)}
+.case.me{border-color:#c6d92e;background:#fbfde8;box-shadow:0 0 0 2px #c6d92e inset}
+.case.done{opacity:.45}
+.case b{font-size:15px}.case span{font-size:12.5px;opacity:.85;display:block;margin-top:2px}
+.tag{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:#e8ebff;color:#23255f;white-space:nowrap}
+.now .tag{background:#c6d92e}.me .tag{background:#c6d92e}
+.bigwait{text-align:center;padding:8px 0 2px}.bigwait .num{font-size:44px;font-weight:900;color:#23255f;line-height:1.1}
+.bigwait .lbl{font-size:13px;color:#5a5d8a}
+.bar{height:10px;background:#eceef7;border-radius:999px;overflow:hidden;margin:12px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c6d92e,#7ac70c);border-radius:999px;transition:width .8s ease}
 label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
-select,input,textarea{width:100%;padding:13px;border:1.5px solid #cfe3e0;border-radius:12px;font-size:16px;background:#fff;color:#12312e}
+select,input,textarea{width:100%;padding:13px;border:1.5px solid #d7daf0;border-radius:12px;font-size:16px;background:#fff;color:#1d1f4b}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.quick{background:#e2f4e8;color:#146c2e}.appt{background:#e3ecfd;color:#1d4fa1}
-button{width:100%;padding:15px;border:0;border-radius:14px;background:#0d5c55;color:#fff;font-size:17px;font-weight:800;cursor:pointer}
-button.sec{background:#fff;color:#0d5c55;border:1.5px solid #0d5c55;margin-top:10px}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:#23255f;color:#fff;font-size:16.5px;font-weight:800;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.985)}
+button.lime{background:#c6d92e;color:#23255f}button.sec{background:#fff;color:#23255f;border:1.5px solid #23255f;margin-top:10px}
+button:disabled{opacity:.45;cursor:not-allowed}
 .err{color:#b3261e;font-weight:700;margin-top:10px;display:none;line-height:1.6}
-#result{display:none}.ref{font-size:30px;font-weight:900;letter-spacing:1px;color:#0d5c55}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #dcebe8;font-size:15px}
-.kv b{text-align:left}.status{font-weight:800;color:#b26a00}
+.ref{font-size:30px;font-weight:900;letter-spacing:1px;color:#23255f}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #e2e4f2;font-size:15px}
+.kv b{text-align:left}
+.steps{display:grid;gap:0;margin-top:10px}
+.step{display:flex;gap:12px;padding:10px 0;position:relative}
+.step:before{content:"";position:absolute;right:15px;top:42px;bottom:-6px;width:2px;background:#e2e4f2}
+.step:last-child:before{display:none}
+.step .n{width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:#eceef7;color:#23255f;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:1;transition:all .4s}
+.step.on .n{background:#c6d92e}.step.done .n{background:#23255f;color:#c6d92e}
+.step p{margin:4px 0 0;font-size:13.5px;color:#5a5d8a;line-height:1.65}
+.step b{font-size:15px}
+.banner{display:none;background:#23255f;color:#fff;border-radius:16px;padding:15px;margin:14px 0;line-height:1.7;animation:up .4s ease}
+.banner b{color:#c6d92e}
+.petcard{background:linear-gradient(140deg,#23255f,#3a3e8f);color:#fff;border-radius:18px;padding:16px;display:none}
+.petcard .nm{font-size:22px;font-weight:900}.petcard .meta{opacity:.9;font-size:13.5px;line-height:1.8}
+.chip{display:inline-block;background:rgba(198,217,46,.2);border:1px solid #c6d92e;color:#eef6c0;border-radius:999px;padding:3px 11px;font-size:12.5px;margin:6px 0 0 6px}
 .staff{display:none}.staff button{width:auto;padding:10px 14px;font-size:14px;margin:4px 2px}
-footer{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #dcebe8;padding:12px 16px;text-align:center;font-size:14px}
-footer a{color:#0d5c55;font-weight:800;text-decoration:none}
-.small{font-size:13px;color:#5b7672;line-height:1.7}
+footer{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #e2e4f2;padding:12px 16px;text-align:center;font-size:14px;z-index:5}
+footer a{color:#23255f;font-weight:800;text-decoration:none}
+.small{font-size:13px;color:#5a5d8a;line-height:1.7}
+a{color:#23255f}
 </style></head><body>
-<header><h1>عيادة العذيبة البيطرية</h1>
-<div class="sub">موعدك وانتظارك واضحين قبل ما توصل<br>العذيبة، شارع 18 نوفمبر — الأحد–الخميس 8ص–7م، الجمعة والسبت 9ص–6م</div></header>
+<header><div class="hrow">
+<img class="logo" src="data:image/jpeg;base64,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" alt="شعار عيادة العذيبة البيطرية">
+<div><h1>عيادة العذيبة البيطرية</h1>
+<div class="sub">دورك واضح قبل ما توصل — بلا انتظار مفاجئ وبلا سعر مفاجئ<br>العذيبة، شارع 18 نوفمبر · الأحد–الخميس 8ص–7م · الجمعة والسبت 9ص–6م</div>
+<span class="pill">لوحة دور حية + ملف حيوانك + تذكير تطعيم</span></div></div></header>
 <main>
-<div class="card"><h2>كيف يشتغل الحجز؟</h2>
-<p><span class="badge quick">خدمة سريعة</span> التطعيم والعناية والفحص البسيط: تختار وقت وصول تقريبي وتشوف دورك.</p>
-<p><span class="badge appt">موعد مؤكد</span> الجراحة والإجراءات الكبيرة والإيواء والسفر: موعد ثابت تؤكده العيادة.</p>
-<div class="note">إذا تأخر دورك، الاستقبال يحدّث الانتظار المتوقع هنا قبل وصولك — والسعر التقديري تؤكده العيادة قبل بدء الخدمة، بلا مفاجآت عند الدفع.</div></div>
+
+<div class="banner" id="turnBanner"></div>
+
+<div class="card"><div class="live"><span class="dot"></span> لوحة الدور الآن في العيادة</div>
+<p class="hint">هذه حالات اليوم التجريبية للمعاينة. في النسخة الرسمية يحدّثها الاستقبال لحظيًا، وتشوف موقعك والانتظار المتوقع قبل ما تتحرك من البيت.</p>
+<div class="bigwait"><div class="num" id="waitNum">—</div><div class="lbl" id="waitLbl">احجز تحت وبيظهر انتظارك المتوقع هنا ويتحدث وحده</div></div>
+<div class="bar"><i id="waitBar" style="width:0%"></i></div>
+<div class="queue" id="queue"></div>
+<p class="small" id="queueNote"></p></div>
+
+<div class="card"><h2>ملف حيوانك</h2>
+<p class="hint">يُحفظ على جهازك فقط، فالمرة الجاية الحجز بضغطة وحدة وتذكير التطعيم يوصلك قبل موعده.</p>
+<div class="petcard" id="petCard"></div>
+<div class="row"><div><label>اسم الحيوان</label><input id="pet" placeholder="مثال: لولو"></div>
+<div><label>النوع</label><select id="kind"><option>قط</option><option>كلب</option><option>أخرى</option></select></div></div>
+<div class="row"><div><label>العمر (اختياري)</label><input id="age" placeholder="مثال: سنتان"></div>
+<div><label>آخر تطعيم (اختياري)</label><input type="date" id="lastVax"></div></div>
+<label>ملاحظة صحية تهم العيادة (اختياري)</label>
+<input id="health" placeholder="حساسية، أدوية، أي شيء مهم">
+<p style="margin-top:14px"><button class="lime" id="savePet">حفظ ملف الحيوان على جهازي</button></p>
+<div id="vaxBox"></div></div>
 
 <div class="card"><h2>احجز زيارتك</h2>
 <label>الخدمة</label>
 <select id="service">
-<option value="التطعيم" data-type="quick">التطعيم — خدمة سريعة</option>
-<option value="العناية والتجميل" data-type="quick">العناية والتجميل — خدمة سريعة</option>
-<option value="فحص بيطري" data-type="quick">فحص بيطري — خدمة سريعة</option>
-<option value="جراحة بيطرية" data-type="appt">جراحة بيطرية — موعد مؤكد</option>
-<option value="الإيواء" data-type="appt">الإيواء — موعد مؤكد</option>
-<option value="تصدير واستيراد الحيوانات" data-type="appt">تصدير واستيراد الحيوانات — موعد مؤكد</option>
+<option value="التطعيم" data-type="quick" data-min="10">التطعيم — خدمة سريعة، بدون موعد طويل</option>
+<option value="العناية والتجميل" data-type="quick" data-min="35">العناية والتجميل — خدمة سريعة</option>
+<option value="فحص بيطري" data-type="quick" data-min="20">فحص بيطري — خدمة سريعة</option>
+<option value="جراحة بيطرية" data-type="appt" data-min="60">جراحة بيطرية — موعد مؤكد</option>
+<option value="الإيواء" data-type="appt" data-min="15">الإيواء — موعد مؤكد</option>
+<option value="تصدير واستيراد الحيوانات" data-type="appt" data-min="25">تصدير واستيراد الحيوانات — موعد مؤكد</option>
 </select>
-<div class="row"><div><label>اسم الحيوان</label><input id="pet" placeholder="مثال: لولو"></div>
-<div><label>النوع</label><select id="kind"><option>قط</option><option>كلب</option><option>أخرى</option></select></div></div>
 <div class="row"><div><label>اليوم</label><input type="date" id="date"></div>
 <div><label>الوقت</label><input type="time" id="time" value="10:00"></div></div>
 <label>ملاحظة للعيادة (اختياري)</label><textarea id="note" rows="2" placeholder="أي شيء تريد العيادة تعرفه قبل وصولك"></textarea>
 <div class="err" id="err"></div>
-<p><button id="book">تأكيد طلب الحجز</button></p>
-<p class="small">هذه معاينة تجريبية: الحجز لا يُرسل تلقائيًا للعيادة، وتؤكده العيادة هاتفيًا. للطوارئ بعد الدوام: ‎+968 7707 0073‎</p></div>
+<p><button id="book">خذ دوري الآن</button></p>
+<p class="small">معاينة تجريبية: الحجز لا يُرسل تلقائيًا للعيادة بعد، وتؤكده العيادة هاتفيًا في النسخة الرسمية. للطوارئ: ‎+968 7707 0073‎</p></div>
 
-<div class="card" id="result"><h2>طلبك جاهز</h2>
+<div class="card" id="result" style="display:none"><h2>دورك محجوز</h2>
 <div class="ref" id="ref"></div>
 <div class="kv"><span>الخدمة</span><b id="rService"></b></div>
-<div class="kv"><span>النوع</span><b id="rType"></b></div>
 <div class="kv"><span>الحيوان</span><b id="rPet"></b></div>
 <div class="kv"><span>الموعد</span><b id="rWhen"></b></div>
-<div class="kv"><span>الانتظار المتوقع</span><b id="rWait">يُحدَّث من الاستقبال</b></div>
-<div class="kv"><span>السعر التقديري</span><b id="rPrice">بانتظار تأكيد العيادة قبل البدء</b></div>
-<div class="kv"><span>الحالة</span><b class="status" id="rStatus">بانتظار تأكيد العيادة</b></div>
+<div class="kv"><span>موقعك في الدور</span><b id="rPos"></b></div>
+<div class="kv"><span>الحالة</span><b id="rStatus" style="color:#b26a00">بانتظار تأكيد العيادة</b></div>
+<p style="margin-top:14px"><button class="lime" id="notifyBtn">فعّل تنبيه «قرب دورك»</button></p>
 <button class="sec" id="copy">نسخ ملخص الحجز</button>
-<a href="tel:+96891250400"><button class="sec">اتصال بالعيادة ‎9125 0400‎</button></a></div>
+<a href="https://wa.me/96891250400" target="_blank" rel="noopener"><button class="sec">واتساب العيادة ‎9125 0400‎</button></a></div>
+
+<div class="card"><h2>السعر يُعتمد قبل ما نبدأ</h2>
+<p class="hint">ما فيه مفاجأة عند الدفع: تشوف السعر التقديري وتوافق عليه أولًا، وإذا تغيّر شيء أثناء الفحص يرجع لك الاعتماد من جديد.</p>
+<div class="steps" id="priceSteps">
+<div class="step on" data-s="1"><div class="n">1</div><div><b>العيادة ترسل السعر التقديري</b><p id="estText">بعد تأكيد الحجز يصلك تقدير واضح للخدمة قبل وصولك.</p></div></div>
+<div class="step" data-s="2"><div class="n">2</div><div><b>أنت توافق أو ترفض</b><p>الخدمة ما تبدأ إلا بموافقتك على التقدير.</p></div></div>
+<div class="step" data-s="3"><div class="n">3</div><div><b>أي تغيير يحتاج موافقة جديدة</b><p>لو ظهر شيء إضافي أثناء الفحص، يوقف الشغل ويرجع لك بسعر جديد.</p></div></div>
+</div>
+<div class="row" id="approveRow" style="display:none;margin-top:12px">
+<button class="lime" id="approve">أوافق على السعر</button>
+<button class="sec" id="reject" style="margin-top:0">ما أوافق</button></div>
+<p class="small" id="priceMsg"></p></div>
 
 <div class="card staff" id="staff"><h2>وضع الاستقبال (تجريبي)</h2>
-<button data-wait="بدون انتظار — دورك الآن">بدون انتظار</button>
-<button data-wait="نحو 15 دقيقة">تأخير 15د</button>
-<button data-wait="نحو 30 دقيقة">تأخير 30د</button>
-<button data-wait="نحو 45 دقيقة">تأخير 45د</button>
-<div class="row"><input id="price" placeholder="السعر التقديري ر.ع"><button id="setPrice">اعتماد السعر</button></div>
-<button id="confirm">تأكيد الموعد</button></div>
+<button id="advance">إنهاء الحالة الحالية وتقديم الدور</button>
+<button id="confirm">تأكيد موعد العميل</button>
+<div class="row"><input id="price" placeholder="السعر التقديري ر.ع"><button id="setPrice">إرسال التقدير للعميل</button></div>
+</div>
 <p class="small" style="text-align:center"><a href="#" id="staffToggle">وضع الاستقبال</a></p>
 </main>
 <footer>عيادة العذيبة البيطرية · <a href="tel:+96891250400">‎+968 9125 0400‎</a> · طوارئ <a href="tel:+96877070073">‎+968 7707 0073‎</a></footer>
 <script>
 const $=id=>document.getElementById(id);
-const today=new Date();$('date').value=today.toISOString().slice(0,10);$('date').min=$('date').value;
-function hours(d){const day=d.getDay();return (day===5||day===6)?[9,18]:[8,19]}
+const fmt=n=>n.toLocaleString('ar-OM');
+/* ---- لوحة الدور الحية (بيانات معاينة تتحرك) ---- */
+let cases=[
+ {ref:'AV-101',svc:'فحص بيطري',pet:'قط',min:20,state:'now'},
+ {ref:'AV-102',svc:'التطعيم',pet:'كلب',min:10,state:'wait'},
+ {ref:'AV-103',svc:'العناية والتجميل',pet:'قط',min:35,state:'wait'},
+ {ref:'AV-104',svc:'فحص بيطري',pet:'كلب',min:20,state:'wait'}];
+let myRef=null,myMin=0,elapsed=0,notified=false,notifyOn=false;
+function myIndex(){return cases.findIndex(c=>c.ref===myRef)}
+function waitMinutes(){const i=myIndex();if(i<0)return null;
+ let w=0;for(let k=0;k<i;k++)if(cases[k].state!=='done')w+=cases[k].min;
+ if(i>0)w=Math.max(0,w-Math.floor(elapsed/60));return w}
+function renderQueue(){
+ $('queue').innerHTML=cases.map(c=>{
+  const cls=c.state==='now'?'now':(c.state==='done'?'done':'');
+  const me=c.ref===myRef?' me':'';
+  const tag=c.state==='now'?'داخل الآن':(c.state==='done'?'انتهى':(c.ref===myRef?'دورك':'بالانتظار'));
+  return '<div class="case '+cls+me+'"><div><b>'+c.ref+(c.ref===myRef?' — أنت':'')+'</b><span>'+c.svc+' · '+c.pet+' · نحو '+fmt(c.min)+' دقيقة</span></div><span class="tag">'+tag+'</span></div>'}).join('');
+ const w=waitMinutes(),i=cases.filter(c=>c.state!=='done').findIndex(c=>c.ref===myRef);
+ if(myRef&&i>=0){
+  $('waitNum').textContent=w===0?'دورك الآن':fmt(w)+' دقيقة';
+  $('waitLbl').textContent=i===0?'تفضل، العيادة بانتظارك':'قبلك '+fmt(i)+' '+(i===1?'حالة':'حالات')+' — الانتظار يتحدث وحده، بننبهك قبل دورك';
+  $('waitBar').style.width=Math.min(100,Math.max(6,100-w*1.6))+'%';
+  $('rPos').textContent=i===0?'الأول — دورك الآن':'رقم '+fmt(i+1)+' في الدور';
+  if(notifyOn&&!notified&&i<=1){notified=true;showTurn(i)}
+ }else if(myRef){$('waitNum').textContent='انتهى دورك';$('waitLbl').textContent='شكرًا لزيارتك، نتمنى لحيوانك العافية';$('waitBar').style.width='100%'}
+ $('queueNote').textContent='آخر تحديث للوحة: '+new Date().toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+function showTurn(i){
+ const msg=i===0?'دورك الآن في عيادة العذيبة البيطرية — تفضل بالدخول.':'قرب دورك في عيادة العذيبة البيطرية — باقي حالة وحدة قبلك، جهّز حيوانك وتوجه للعيادة.';
+ const b=$('turnBanner');b.innerHTML='<b>تنبيه الدور:</b> '+msg;b.style.display='block';
+ b.scrollIntoView({behavior:'smooth',block:'center'});
+ if(navigator.vibrate)navigator.vibrate([200,100,200]);
+ if('Notification' in window&&Notification.permission==='granted')new Notification('عيادة العذيبة البيطرية',{body:msg});
+}
+setInterval(()=>{elapsed+=5;renderQueue()},5000);
+function advanceQueue(){
+ const now=cases.find(c=>c.state==='now');
+ if(now)now.state='done';
+ const nxt=cases.find(c=>c.state==='wait');
+ if(nxt)nxt.state='now';
+ elapsed=0;renderQueue();
+}
+/* حركة تجريبية: الدور يتقدم وحده كل 45 ثانية في المعاينة */
+setInterval(advanceQueue,45000);
+renderQueue();
+/* ---- ملف الحيوان + تذكير التطعيم ---- */
+function loadPet(){try{return JSON.parse(localStorage.getItem('azaibaPet')||'null')}catch(e){return null}}
+function vaxInfo(last){
+ if(!last)return null;
+ const d=new Date(last+'T00:00');if(isNaN(d))return null;
+ const next=new Date(d);next.setFullYear(next.getFullYear()+1);
+ const days=Math.ceil((next-new Date())/86400000);
+ return{next,days};
+}
+function renderPet(p){
+ if(!p)return;
+ $('pet').value=p.name||'';$('kind').value=p.kind||'قط';$('age').value=p.age||'';
+ $('lastVax').value=p.lastVax||'';$('health').value=p.health||'';
+ const v=vaxInfo(p.lastVax);
+ $('petCard').style.display='block';
+ $('petCard').innerHTML='<div class="nm">'+p.name+'</div><div class="meta">'+p.kind+(p.age?' · '+p.age:'')+(p.health?'<br>'+p.health:'')+'</div>'
+  +(v?'<span class="chip">التطعيم القادم: '+v.next.toISOString().slice(0,10)+(v.days<0?' — متأخر '+fmt(-v.days)+' يوم':v.days===0?' — اليوم':' — بعد '+fmt(v.days)+' يوم')+'</span>':'');
+ if(v){
+  $('vaxBox').innerHTML='<p class="small" style="margin-top:12px">تذكير التطعيم القادم لـ'+p.name+': <b>'+v.next.toISOString().slice(0,10)+'</b>. نزّل التذكير لتقويم هاتفك وبيوصلك تنبيه قبل الموعد بيوم.</p><button class="sec" id="icsBtn">إضافة تذكير التطعيم للتقويم</button>';
+  $('icsBtn').onclick=()=>{
+   const dt=v.next.toISOString().slice(0,10).replace(/-/g,'');
+   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AzaibaVet//Preview//AR','BEGIN:VEVENT',
+    'UID:vax-'+p.name+'-'+dt+'@azaibavets','DTSTART;VALUE=DATE:'+dt,
+    'SUMMARY:تطعيم '+p.name+' — عيادة العذيبة البيطرية',
+    'DESCRIPTION:موعد التطعيم السنوي. للحجز: +96891250400',
+    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:غدًا تطعيم '+p.name,'END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+   a.download='vaccine-reminder.ics';a.click();URL.revokeObjectURL(a.href);
+  };
+ }
+}
+renderPet(loadPet());
+$('savePet').onclick=()=>{
+ const name=$('pet').value.trim();
+ if(!name){$('pet').focus();return}
+ const p={name,kind:$('kind').value,age:$('age').value.trim(),lastVax:$('lastVax').value,health:$('health').value.trim()};
+ try{localStorage.setItem('azaibaPet',JSON.stringify(p))}catch(e){}
+ renderPet(p);$('savePet').textContent='تم الحفظ على جهازك ✓';
+ setTimeout(()=>$('savePet').textContent='حفظ ملف الحيوان على جهازي',2500);
+};
+/* ---- الحجز ---- */
+const todayStr=new Date().toLocaleDateString('en-CA');
+$('date').value=todayStr;$('date').min=todayStr;
+function hours(d){const day=d.getDay();return(day===5||day===6)?[9,18]:[8,19]}
 $('book').onclick=()=>{
  const pet=$('pet').value.trim(),err=$('err');
  const d=new Date($('date').value+'T'+$('time').value);
- const [open,close]=hours(d),h=d.getHours()+d.getMinutes()/60;
  let msg='';
  if(!pet)msg='اكتب اسم الحيوان عشان نكمل الحجز.';
- else if(isNaN(d))msg='اختر يومًا ووقتًا صحيحين.';
- else if(h<open||h>=close)msg='الوقت خارج دوام العيادة: الأحد–الخميس 8ص–7م، الجمعة والسبت 9ص–6م.';
+ else if(!$('date').value||isNaN(d))msg='اختر يومًا ووقتًا صحيحين.';
+ else if($('date').value<todayStr)msg='هذا اليوم مرّ — اختر يومًا من اليوم وبعده.';
+ else if(d<new Date(Date.now()-60000))msg='هذا الوقت مرّ اليوم — اختر وقتًا لاحقًا.';
+ else{const[open,close]=hours(d),h=d.getHours()+d.getMinutes()/60;
+  if(h<open||h>=close)msg='الوقت خارج دوام العيادة: الأحد–الخميس 8ص–7م، الجمعة والسبت 9ص–6م.'}
  err.textContent=msg;err.style.display=msg?'block':'none';if(msg)return;
- const opt=$('service').selectedOptions[0],quick=opt.dataset.type==='quick';
- $('ref').textContent='AV-'+Math.floor(100+Math.random()*900);
- $('rService').textContent=opt.value;
- $('rType').textContent=quick?'خدمة سريعة — وصول تقريبي ودور واضح':'موعد مؤكد من العيادة';
+ const opt=$('service').selectedOptions[0];
+ myRef='AV-'+Math.floor(105+Math.random()*800);myMin=+opt.dataset.min;notified=false;
+ cases=cases.filter(c=>c.state!=='done'||c.ref===myRef);
+ cases.push({ref:myRef,svc:opt.value,pet:$('kind').value,min:myMin,state:'wait'});
+ $('ref').textContent=myRef;
+ $('rService').textContent=opt.value+(opt.dataset.type==='quick'?' — خدمة سريعة':' — موعد مؤكد');
  $('rPet').textContent=pet+' ('+$('kind').value+')';
  $('rWhen').textContent=$('date').value+' — '+$('time').value;
- $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+ $('rStatus').textContent='بانتظار تأكيد العيادة';$('rStatus').style.color='#b26a00';
+ $('copy').textContent='نسخ ملخص الحجز';
+ $('result').style.display='block';renderQueue();
+ $('result').scrollIntoView({behavior:'smooth'});
+};
+$('notifyBtn').onclick=async()=>{
+ notifyOn=true;$('notifyBtn').textContent='تنبيه «قرب دورك» مفعّل ✓';
+ if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
+ renderQueue();
 };
 $('copy').onclick=async()=>{
- const t='حجز عيادة العذيبة البيطرية '+$('ref').textContent+'\n'+$('rService').textContent+' — '+$('rPet').textContent+'\nالموعد: '+$('rWhen').textContent+'\nالحالة: '+$('rStatus').textContent;
- try{await navigator.clipboard.writeText(t);$('copy').textContent='تم النسخ ✓'}catch(e){$('copy').textContent=t}
+ const w=waitMinutes();
+ const t='حجز عيادة العذيبة البيطرية '+$('ref').textContent+'\n'+$('rService').textContent+' — '+$('rPet').textContent
+  +'\nالموعد: '+$('rWhen').textContent+'\nموقعي في الدور: '+$('rPos').textContent
+  +(w!==null?'\nالانتظار المتوقع: '+(w===0?'دوري الآن':w+' دقيقة'):'')
+  +'\nالحالة: '+$('rStatus').textContent;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='تم النسخ ✓';
+  setTimeout(()=>$('copy').textContent='نسخ ملخص الحجز',2500)}
+ catch(e){$('copy').textContent='انسخ يدويًا من الملخص فوق'}
 };
+/* ---- اعتماد السعر ---- */
+function setStep(n){
+ document.querySelectorAll('#priceSteps .step').forEach(s=>{
+  const k=+s.dataset.s;s.classList.toggle('done',k<n);s.classList.toggle('on',k===n)});
+}
+$('approve').onclick=()=>{setStep(3);$('approveRow').style.display='none';
+ $('priceMsg').innerHTML='<b style="color:#4c7a00">وافقت على السعر التقديري ✓</b> الخدمة تبدأ الآن، وأي تغيير إضافي يرجع لك بموافقة جديدة قبل تنفيذه.'};
+$('reject').onclick=()=>{setStep(1);$('approveRow').style.display='none';
+ $('priceMsg').innerHTML='<b style="color:#b3261e">ما وافقت على السعر.</b> الخدمة ما تبدأ، والعيادة تتواصل معك لبديل أو إلغاء بدون أي التزام.'};
+/* ---- الاستقبال ---- */
 $('staffToggle').onclick=e=>{e.preventDefault();const s=$('staff');s.style.display=s.style.display==='block'?'none':'block'};
-document.querySelectorAll('[data-wait]').forEach(b=>b.onclick=()=>{$('rWait').textContent=b.dataset.wait});
-$('setPrice').onclick=()=>{const p=parseFloat($('price').value);if(p>0)$('rPrice').textContent=p.toFixed(3)+' ر.ع (مؤكد قبل البدء)'};
-$('confirm').onclick=()=>{$('rStatus').textContent='مؤكد من العيادة ✓';$('rStatus').style.color='#146c2e'};
+$('advance').onclick=advanceQueue;
+$('confirm').onclick=()=>{$('rStatus').textContent='مؤكد من العيادة ✓';$('rStatus').style.color='#4c7a00'};
+$('setPrice').onclick=()=>{
+ const p=parseFloat($('price').value);if(!(p>0))return;
+ $('estText').innerHTML='السعر التقديري لخدمتك: <b>'+p.toFixed(3)+' ر.ع</b> — يشمل الخدمة المختارة، وأي إضافة تحتاج موافقتك أولًا.';
+ setStep(2);$('approveRow').style.display='grid';$('priceMsg').textContent='';
+ document.querySelector('#priceSteps').scrollIntoView({behavior:'smooth',block:'center'});
+};
 </script></body></html>
