@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jebel K9 — تحديث كلبك كل يوم، بوضوح</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f3efe6;color:#26301f}
+.wrap{max-width:480px;margin:0 auto;padding:16px 14px 110px}
+.hero{background:linear-gradient(160deg,#2e4a22,#4a6b35);color:#fff;border-radius:18px;padding:22px 18px}
+.hero h1{font-size:26px;line-height:1.35}
+.hero p{opacity:.92;margin-top:6px;font-size:14px;line-height:1.7}
+.badge{display:inline-block;background:#e8b64c;color:#3a2c07;font-weight:700;border-radius:999px;padding:3px 12px;font-size:12px;margin-bottom:10px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(38,48,31,.08)}
+.card h2{font-size:17px;margin-bottom:10px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+select,input{width:100%;padding:11px;border:1.5px solid #d8d2c2;border-radius:10px;font-size:15px;background:#fffdf7}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.note{font-size:12.5px;color:#6b725f;line-height:1.7;margin-top:8px}
+.promise{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.promise span{background:#eef3e4;border:1px solid #cfdcb8;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.timeline{margin-top:6px}
+.day{border-right:3px solid #cfdcb8;padding:8px 12px 8px 0;margin-right:4px;position:relative}
+.day::before{content:"";position:absolute;right:-8px;top:14px;width:13px;height:13px;border-radius:50%;background:#4a6b35}
+.day.pending::before{background:#d8d2c2}
+.day b{font-size:14px}
+.day p{font-size:13px;color:#555f4a;line-height:1.7}
+.day .photos{font-size:12px;font-weight:700;color:#2e4a22}
+.alert{background:#fdf3e0;border:1.5px solid #e8b64c;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.7;margin-top:12px}
+.total{font-size:15px;line-height:2}
+.total b{color:#2e4a22}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:#2e4a22;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+button.secondary{background:#fff;color:#2e4a22;border:2px solid #2e4a22}
+.result{display:none;background:#eef3e4;border:1.5px solid #4a6b35;border-radius:14px;padding:14px;margin-top:14px;line-height:1.9;font-size:14px;white-space:pre-wrap}
+.staff{display:none}
+footer{font-size:12px;color:#8a9079;text-align:center;margin-top:18px;line-height:1.8}
+a{color:#2e4a22;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">Jebel K9 · مسقط</span>
+    <h1>تحديث كلبك كل يوم، بوضوح</h1>
+    <p>إيواء وتدريب كلاب. من أول يوم تعرف: كم ليلة، كم المبلغ والعربون، ومتى يصلك تحديث اليوم بالصور — وإذا تأخر التحديث، يظهر لك هنا بدل ما تنتظر وتسأل.</p>
+  </div>
+
+  <div class="card">
+    <h2>١) احجز إقامة كلبك</h2>
+    <label>نوع الإقامة</label>
+    <select id="room">
+      <option value="12">غرفة عادية — 12 ر.ع / ليلة</option>
+      <option value="25">جناح — 25 ر.ع / ليلة</option>
+    </select>
+    <div class="row">
+      <div><label>تاريخ الوصول</label><input type="date" id="from"></div>
+      <div><label>تاريخ الاستلام</label><input type="date" id="to"></div>
+    </div>
+    <label>اسم الكلب</label>
+    <input id="dog" placeholder="مثال: روكي">
+    <p class="note">الدخول والخروج 8 صباحًا–5 مساءً. الأسعار قبل ضريبة القيمة المضافة، والعربون 50% لتثبيت الحجز، والباقي عند الوصول — كما هو معلن في موقعكم. يلزم نسخ تطعيمات سارية (السعار وDHPPi وLepto وBordetella) وعلاج براغيث/قراد وديدان خلال آخر 3 أشهر.</p>
+    <div class="total" id="calc">اختر التاريخين لحساب الليالي والمبلغ.</div>
+  </div>
+
+  <div class="card">
+    <h2>٢) وعد التحديث اليومي</h2>
+    <p class="note">كل يوم إقامة له تحديث واحد على الأقل قبل 8 مساءً، يعبّيه الفريق من الجوال:</p>
+    <div class="promise">
+      <span>صور اليوم</span><span>جلسات اللعب</span><span>الأكل والشرب</span><span>المزاج والنوم</span><span>أي ملاحظة صحية</span>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="alert" id="alert" style="display:none"></div>
+  </div>
+
+  <div class="card staff" id="staffCard">
+    <h2>وضع الموظف — تحديث اليوم</h2>
+    <label>عدد صور اليوم</label>
+    <input type="number" id="photos" min="0" value="4">
+    <label>جلسات اللعب اليوم</label>
+    <input type="number" id="plays" min="0" value="5">
+    <label>الأكل والمزاج</label>
+    <input id="mood" value="أكل وجبتيه، نشيط ويلعب مع المجموعة">
+    <button class="secondary" onclick="postUpdate()">نشر تحديث اليوم</button>
+  </div>
+
+  <button onclick="confirmBooking()">تأكيد طلب الحجز وإرساله واتساب</button>
+  <button class="secondary" onclick="toggleStaff()">وضع الموظف</button>
+  <div class="result" id="result"></div>
+
+  <footer>
+    إيواء: <a href="tel:+96879000042">79000042</a> · تدريب: <a href="tel:+96899419595">99419595</a><br>
+    معاينة توضيحية — التحديثات في هذه الصفحة على جهاز واحد، والربط الحقيقي يكون عند التنفيذ.
+  </footer>
+</div>
+<script>
+var updates=[];
+function nights(){
+  var f=document.getElementById('from').value,t=document.getElementById('to').value;
+  if(!f||!t)return 0;
+  return Math.round((new Date(t)-new Date(f))/86400000);
+}
+function calc(){
+  var n=nights(),rate=+document.getElementById('room').value,el=document.getElementById('calc');
+  if(n<=0){el.textContent='اختر تاريخ استلام بعد تاريخ الوصول لحساب الليالي والمبلغ.';renderTimeline();return null;}
+  var total=n*rate,dep=total/2;
+  el.innerHTML='الليالي: <b>'+n+'</b> · المجموع قبل الضريبة: <b>'+total+' ر.ع</b><br>العربون 50% لتثبيت الحجز: <b>'+dep+' ر.ع</b> · الباقي عند الوصول: <b>'+dep+' ر.ع</b>';
+  renderTimeline();
+  return {n:n,total:total,dep:dep};
+}
+function renderTimeline(){
+  var n=nights(),tl=document.getElementById('timeline'),al=document.getElementById('alert');
+  tl.innerHTML='';al.style.display='none';
+  if(n<=0){tl.innerHTML='<p class="note">بعد اختيار التواريخ تظهر هنا خانة تحديث لكل يوم إقامة.</p>';return;}
+  for(var i=1;i<=n;i++){
+    var u=updates[i-1],d=document.createElement('div');
+    d.className='day'+(u?'':' pending');
+    d.innerHTML='<b>اليوم '+i+'</b>'+(u
+      ?'<p>'+u.mood+'</p><p class="photos">'+u.photos+' صور · '+u.plays+' جلسات لعب · نُشر قبل 8 مساءً</p>'
+      :'<p>بانتظار تحديث الفريق — الموعد المعلن قبل 8 مساءً.</p>');
+    tl.appendChild(d);
+  }
+  if(updates.length<n){
+    al.style.display='block';
+    al.textContent='تنبيه شفافية: تحديث اليوم '+(updates.length+1)+' لم يُنشر بعد. إذا تجاوز 8 مساءً يظهر للمالك زر مراسلة مباشر، ويُسجَّل التأخير عند الإدارة.';
+  }
+}
+function toggleStaff(){
+  var s=document.getElementById('staffCard');
+  s.style.display=s.style.display==='block'?'none':'block';
+}
+function postUpdate(){
+  updates.push({photos:+document.getElementById('photos').value||0,
+    plays:+document.getElementById('plays').value||0,
+    mood:document.getElementById('mood').value});
+  renderTimeline();
+}
+function confirmBooking(){
+  var c=calc(),dog=document.getElementById('dog').value.trim()||'—';
+  var room=document.getElementById('room').selectedOptions[0].text;
+  var r=document.getElementById('result');r.style.display='block';
+  if(!c){r.textContent='اختر تاريخي الوصول والاستلام أولًا.';return;}
+  var ref='K9-'+Math.floor(100+Math.random()*900);
+  var msg='طلب حجز إيواء Jebel K9\nالمرجع: '+ref+'\nالكلب: '+dog+'\nالإقامة: '+room+'\nمن '+document.getElementById('from').value+' إلى '+document.getElementById('to').value+' ('+c.n+' ليلة)\nالمجموع قبل الضريبة: '+c.total+' ر.ع — العربون 50%: '+c.dep+' ر.ع\nوعد التحديث: تحديث يومي بالصور قبل 8 مساءً.';
+  r.textContent=msg+'\n\nيُرسل هذا الملخص واتساب إلى رقم الإيواء 79000042 لتأكيد التوفر قبل دفع العربون.';
+  window.open('https://wa.me/96879000042?text='+encodeURIComponent(msg),'_blank');
+}
+document.getElementById('room').onchange=calc;
+document.getElementById('from').onchange=calc;
+document.getElementById('to').onchange=calc;
+calc();
+</script>
+</body>
+</html>
