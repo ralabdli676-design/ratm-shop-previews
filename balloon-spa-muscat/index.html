@@ -135,7 +135,7 @@ document.getElementById('confirmBtn').onclick=function(){
 };
 document.getElementById('altBtn').onclick=function(){
   if(!booking){alert('لا يوجد طلب بعد');return}
-  var alt=addHour(booking.time);
+  var alt=addHour(booking.time);while(BUSY.indexOf(alt)>-1){alt=addHour(alt)}
   document.getElementById('alertBox').innerHTML=
     '<div class="alert">الوقت المطلوب غير متاح. نقترح <b>'+alt+'</b> بدل '+booking.time+
     '. ما يتغيّر موعدك إلا بموافقتك.<br><button class="ghost" id="acceptAlt">أوافق على '+alt+'</button></div>';
