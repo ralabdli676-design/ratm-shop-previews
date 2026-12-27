@@ -144,7 +144,7 @@ let cases=[
  {ref:'AV-102',svc:'التطعيم',pet:'كلب',min:10,state:'wait'},
  {ref:'AV-103',svc:'العناية والتجميل',pet:'قط',min:35,state:'wait'},
  {ref:'AV-104',svc:'فحص بيطري',pet:'كلب',min:20,state:'wait'}];
-let myRef=null,myMin=0,elapsed=0,notified=false,notifyOn=false;
+let myRef=null,myMin=0,elapsed=0,notified=false,notifyOn=false,myFuture=false,myDate='';
 function myIndex(){return cases.findIndex(c=>c.ref===myRef)}
 function waitMinutes(){const i=myIndex();if(i<0)return null;
  let w=0;for(let k=0;k<i;k++)if(cases[k].state!=='done')w+=cases[k].min;
@@ -156,7 +156,12 @@ function renderQueue(){
   const tag=c.state==='now'?'داخل الآن':(c.state==='done'?'انتهى':(c.ref===myRef?'دورك':'بالانتظار'));
   return '<div class="case '+cls+me+'"><div><b>'+c.ref+(c.ref===myRef?' — أنت':'')+'</b><span>'+c.svc+' · '+c.pet+' · نحو '+fmt(c.min)+' دقيقة</span></div><span class="tag">'+tag+'</span></div>'}).join('');
  const w=waitMinutes(),i=cases.filter(c=>c.state!=='done').findIndex(c=>c.ref===myRef);
- if(myRef&&i>=0){
+ if(myRef&&myFuture){
+  $('waitNum').textContent='يوم موعدك';
+  $('waitLbl').textContent='حجزك بتاريخ '+myDate+' — ما يدخل دور اليوم، وبيظهر في اللوحة وينحسب انتظارك يوم الموعد';
+  $('waitBar').style.width='0%';
+  $('rPos').textContent='حجز مستقبلي — الدور يوم '+myDate;
+ }else if(myRef&&i>=0){
   $('waitNum').textContent=w===0?'دورك الآن':fmt(w)+' دقيقة';
   $('waitLbl').textContent=i===0?'تفضل، العيادة بانتظارك':'قبلك '+fmt(i)+' '+(i===1?'حالة':'حالات')+' — الانتظار يتحدث وحده، بننبهك قبل دورك';
   $('waitBar').style.width=Math.min(100,Math.max(6,100-w*1.6))+'%';
@@ -187,10 +192,17 @@ renderQueue();
 function loadPet(){try{return JSON.parse(localStorage.getItem('azaibaPet')||'null')}catch(e){return null}}
 function vaxInfo(last){
  if(!last)return null;
- const d=new Date(last+'T00:00');if(isNaN(d))return null;
- const next=new Date(d);next.setFullYear(next.getFullYear()+1);
- const days=Math.ceil((next-new Date())/86400000);
- return{next,days};
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(last);if(!m)return null;
+ const y=+m[1]+1,mo=+m[2],da=+m[3];
+ /* 29 فبراير في سنة غير كبيسة ينتقل إلى 1 مارس */
+ const probe=new Date(Date.UTC(y,mo-1,da));
+ const ny=probe.getUTCFullYear(),nm=probe.getUTCMonth()+1,nd=probe.getUTCDate();
+ const pad=n=>String(n).padStart(2,'0');
+ const nextStr=ny+'-'+pad(nm)+'-'+pad(nd);
+ const now=new Date();
+ const todayUTC=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ const days=Math.round((Date.UTC(ny,nm-1,nd)-todayUTC)/86400000);
+ return{nextStr,days};
 }
 function renderPet(p){
  if(!p)return;
@@ -199,11 +211,11 @@ function renderPet(p){
  const v=vaxInfo(p.lastVax);
  $('petCard').style.display='block';
  $('petCard').innerHTML='<div class="nm">'+p.name+'</div><div class="meta">'+p.kind+(p.age?' · '+p.age:'')+(p.health?'<br>'+p.health:'')+'</div>'
-  +(v?'<span class="chip">التطعيم القادم: '+v.next.toISOString().slice(0,10)+(v.days<0?' — متأخر '+fmt(-v.days)+' يوم':v.days===0?' — اليوم':' — بعد '+fmt(v.days)+' يوم')+'</span>':'');
+  +(v?'<span class="chip">التطعيم القادم: '+v.nextStr+(v.days<0?' — متأخر '+fmt(-v.days)+' يوم':v.days===0?' — اليوم':' — بعد '+fmt(v.days)+' يوم')+'</span>':'');
  if(v){
-  $('vaxBox').innerHTML='<p class="small" style="margin-top:12px">تذكير التطعيم القادم لـ'+p.name+': <b>'+v.next.toISOString().slice(0,10)+'</b>. نزّل التذكير لتقويم هاتفك وبيوصلك تنبيه قبل الموعد بيوم.</p><button class="sec" id="icsBtn">إضافة تذكير التطعيم للتقويم</button>';
+  $('vaxBox').innerHTML='<p class="small" style="margin-top:12px">تذكير التطعيم القادم لـ'+p.name+': <b>'+v.nextStr+'</b>. نزّل التذكير لتقويم هاتفك وبيوصلك تنبيه قبل الموعد بيوم.</p><button class="sec" id="icsBtn">إضافة تذكير التطعيم للتقويم</button>';
   $('icsBtn').onclick=()=>{
-   const dt=v.next.toISOString().slice(0,10).replace(/-/g,'');
+   const dt=v.nextStr.replace(/-/g,'');
    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AzaibaVet//Preview//AR','BEGIN:VEVENT',
     'UID:vax-'+p.name+'-'+dt+'@azaibavets','DTSTART;VALUE=DATE:'+dt,
     'SUMMARY:تطعيم '+p.name+' — عيادة العذيبة البيطرية',
@@ -241,9 +253,10 @@ $('book').onclick=()=>{
   if(h<open||h>=close)msg='الوقت خارج دوام العيادة: الأحد–الخميس 8ص–7م، الجمعة والسبت 9ص–6م.'}
  err.textContent=msg;err.style.display=msg?'block':'none';if(msg)return;
  const opt=$('service').selectedOptions[0];
+ cases=cases.filter(c=>c.ref!==myRef);
  myRef='AV-'+Math.floor(105+Math.random()*800);myMin=+opt.dataset.min;notified=false;
- cases=cases.filter(c=>c.state!=='done'||c.ref===myRef);
- cases.push({ref:myRef,svc:opt.value,pet:$('kind').value,min:myMin,state:'wait'});
+ myDate=$('date').value;myFuture=myDate>todayStr;
+ if(!myFuture)cases.push({ref:myRef,svc:opt.value,pet:$('kind').value,min:myMin,state:'wait'});
  $('ref').textContent=myRef;
  $('rService').textContent=opt.value+(opt.dataset.type==='quick'?' — خدمة سريعة':' — موعد مؤكد');
  $('rPet').textContent=pet+' ('+$('kind').value+')';
@@ -254,12 +267,13 @@ $('book').onclick=()=>{
  $('result').scrollIntoView({behavior:'smooth'});
 };
 $('notifyBtn').onclick=async()=>{
+ if(myFuture){$('notifyBtn').textContent='تنبيه الدور يفعّل يوم موعدك '+myDate;return}
  notifyOn=true;$('notifyBtn').textContent='تنبيه «قرب دورك» مفعّل ✓';
  if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
  renderQueue();
 };
 $('copy').onclick=async()=>{
- const w=waitMinutes();
+ const w=myFuture?null:waitMinutes();
  const t='حجز عيادة العذيبة البيطرية '+$('ref').textContent+'\n'+$('rService').textContent+' — '+$('rPet').textContent
   +'\nالموعد: '+$('rWhen').textContent+'\nموقعي في الدور: '+$('rPos').textContent
   +(w!==null?'\nالانتظار المتوقع: '+(w===0?'دوري الآن':w+' دقيقة'):'')
