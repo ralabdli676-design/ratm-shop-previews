@@ -1,0 +1,64 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>URDRIVE | تأكيدك وتأمينك واضحين</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#eef2f5;color:#14202b}.wrap{max-width:480px;margin:auto;background:#fff;min-height:100vh}header{background:#0b2a4a;color:#fff;padding:24px 20px}header .brand{font-weight:900;letter-spacing:2px;font-size:26px}header h1{font-size:25px;line-height:1.35;margin:10px 0 6px}header p{margin:0;color:#cfe0ef;line-height:1.7}.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.badges span{background:#ffffff22;border:1px solid #ffffff44;padding:6px 10px;border-radius:999px;font-size:13px}main{padding:18px}section{border:1px solid #dbe4ec;border-radius:18px;padding:16px;margin-bottom:14px}h2{font-size:18px;margin:0 0 12px}label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #b9c7d4;border-radius:12px;font:inherit;background:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{font-size:13px;color:#5b6b7a;line-height:1.7}.btn{width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:900;background:#f5a400;color:#1d1600;cursor:pointer}.btn2{background:#0b2a4a;color:#fff}.result{display:none;background:#f2f8f3;border-color:#bfe0c8}.ref{font-size:24px;font-weight:900;letter-spacing:1px}.rows div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #cfdbe5}.rows b{text-align:left}.steps{display:flex;justify-content:space-between;text-align:center;font-size:12px;margin:14px 0}.steps i{display:block;width:30px;height:30px;line-height:30px;border-radius:50%;background:#dbe4ec;margin:0 auto 5px;font-style:normal;font-weight:900}.steps .on i{background:#1d9d55;color:#fff}.check{display:flex;gap:9px;align-items:flex-start;font-weight:500}.check input{width:auto;margin-top:4px}a.wa{display:block;text-align:center;text-decoration:none;background:#1d9d55;color:#fff;font-weight:900;padding:14px;border-radius:14px;margin-top:10px}.staff{background:#fff8e8}.small{font-size:12px;color:#687888;line-height:1.7}footer{padding:0 18px 24px;color:#687888;font-size:12px;line-height:1.8}
+</style></head><body><div class="wrap">
+<header><div class="brand">URDRIVE</div><h1>تأكيدك وتأمينك واضحين قبل الاستلام</h1><p>المبلغ، الكيلومترات المشمولة، موعد رد التأمين، وحالة السيارة عند التسليم — كلها مكتوبة قبل ما تتحرك.</p><div class="badges"><span>تأجير سيارات</span><span>توصيل مطار</span><span>سائق خاص</span><span>جولات</span></div></header>
+<main>
+<section><h2>١) تفاصيل الحجز</h2>
+<label>الخدمة</label><select id="service"><option>تأجير يومي</option><option>تأجير أسبوعي</option><option>تأجير شهري</option><option>توصيل / استلام مطار</option><option>سائق خاص</option><option>جولة</option></select>
+<div class="grid"><div><label>تاريخ الاستلام</label><input id="pick" type="date"></div><div><label>وقت الاستلام</label><input id="pickTime" type="time" value="10:00"></div></div>
+<div class="grid"><div><label>تاريخ الإرجاع</label><input id="ret" type="date"></div><div><label>وقت الإرجاع</label><input id="retTime" type="time" value="10:00"></div></div>
+<label>مكان الاستلام</label><select id="place"><option>الموج / فندق مسك</option><option>مطار مسقط</option><option>توصيل داخل مسقط</option><option>شارع 18 نوفمبر</option></select>
+</section>
+<section><h2>٢) الشروط قبل الدفع</h2><p class="note">هذه الخانات يعبّيها المكتب من سياسته الحقيقية، فلا مفاجآت عند الاستلام أو الإرجاع.</p>
+<div class="grid"><div><label>مبلغ التأمين (ر.ع)</label><input id="deposit" type="number" min="0" step="1" placeholder="مثال: 100"></div><div><label>رد التأمين خلال</label><select id="refundDays"><option value="7">7 أيام</option><option value="14" selected>14 يومًا</option><option value="21">21 يومًا</option><option value="30">30 يومًا</option></select></div></div>
+<div class="grid"><div><label>كيلومترات مشمولة / يوم</label><input id="kmDay" type="number" min="0" placeholder="مثال: 200"></div><div><label>سعر الكيلومتر الزائد (ر.ع)</label><input id="kmPrice" type="number" min="0" step="0.001" placeholder="مثال: 0.050"></div></div>
+<label class="check"><input id="prepay" type="checkbox"> الدفع المقدم مطلوب — معلن هنا قبل تأكيد الحجز</label>
+</section>
+<section><h2>٣) تسليم السيارة</h2>
+<label class="check"><input type="checkbox" class="handover"> السيارة نظيفة من الداخل والخارج</label>
+<label class="check"><input type="checkbox" class="handover"> مستوى الوقود مصوّر ومسجل</label>
+<label class="check"><input type="checkbox" class="handover"> قراءة العداد مصوّرة ومسجلة</label>
+<label class="check"><input type="checkbox" class="handover"> صور السيارة من الجهات الأربع محفوظة للطرفين</label>
+</section>
+<button class="btn" onclick="confirmBooking()">إنشاء التأكيد المكتوب</button>
+<section class="result" id="result"><h2>تأكيد الحجز</h2><div class="ref" id="ref"></div>
+<div class="steps"><div class="on"><i>1</i>مؤكد</div><div><i>2</i>استلام</div><div><i>3</i>إرجاع</div><div><i>4</i>رد التأمين</div></div>
+<div class="rows" id="rows"></div>
+<a class="wa" id="wa" target="_blank" rel="noopener">إرسال التأكيد واتساب للمكتب</a>
+<p class="small">المعاينة على جهاز واحد. النسخة المدفوعة تربط التأكيد وحالة التأمين بسجل المكتب، فيرى الزبون الموعد والحالة دون مطاردة بالاتصالات.</p></section>
+<section class="staff"><h2>وضع الموظف — متابعة التأمين</h2>
+<label>حالة التأمين</label><select id="depStatus" onchange="statusText()"><option>محجوز — بانتظار الإرجاع</option><option>السيارة رجعت — فحص نهائي</option><option>أُرسل للبنك — بانتظار الوصول</option><option>تم الرد للزبون</option></select>
+<p class="note" id="statusOut">اختر الحالة ليظهر نص جاهز لإرساله للزبون مع تاريخ الاستحقاق.</p>
+<button class="btn btn2" onclick="copyStatus()">نسخ تحديث الحالة</button></section>
+</main><footer>URDRIVE — الموج، مسقط · 94959637<br>معاينة RATM — لا تُدخل بيانات بطاقة هنا.</footer></div>
+<script>
+const $=id=>document.getElementById(id);let last={};
+function fmt(d){return d.toLocaleDateString('ar-OM',{year:'numeric',month:'long',day:'numeric'})}
+function confirmBooking(){
+ if(!$('pick').value||!$('ret').value||$('deposit').value===''||$('kmDay').value===''||$('kmPrice').value===''){alert('عبّئ التواريخ والتأمين والكيلومترات وسعر الزائد أولًا');return}
+ const pick=new Date($('pick').value+'T'+$('pickTime').value),ret=new Date($('ret').value+'T'+$('retTime').value);
+ if(ret<=pick){alert('تاريخ الإرجاع لازم يكون بعد الاستلام');return}
+ const days=Math.max(1,Math.ceil((ret-pick)/86400000));
+ const due=new Date(ret);due.setDate(due.getDate()+ +$('refundDays').value);
+ const checked=document.querySelectorAll('.handover:checked').length;
+ last={ref:'UR-'+Math.floor(1000+Math.random()*9000),days,due:fmt(due)};
+ $('ref').textContent=last.ref;
+ $('rows').innerHTML=
+ '<div><span>الخدمة</span><b>'+$('service').value+'</b></div>'+
+ '<div><span>الاستلام</span><b>'+fmt(pick)+' '+$('pickTime').value+' — '+$('place').value+'</b></div>'+
+ '<div><span>الإرجاع</span><b>'+fmt(ret)+' '+$('retTime').value+'</b></div>'+
+ '<div><span>المدة</span><b>'+days+' يوم</b></div>'+
+ '<div><span>الكيلومترات المشمولة</span><b>'+(days*+$('kmDay').value)+' كم ('+$('kmDay').value+'/يوم)</b></div>'+
+ '<div><span>الكيلومتر الزائد</span><b>'+(+$('kmPrice').value).toFixed(3)+' ر.ع</b></div>'+
+ '<div><span>التأمين</span><b>'+$('deposit').value+' ر.ع</b></div>'+
+ '<div><span>آخر موعد لرد التأمين</span><b>'+last.due+'</b></div>'+
+ '<div><span>الدفع المقدم</span><b>'+($('prepay').checked?'مطلوب ومعلن قبل التأكيد':'غير مطلوب في هذا التأكيد')+'</b></div>'+
+ '<div><span>بنود التسليم الموثقة</span><b>'+checked+' من 4</b></div>';
+ const msg='تأكيد حجز '+last.ref+'\nالخدمة: '+$('service').value+'\nالاستلام: '+fmt(pick)+' '+$('pickTime').value+' — '+$('place').value+'\nالإرجاع: '+fmt(ret)+' '+$('retTime').value+'\nالكيلومترات المشمولة: '+(days*+$('kmDay').value)+' كم، الزائد '+(+$('kmPrice').value).toFixed(3)+' ر.ع/كم\nالتأمين: '+$('deposit').value+' ر.ع — آخر موعد للرد: '+last.due;
+ $('wa').href='https://wa.me/96894959637?text='+encodeURIComponent(msg);
+ $('result').style.display='block';statusText();$('result').scrollIntoView({behavior:'smooth'});
+}
+function statusText(){const due=last.due||'التاريخ المكتوب في التأكيد';$('statusOut').textContent='حالة التأمين: '+$('depStatus').value+'. آخر موعد لرد التأمين: '+due+'.'}
+function copyStatus(){navigator.clipboard&&navigator.clipboard.writeText($('statusOut').textContent);alert('تم نسخ تحديث الحالة')}
+</script></body></html>
