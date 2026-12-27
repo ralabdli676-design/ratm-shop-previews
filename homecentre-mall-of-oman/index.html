@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Centre — وعد التوصيل واضح</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f3efe9;color:#222}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:#173f35;color:#fff;border-radius:20px;padding:22px 18px}
+.brand{font-size:13px;letter-spacing:.4px;opacity:.85}.hero h1{margin:6px 0 8px;font-size:27px;line-height:1.35}
+.hero p{margin:0;line-height:1.8;opacity:.92}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 10px;border-radius:999px;font-size:13px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+h2{margin:0 0 12px;font-size:19px}label{display:block;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8d2c8;border-radius:12px;font:inherit;background:#fff}
+button{width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;cursor:pointer;margin-top:12px}
+.primary{background:#c88719;color:#fff}.ghost{background:#eef3f1;color:#173f35}.danger{background:#fdecec;color:#8c1d18}
+.note{font-size:13px;line-height:1.8;color:#5b554c}.ticket{display:none;border:2px dashed #c88719}
+.ref{font-size:24px;font-weight:900;color:#173f35}.status{font-weight:800;color:#146c43}
+.timeline{margin:14px 0;padding:0;list-style:none}.timeline li{padding:9px 12px;border-right:4px solid #ddd;margin-bottom:7px;background:#faf8f4;border-radius:10px}
+.timeline li.done{border-color:#146c43}.timeline li.wait{border-color:#c88719}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none}
+a.btn{display:block;text-align:center;text-decoration:none;background:#146c43;color:#fff;border-radius:12px;padding:13px;font-weight:800;margin-top:12px}
+footer{text-align:center;color:#6b6459;font-size:12px;line-height:1.8;margin-top:18px}
+</style></head><body><main class="wrap">
+<section class="hero"><div class="brand">HOME CENTRE · MALL OF OMAN</div>
+<h1>وعد التوصيل واضح، وأي تأجيل يُبلَّغ قبل وقته</h1>
+<p>موعدك وفترته مكتوبان برقم مرجع. إذا تغيّر الموعد، يصلك السبب والموعد البديل قبل انتهاء الفترة، وما يثبت إلا بموافقتك.</p>
+<div class="meta"><span class="chip">Mall of Oman، مسقط</span><span class="chip">يوميًا 10 صباحًا–10 مساءً</span><span class="chip">+968 2459 7489</span></div></section>
+
+<section class="card"><h2>تأكيد موعد التوصيل</h2>
+<label>رقم الطلب من الفاتورة</label><input id="order" placeholder="مثال: HC-10482">
+<label>الصنف</label><select id="item"><option>كنب</option><option>سرير ومرتبة</option><option>طاولة طعام</option><option>خزانة</option><option>وحدة تلفزيون</option><option>أثاث آخر</option></select>
+<label>منطقة التوصيل</label><input id="area" placeholder="مثال: الخوض، صحار">
+<div class="row"><div><label>تاريخ التوصيل الموعود</label><input id="date" type="date"></div>
+<div><label>الفترة</label><select id="window"><option>9 صباحًا–2 ظهرًا</option><option>2–6 مساءً</option><option>6–10 مساءً</option></select></div></div>
+<label><input id="assembly" type="checkbox" style="width:auto"> التوصيل يشمل التركيب</label>
+<button class="primary" onclick="createTicket()">ثبّت الوعد برقم مرجع</button>
+<p class="note">معاينة تجريبية على هذا الجهاز فقط، لا تُرسل بياناتك ولا ترتبط بنظام المتجر. الطوارئ أو تغيير العنوان: اتصل بالفرع مباشرة.</p></section>
+
+<section class="card ticket" id="ticket"><div class="ref" id="ref"></div>
+<p class="status" id="status">الحالة: موعد مؤكد مكتوب</p><p id="summary"></p>
+<ul class="timeline" id="timeline"></ul>
+<div id="altBox" class="hidden"><h2>الفرع يقترح موعدًا بديلًا</h2><p id="altText"></p>
+<button class="primary" onclick="acceptAlt()">أوافق على الموعد البديل</button>
+<button class="danger" onclick="rejectAlt()">لا أوافق — تواصلوا معي</button></div>
+<a class="btn" id="wa" target="_blank" rel="noopener">إرسال ملخص الوعد واتساب للفرع</a>
+<button class="ghost" onclick="copySummary()">نسخ الملخص</button></section>
+
+<section class="card"><h2>وضع الموظف — تأجيل قبل الفترة لا بعدها</h2>
+<label>سبب التأجيل</label><select id="reason"><option>تأخر وصول الصنف للمستودع</option><option>ازدحام خط التوصيل</option><option>الصنف يحتاج فحصًا قبل التحميل</option><option>سبب آخر يشرحه الموظف للزبون</option></select>
+<label>التاريخ البديل المقترح</label><input id="altDate" type="date">
+<label><input id="notified" type="checkbox" style="width:auto"> أُبلغ الزبون قبل انتهاء فترة الموعد الأصلي</label>
+<button class="ghost" onclick="proposeAlt()">اقترح البديل لموافقة الزبون</button>
+<p class="note">القاعدة: لا يُلغى الوعد الأصلي ولا يثبت البديل إلا بموافقة الزبون. إن لم يصل إبلاغ قبل نهاية الفترة، تظهر الحالة «تأجيل بلا إبلاغ — تصعيد لمسؤول الفرع».</p></section>
+<footer>معاينة RATM لفرع Mall of Oman — لا دفع إلكتروني ولا ربط بنظام Home Centre الداخلي في هذه المعاينة.</footer>
+</main><script>
+let ticket=null;
+function fmt(d){return d?new Date(d+'T12:00:00').toLocaleDateString('ar-OM',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'غير محدد'}
+function render(){
+ document.getElementById('ticket').style.display='block';
+ document.getElementById('ref').textContent='مرجع الوعد: '+ticket.ref;
+ document.getElementById('status').textContent='الحالة: '+ticket.status;
+ document.getElementById('summary').textContent=`طلب ${ticket.order} · ${ticket.item} · ${ticket.area} · ${fmt(ticket.date)} · ${ticket.window}${ticket.assembly?' · مع التركيب':''}`;
+ document.getElementById('timeline').innerHTML=ticket.events.map(e=>`<li class="${e.c}">${e.t}</li>`).join('');
+ const msg=encodeURIComponent(`مرحبًا Home Centre Mall of Oman، مرجع وعد التوصيل ${ticket.ref}\nطلب: ${ticket.order}\nالصنف: ${ticket.item}\nالمنطقة: ${ticket.area}\nالموعد: ${fmt(ticket.date)} ${ticket.window}\nالحالة: ${ticket.status}`);
+ document.getElementById('wa').href='https://wa.me/96824597489?text='+msg;
+}
+function createTicket(){
+ const order=document.getElementById('order').value.trim(),area=document.getElementById('area').value.trim(),date=document.getElementById('date').value;
+ if(!order||!area||!date){alert('عبّئ رقم الطلب والمنطقة والتاريخ أولًا');return}
+ ticket={ref:'HC-'+Math.floor(10000+Math.random()*90000),order,area,date,item:document.getElementById('item').value,window:document.getElementById('window').value,assembly:document.getElementById('assembly').checked,status:'موعد مؤكد مكتوب',alt:null,
+ events:[{c:'done',t:'ثُبّت الموعد والفترة برقم مرجع'},{c:'wait',t:'قبل نهاية الفترة: تأكيد خروج الشاحنة أو إبلاغ التأجيل وسببه'},{c:'',t:'التوصيل والتركيب إن كان مشمولًا، ثم إغلاق الوعد'}]};
+ render();document.getElementById('ticket').scrollIntoView({behavior:'smooth'});
+}
+function proposeAlt(){
+ if(!ticket){alert('أنشئ مرجع الوعد أولًا');return}
+ const alt=document.getElementById('altDate').value,reason=document.getElementById('reason').value,notified=document.getElementById('notified').checked;
+ if(!alt){alert('اختر التاريخ البديل');return}
+ ticket.alt=alt;
+ ticket.status=notified?'بانتظار موافقة الزبون على البديل':'تأجيل بلا إبلاغ — تصعيد لمسؤول الفرع';
+ ticket.events.splice(1,0,{c:'wait',t:`اقترح الفرع ${fmt(alt)} — السبب: ${reason} — الإبلاغ قبل نهاية الفترة: ${notified?'نعم':'لا'}`});
+ document.getElementById('altText').textContent=`الموعد الأصلي ${fmt(ticket.date)} ${ticket.window}. البديل المقترح ${fmt(alt)}. السبب: ${reason}.`;
+ document.getElementById('altBox').classList.remove('hidden');render();
+}
+function acceptAlt(){if(!ticket||!ticket.alt)return;ticket.date=ticket.alt;ticket.alt=null;ticket.status='موعد بديل مؤكد بموافقة الزبون';ticket.events.push({c:'done',t:'وافق الزبون على الموعد البديل وثُبّت'});document.getElementById('altBox').classList.add('hidden');render()}
+function rejectAlt(){if(!ticket)return;ticket.status='رفض الزبون البديل — يتواصل الفرع قبل نهاية الفترة الأصلية';ticket.events.push({c:'wait',t:'رفض الزبون البديل؛ الوعد الأصلي ما زال قائمًا حتى اتفاق جديد'});document.getElementById('altBox').classList.add('hidden');render()}
+function copySummary(){if(!ticket)return;navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('summary').textContent+' · '+ticket.ref);alert('نُسخ الملخص')}
+</script></body></html>
