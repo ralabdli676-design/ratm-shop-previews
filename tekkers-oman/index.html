@@ -35,25 +35,26 @@
 <script>
 const COURTS=[{id:'padel1',name:'بادل 1',price:20.5,max:4},{id:'padel2',name:'بادل 2',price:20.5,max:4},{id:'multi',name:'الملعب متعدد الاستخدام',price:26,max:10,note:'فوتسال / سلة / طائرة'},{id:'tennis',name:'تنس',price:20.5,max:4},{id:'badminton',name:'ريشة',price:12.6,max:4}];
 const TIMES=['12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00'];
-let court=COURTS[0],slot=null,escTimer=null,escSec=0;
+let court=COURTS[0],slot=null,escTimer=null,escSec=0,locked=false,arrived=false;
 const $=id=>document.getElementById(id);
 function fmt(n){return n.toFixed(3)+' ر.ع'}
 function renderCourts(){$('courts').innerHTML=COURTS.map(c=>`<button class="court ${c.id===court.id?'sel':''}" data-id="${c.id}"><b>${c.name}</b><br><span class="price">${fmt(c.price)}/ساعة</span>${c.note?'<br><span class="small">'+c.note+'</span>':''}</button>`).join('');
-document.querySelectorAll('#courts .court').forEach(b=>b.onclick=()=>{court=COURTS.find(c=>c.id===b.dataset.id);slot=null;renderCourts();renderSlots();summary()})}
+document.querySelectorAll('#courts .court').forEach(b=>{b.disabled=locked;b.onclick=()=>{if(locked)return;court=COURTS.find(c=>c.id===b.dataset.id);slot=null;renderCourts();renderSlots();summary()}})}
 function booked(t){let h=0;const s=court.id+$('date').value+t;for(const ch of s)h=(h*31+ch.charCodeAt(0))%997;return h%4===0}
-function renderSlots(){$('slots').innerHTML=TIMES.map(t=>{const b=booked(t);return `<button class="slot ${t===slot?'sel':''}" data-t="${t}" ${b?'disabled':''}>${t}${b?' · محجوز':''}</button>`}).join('');
+function isPast(t){const d=$('date').value;if(!d)return false;const now=new Date();const todayStr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');if(d!==todayStr)return false;const[h,m]=t.split(':').map(Number);return h*60+m<=now.getHours()*60+now.getMinutes()}
+function renderSlots(){$('slots').innerHTML=TIMES.map(t=>{const b=booked(t),past=isPast(t);return `<button class="slot ${t===slot?'sel':''}" data-t="${t}" ${(b||past||locked)?'disabled':''}>${t}${b?' · محجوز':past?' · انتهى':''}</button>`}).join('');
 document.querySelectorAll('#slots .slot').forEach(b=>b.onclick=()=>{slot=b.dataset.t;renderSlots();summary()})}
 function total(){const r=court.id.startsWith('padel')?+$('rackets').value:0;return court.price+r*1}
-function summary(){$('summary').innerHTML=`<div class="row"><span>${court.name}</span><b>${fmt(court.price)}</b></div>`+(court.id.startsWith('padel')&&+$('rackets').value?`<div class="row"><span>مضارب × ${$('rackets').value}</span><b>${fmt(+$('rackets').value)}</b></div>`:'')+`<div class="row"><span>المجموع</span><b class="price">${fmt(total())}</b></div><div class="row"><span>الموعد</span><b>${$('date').value||'—'} ${slot||''}</b></div>`}
-const today=new Date();$('date').min=today.toISOString().slice(0,10);$('date').value=$('date').min;
+function summary(){$('summary').innerHTML=`<div class="row"><span>${court.name}</span><b>${fmt(court.price)}</b></div>`+(court.id.startsWith('padel')&&+$('rackets').value?`<div class="row"><span>مضارب × ${$('rackets').value}</span><b>${fmt(+$('rackets').value)}</b></div>`:'')+`<div class="row"><span>المجموع</span><b class="price">${fmt(total())}</b></div><div class="row"><span>الموعد</span><b>${$('date').value||'—'}${slot?' · الساعة '+slot:''}</b></div>`}
+const today=new Date();$('date').min=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');$('date').value=$('date').min;
 $('date').onchange=()=>{slot=null;renderSlots();summary()};
 $('players').onchange=summary;$('rackets').onchange=summary;
-$('bookBtn').onclick=()=>{if(!slot){alert('اختر ساعة متاحة أولًا');return}
+$('bookBtn').onclick=()=>{if(locked)return;if(!slot){alert('اختر ساعة متاحة أولًا');return}if(isPast(slot)){alert('هذا الوقت انتهى اليوم، اختر ساعة لاحقة');slot=null;renderSlots();summary();return}
 if(+$('players').value>court.max){alert('هذا الملعب يستوعب '+court.max+' لاعبين كحد أقصى حسب شروط المركز');return}
 const ref='TK-'+Math.floor(1000+Math.random()*9000);$('ref').textContent=ref;
 $('pin').textContent=String(Math.floor(1000+Math.random()*9000));
 $('pinNote').textContent='رمز دخول مؤقت صالح من قبل موعدك بـ15 دقيقة حتى نهاية الساعة المحجوزة ('+$('date').value+' '+slot+'). شاركه مع لاعبيك فقط.';
-$('ticket').classList.remove('hidden');$('ticket').scrollIntoView({behavior:'smooth'})};
+locked=true;renderCourts();renderSlots();['date','players','rackets'].forEach(id=>$(id).disabled=true);$('bookBtn').disabled=true;$('bookBtn').textContent='تم تأكيد الحجز ✓';$('ticket').classList.remove('hidden');$('ticket').scrollIntoView({behavior:'smooth'})};
 function startEscalation(fast){clearInterval(escTimer);escSec=0;const limit=fast?10:600;
 $('stArrive').classList.add('done');
 escTimer=setInterval(()=>{escSec++;const p=Math.min(100,escSec/limit*100);$('escBar').style.width=p+'%';
@@ -61,7 +62,7 @@ const left=limit-escSec;$('escText').textContent=left>0?('بانتظار تأك�
 if(left<=0){clearInterval(escTimer);$('stOpen').classList.add('done');
 $('escText').innerHTML='⚠️ تم التصعيد للإدارة تلقائيًا. خياراتك الآن: <b>إعادة جدولة</b> أو <b>طلب استرداد</b> — تُرسل بضغطة واحدة دون مكالمات.';
 $('escBar').style.background='#f2a65a'}},1000)}
-$('arriveBtn').onclick=()=>startEscalation(false);
+$('arriveBtn').onclick=()=>{if(arrived)return;arrived=true;$('arriveBtn').disabled=true;$('arriveBtn').textContent='تم إشعار الاستقبال ✓';startEscalation(false)};
 $('simBtn').onclick=()=>{if($('ticket').classList.contains('hidden')){$('bookBtn').click();if($('ticket').classList.contains('hidden'))return}startEscalation(true)};
 $('inviteBtn').onclick=async()=>{const txt='مباراتنا في Tekkers القرم: '+court.name+' يوم '+$('date').value+' الساعة '+slot+'. رمز الدخول: '+$('pin').textContent;
 try{await navigator.clipboard.writeText(txt);$('inviteBtn').textContent='تم نسخ الدعوة ✓'}catch(e){alert(txt)}};
