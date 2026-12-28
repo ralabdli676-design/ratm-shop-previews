@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cut &amp; More — كرسيك متى يفضى؟</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#111;color:#f5efe2;line-height:1.7}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+.brand{letter-spacing:.14em;color:#c9a44c;font-weight:800;font-size:13px}
+h1{font-size:32px;line-height:1.25;margin:8px 0 6px}
+.sub{color:#d8cfb8;margin:0 0 18px}
+.card{background:#1c1a16;border:1px solid #3a3325;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-weight:700;margin:12px 0 6px}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #554a33;background:#121110;color:#fff;font-size:16px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#c9a44c;color:#171410;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}
+button.ghost{background:transparent;color:#e8d9ae;border:1px solid #c9a44c}
+.big{font-size:40px;font-weight:900;color:#c9a44c;line-height:1.1}
+.muted{color:#bfb49a;font-size:14px}
+.ticket{display:none;border:2px dashed #c9a44c}
+.step{padding:8px 10px;border-radius:10px;background:#262219;margin:6px 0;color:#cfc4a6}
+.step.on{background:#c9a44c;color:#171410;font-weight:800}
+a{color:#e8d9ae}
+.note{font-size:13px;color:#a99f86}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="brand">CUT &amp; MORE BARBER AND SPA</div>
+<h1>كرسيك متى يفضى؟</h1>
+<p class="sub">الوطية، قرب بنك مسقط · 10 صباحًا–10 مساءً (الجمعة 2–7 مساءً)<br>
+بدل ما توصل وتنتظر عند حلاق واحد، شوف الدور والسعر المؤكد قبل ما تتحرك.</p>
+
+<section class="card">
+<label for="service">الخدمة</label>
+<select id="service">
+<option value="beard" data-mins="20" data-price="3.000 ريال — سعر مؤكد">لحية</option>
+<option value="hair" data-mins="30" data-price="يؤكده المحل قبل الحجز">قص شعر وتصفيف</option>
+<option value="both" data-mins="45" data-price="يؤكده المحل قبل الحجز">قص + لحية</option>
+<option value="facial" data-mins="40" data-price="يؤكده المحل قبل الحجز">تنظيف بشرة</option>
+<option value="massage" data-mins="45" data-price="يؤكده المحل قبل الحجز">مساج</option>
+</select>
+
+<label>كم واحد قدامك الحين؟ <span class="muted">(تجربة للمعاينة — في النسخة الحية يجي من لوحة الموظفين)</span></label>
+<div class="row">
+<button type="button" class="ghost" id="minus">− واحد</button>
+<button type="button" class="ghost" id="plus">+ واحد</button>
+</div>
+
+<p class="muted" style="margin-top:16px">قدامك: <b id="ahead">2</b> · كرسيك يفضى تقريبًا بعد</p>
+<div class="big"><span id="wait">40</span> دقيقة</div>
+<p>السعر قبل ما توصل: <b id="price">3.000 ريال — سعر مؤكد</b></p>
+<p class="note">سعر اللحية هنا 3 ريالات، مو 1.5 مثل ما يظهر خطأً في بعض القوائم. باقي الأسعار ما تنعرض إلا بعد اعتماد المحل لها.</p>
+
+<label for="name">اسمك أو رقم جوالك</label>
+<input id="name" autocomplete="name" placeholder="مثال: أبو فهد">
+<button type="button" id="join">احجز دوري في الطابور</button>
+<p class="note" id="err"></p>
+</section>
+
+<section class="card ticket" id="ticket">
+<div class="brand">تذكرتك</div>
+<div class="big" id="code">CM-000</div>
+<p id="summary"></p>
+<div class="step on" id="s1">1 · أنت في الدور</div>
+<div class="step" id="s2">2 · قرب دورك — تعال الحين</div>
+<div class="step" id="s3">3 · الكرسي فاضي — تفضل</div>
+<button type="button" class="ghost" id="advance">لوحة الموظفين: تقدّم الدور (تجربة)</button>
+<a id="wa" href="#" target="_blank" rel="noopener"><button type="button">أكّد دوري واتساب المحل</button></a>
+</section>
+
+<p class="note">معاينة تجريبية من RATM باسم Cut &amp; More — ما تحجز موعدًا حقيقيًا ولا ترسل طلبًا. التفعيل يكون بقائمة أسعار المحل المعتمدة وواتسابه: ‎+968 7722 0010‎ · @cutandmore_oman</p>
+</main>
+<script>
+var ahead=2, stage=1;
+var service=document.getElementById('service');
+function render(){
+  var opt=service.options[service.selectedIndex];
+  document.getElementById('ahead').textContent=ahead;
+  document.getElementById('wait').textContent=ahead*Number(opt.dataset.mins);
+  document.getElementById('price').textContent=opt.dataset.price;
+}
+service.addEventListener('change',render);
+document.getElementById('plus').onclick=function(){ahead=Math.min(9,ahead+1);render();};
+document.getElementById('minus').onclick=function(){ahead=Math.max(0,ahead-1);render();};
+document.getElementById('join').onclick=function(){
+  var name=document.getElementById('name').value.trim();
+  if(!name){document.getElementById('err').textContent='اكتب اسمك أو رقمك أولًا عشان نثبت دورك.';return;}
+  document.getElementById('err').textContent='';
+  var opt=service.options[service.selectedIndex];
+  var code='CM-'+Math.floor(100+Math.random()*900);
+  document.getElementById('code').textContent=code;
+  document.getElementById('summary').textContent=name+' · '+opt.textContent+' · قدامك '+ahead+' · الانتظار التقريبي '+(ahead*Number(opt.dataset.mins))+' دقيقة · السعر: '+opt.dataset.price;
+  var msg='هلا Cut & More، أنا '+name+'. حجزت دوري '+code+' لخدمة '+opt.textContent+'، قدامي '+ahead+' والانتظار التقريبي '+(ahead*Number(opt.dataset.mins))+' دقيقة. السعر المعروض: '+opt.dataset.price+'. تأكدون دوري؟';
+  document.getElementById('wa').href='https://wa.me/96877220010?text='+encodeURIComponent(msg);
+  document.getElementById('ticket').style.display='block';
+  document.getElementById('ticket').scrollIntoView({behavior:'smooth'});
+};
+document.getElementById('advance').onclick=function(){
+  stage=Math.min(3,stage+1);
+  for(var i=1;i<=3;i++){document.getElementById('s'+i).className='step'+(i===stage?' on':'');}
+  if(ahead>0){ahead--;render();}
+};
+render();
+</script>
+</body>
+</html>
