@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطعم كتارة — متوفر اليوم؟ | نزوى</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f7f2e9;color:#2b2118}
+.wrap{max-width:520px;margin:auto;padding:16px}
+.hero{background:#3d2b1f;color:#fff;border-radius:18px;padding:20px}
+.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:4px 0;opacity:.92;line-height:1.7}
+.badge{display:inline-block;background:#c98a3d;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.card{background:#fff;border-radius:16px;padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h2{margin:0 0 8px;font-size:19px}.muted{color:#7a6a5c;font-size:14px;line-height:1.7}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0e7da}
+.item:last-child{border-bottom:0}.grow{flex:1}.name{font-weight:700}
+.tag{font-size:12px;border-radius:999px;padding:3px 9px;font-weight:700}
+.ok{background:#e6f4ea;color:#1c6b34}.out{background:#fde8e8;color:#a11}
+button{border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;font-family:inherit}
+.add{background:#3d2b1f;color:#fff}.add:disabled{background:#d8cfc4;color:#8a7d6f;cursor:not-allowed}
+.toggle{background:#efe6d8;color:#3d2b1f;font-size:12px;padding:7px 10px}
+select,input{width:100%;padding:12px;border:1px solid #ddd2c2;border-radius:12px;font-family:inherit;margin-top:6px}
+.cta{width:100%;background:#c98a3d;color:#fff;font-size:17px;padding:15px;margin-top:12px}
+.ticket{display:none;background:#2b2118;color:#fff;border-radius:16px;padding:18px;margin-top:14px;line-height:1.9}
+.ticket b{color:#f0c078}.big{font-size:22px;font-weight:800}
+.note{font-size:13px;background:#fff7e8;border:1px dashed #c98a3d;border-radius:12px;padding:10px;line-height:1.7}
+</style></head><body><div class="wrap">
+<div class="hero"><span class="badge">نزوى · إطلالة السطح</span>
+<h1>مطعم كتارة Kattara</h1>
+<p>أطباق عُمانية وإيطالية. الفطور 7:00–11:00 · الغداء والعشاء 12:00–23:00</p>
+<p><b>قبل ما تطلب: شوف وش متوفر اليوم فعلًا.</b> الصنف المنتهي مقفل هنا — ما بتكتشف بعد ساعة إنه خلص، ولا بيتبدّل طلبك بدون اختيارك.</p></div>
+
+<div class="card"><h2>متوفر اليوم؟</h2>
+<p class="muted">الموظف يحدّث اللوحة أول اليوم وكل ما خلص صنف. جرّب زر «خلص» عشان تشوف كيف ينقفل الطلب فورًا (وضع تجريبي).</p>
+<div id="menu"></div></div>
+
+<div class="card"><h2>طلبك</h2><div id="cart" class="muted">لسّا ما اخترت شي.</div>
+<label class="muted">إذا خلص صنف بعد طلبك، وش البديل اللي توافق عليه أنت؟
+<select id="sub"><option value="">اتصلوا بي قبل أي تبديل</option><option>حمص</option><option>سلطة جرجير وشمندر</option><option>عصير ليمون نعناع</option><option>احذفوه من الطلب</option></select></label>
+<label class="muted">وقت وصولك<input id="when" type="time"></label>
+<button class="cta" id="send">ثبّت الطلب واعطني وقت جاهزية</button>
+<p class="note">معاينة تجريبية: ما ترسل شي تلقائيًا. الأسعار يؤكدها المطعم عند التفعيل بقائمته المعتمدة — ما حطّينا أسعار من عندنا.</p></div>
+
+<div class="ticket" id="ticket"></div>
+<p class="muted" style="text-align:center">— RATM</p>
+</div>
+<script>
+const ITEMS=[
+ {id:'omani-breakfast',name:'فطور عُماني',cat:'فطور',mins:25,available:true},
+ {id:'shakshuka',name:'شكشوكة',cat:'فطور',mins:15,available:true},
+ {id:'labneh',name:'لبنة',cat:'فطور',mins:5,available:false},
+ {id:'tea',name:'شاي',cat:'مشروبات',mins:5,available:true},
+ {id:'shuwa',name:'شواء عُماني',cat:'رئيسي',mins:30,available:true},
+ {id:'thareed',name:'ثريد',cat:'رئيسي',mins:20,available:true},
+ {id:'salona',name:'صالونة',cat:'رئيسي',mins:20,available:true},
+ {id:'pasta',name:'باستا',cat:'إيطالي',mins:18,available:true},
+ {id:'pizza',name:'بيتزا',cat:'إيطالي',mins:20,available:true},
+ {id:'hummus',name:'حمص',cat:'مقبلات',mins:5,available:true},
+ {id:'lemon-mint',name:'عصير ليمون نعناع',cat:'مشروبات',mins:5,available:true},
+ {id:'sansebastian',name:'كيكة سان سيباستيان',cat:'حلو',mins:5,available:true}];
+const cart={};
+function canOrder(item){return item.available===true}
+function readyMinutes(ids){const m=ids.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);return m.length?Math.max(...m.map(i=>i.mins))+5:0}
+function validate(ids){if(!ids.length)return'اختر صنفًا واحدًا على الأقل';const out=ids.filter(id=>!canOrder(ITEMS.find(i=>i.id===id)));return out.length?'فيه صنف منتهي في طلبك — شيله أو اختر بديلك بنفسك':''}
+function render(){
+ document.getElementById('menu').innerHTML=ITEMS.map(i=>`<div class="item"><div class="grow"><div class="name">${i.name}</div><div class="muted">${i.cat} · تجهيز تقريبي ${i.mins} د</div></div>
+ <span class="tag ${i.available?'ok':'out'}">${i.available?'متوفر':'خلص اليوم'}</span>
+ <button class="toggle" onclick="flip('${i.id}')">${i.available?'خلص':'رجّعه'}</button>
+ <button class="add" ${i.available?'':'disabled'} onclick="add('${i.id}')">أضف</button></div>`).join('');
+ const ids=Object.keys(cart);
+ document.getElementById('cart').innerHTML=ids.length?ids.map(id=>{const i=ITEMS.find(x=>x.id===id);return `${i.name} × ${cart[id]} ${i.available?'':'<b style="color:#a11">(خلص — لازم ينشال)</b>'}`}).join('<br>'):'لسّا ما اخترت شي.';
+}
+function flip(id){const i=ITEMS.find(x=>x.id===id);i.available=!i.available;render()}
+function add(id){const i=ITEMS.find(x=>x.id===id);if(!canOrder(i))return;cart[id]=(cart[id]||0)+1;render()}
+document.getElementById('send').onclick=()=>{
+ const ids=Object.keys(cart),err=validate(ids),t=document.getElementById('ticket');
+ if(err){t.style.display='block';t.innerHTML='⚠️ '+err;return}
+ const when=document.getElementById('when').value,sub=document.getElementById('sub').value;
+ const ref='KT-'+Math.floor(1000+Math.random()*9000);
+ t.style.display='block';
+ t.innerHTML=`<div class="big">تذكرة ${ref}</div>طلبك مثبّت بالأصناف المتوفرة فقط.<br>
+ وقت الجاهزية الموعود: <b>${readyMinutes(ids)} دقيقة</b> من تأكيد المطعم${when?` · وصولك ${when}`:''}<br>
+ البديل المعتمد منك: <b>${sub||'اتصلوا بي قبل أي تبديل'}</b><br>
+ أول ما يوصل: الشاي والماء أولًا، وبعده الأطباق — كل صنف برقم تذكرتك، ما يضيع طلب أحد.`;
+};
+render();
+if(typeof module!=='undefined')module.exports={ITEMS,canOrder,readyMinutes,validate};
+</script></body></html>
