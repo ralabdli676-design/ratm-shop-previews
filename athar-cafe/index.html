@@ -1,0 +1,54 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>أثر | اطلب قبل ما توصل</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4ead9;color:#2d1d12;line-height:1.7}header{background:#2d1d12;color:#f4ead9;padding:22px 18px}h1{margin:0;font-size:34px}header p{margin:4px 0;color:#d8c3a5}main{max-width:680px;margin:auto;padding:16px}.card{background:#fffaf0;border:1px solid #d8c3a5;border-radius:16px;padding:16px;margin:14px 0}h2{margin:0 0 8px;font-size:21px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #d8c3a5}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid #8a5a33;background:#fff;font-size:20px}.qty b{display:inline-block;min-width:26px;text-align:center}label{display:block;margin:12px 0 4px;font-weight:bold}select,input{width:100%;padding:12px;border:1px solid #c9ad86;border-radius:10px;font-size:16px;background:#fff}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:9px 14px;border-radius:999px;border:1px solid #8a5a33;background:#fff;cursor:pointer}.chip.on{background:#8a5a33;color:#fff}.cta{width:100%;padding:15px;border:0;border-radius:12px;background:#8a5a33;color:#fff;font-size:18px;font-weight:bold;cursor:pointer}.ghost{background:#2d1d12}.steps{display:flex;justify-content:space-between;text-align:center;font-size:13px;margin:14px 0}.step{flex:1;opacity:.35}.step.on{opacity:1;font-weight:bold}.dot{width:34px;height:34px;line-height:34px;border-radius:50%;background:#d8c3a5;margin:0 auto 4px}.step.on .dot{background:#8a5a33;color:#fff}.bar{height:10px;background:#e7d7bd;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#8a5a33;transition:width .6s}.note{font-size:13px;color:#6b5138}#ticket{display:none;white-space:pre-wrap;background:#2d1d12;color:#f4ead9;padding:14px;border-radius:12px}a{color:#8a5a33;font-weight:bold}</style></head><body>
+<header><h1>أثــر | ATHAR</h1><p>قهوتك من نزوى… وأثرك لا يُنسى · بجانب قلعة نزوى · 8:30 صباحًا – 11 مساءً</p></header>
+<main>
+<section class="card"><h2>اطلب قبل ما توصل، وتابع طلبك بدل الانتظار</h2>
+<p>خلّص جولة القلعة والسوق وطلبك يتحضّر. اختر أصنافك ووقت وصولك، وبيوصلك رقم دور وحالة طلبك خطوة بخطوة — بدون ما توقف عند الكاونتر وتسأل «طلبنا وين وصل؟»</p>
+<p class="note">معاينة تجريبية: لا يُرسل طلب حقيقي من هذه الصفحة. عند التفعيل تُربط بواتساب الكافيه ولوحة تحضير للموظفين.</p></section>
+
+<section class="card"><h2>١) اختر طلبك</h2><div id="items"></div>
+<p class="note">الأصناف من منشورات وآراء زبائن أثر. السعر الظاهر للكابتشينو من رأي زبون منشور، وباقي الأسعار يؤكدها الكافيه قبل الدفع — لا سعر مخترع هنا.</p></section>
+
+<section class="card"><h2>٢) متى توصل ووين تجلس؟</h2>
+<label>أوصل بعد</label><div class="chips" id="eta"><button class="chip on" data-v="10">١٠ دقائق</button><button class="chip" data-v="15">١٥ دقيقة</button><button class="chip" data-v="20">٢٠ دقيقة</button></div>
+<label>الجلسة</label><div class="chips" id="seat"><button class="chip on" data-v="التراس المطل على القلعة">التراس</button><button class="chip" data-v="داخل الكافيه">داخلي</button><button class="chip" data-v="استلام سفري">سفري</button></div>
+<label for="name">الاسم أو رقم الطاولة</label><input id="name" placeholder="مثال: طاولة التراس ٤">
+<p><button class="cta" id="go">جهّز طلبي واعطني رقم الدور</button></p><p class="note" id="err"></p></section>
+
+<section class="card" id="track" style="display:none"><h2>٣) حالة طلبك <span id="ref"></span></h2>
+<div class="steps"><div class="step on" id="s0"><div class="dot">١</div>استلمناه</div><div class="step" id="s1"><div class="dot">٢</div>يتحضّر</div><div class="step" id="s2"><div class="dot">٣</div>جاهز</div></div>
+<div class="bar"><i id="fill"></i></div><p id="status"></p>
+<p><button class="cta ghost" id="advance">محاكاة: الموظف يحدّث الحالة</button></p>
+<div id="ticket"></div>
+<p><a id="wa" href="#" target="_blank" rel="noopener">إرسال نفس الطلب لواتساب الكافيه عند التفعيل</a></p></section>
+
+<section class="card"><h2>لوحة الموظفين (نفس الطلب، من الجهة الثانية)</h2>
+<p>كل طلب مسبق يظهر برقم دوره ووقت وصول صاحبه وجلسته، فيتحضّر بترتيب الوصول لا بترتيب الوقوف عند الكاونتر. الزبون يشوف حالته، والموظف ما ينقطع عن التحضير للرد على «وين طلبي؟»</p>
+<p class="note">للتواصل: <a href="tel:+96877040004">+968 77040004</a> · إنستغرام <a href="https://www.instagram.com/athar.cafe/">@athar.cafe</a></p></section>
+</main>
+<script>
+const MENU=[["هوت تشوكلت",null],["روز لاتيه",null],["كابتشينو",1.6],["كيكة الرمان",null],["كيكة الزعفران",null],["كيكة التمر",null],["كرواسون البيض والجبن",null],["فرنش توست",null]];
+const qty=MENU.map(()=>0);let eta=10,seat="التراس المطل على القلعة",stage=0;
+const items=document.getElementById('items');
+MENU.forEach((m,i)=>{const d=document.createElement('div');d.className='item';
+d.innerHTML=`<span>${m[0]}<br><small>${m[1]?m[1].toFixed(3)+' ر.ع (بحسب رأي منشور)':'السعر يؤكده الكافيه'}</small></span><span class="qty"><button data-i="${i}" data-d="-1">−</button><b id="q${i}">0</b><button data-i="${i}" data-d="1">+</button></span>`;items.appendChild(d);});
+items.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;qty[i]=Math.max(0,Math.min(9,qty[i]+ +b.dataset.d));document.getElementById('q'+i).textContent=qty[i];});
+function chips(id,fn){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;[...e.currentTarget.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');fn(b.dataset.v);});}
+chips('eta',v=>eta=+v);chips('seat',v=>seat=v);
+function buildOrder(ref,name){const lines=MENU.map((m,i)=>qty[i]?`${m[0]} × ${qty[i]}`:null).filter(Boolean);
+return `طلب مسبق أثر ${ref}\n${lines.join('\n')}\nالوصول بعد: ${eta} دقيقة\nالجلسة: ${seat}\nالاسم/الطاولة: ${name}`;}
+document.getElementById('go').onclick=()=>{const name=document.getElementById('name').value.trim();
+const err=document.getElementById('err');
+if(!qty.some(q=>q>0)){err.textContent='اختر صنفًا واحدًا على الأقل.';return;}
+if(!name){err.textContent='اكتب الاسم أو رقم الطاولة عشان نعرف طلبك.';return;}
+err.textContent='';stage=0;const ref='ATH-'+Math.floor(1000+Math.random()*9000);
+document.getElementById('ref').textContent=ref;
+const text=buildOrder(ref,name);const t=document.getElementById('ticket');t.style.display='block';t.textContent=text;
+document.getElementById('wa').href='https://wa.me/96877040004?text='+encodeURIComponent(text);
+document.getElementById('track').style.display='block';render();
+document.getElementById('track').scrollIntoView({behavior:'smooth'});};
+function render(){[0,1,2].forEach(i=>document.getElementById('s'+i).classList.toggle('on',i<=stage));
+document.getElementById('fill').style.width=[33,66,100][stage]+'%';
+document.getElementById('status').textContent=['استلمنا طلبك. دورك محفوظ، كمّل جولتك.','طلبك يتحضّر الحين على وقت وصولك.','طلبك جاهز. تفضّل لجلستك.'][stage];}
+document.getElementById('advance').onclick=()=>{stage=Math.min(2,stage+1);render();};
+</script></body></html>
