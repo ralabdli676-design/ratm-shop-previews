@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Pista Cafe بوشر — مفتوح الحين؟ كيك اليوم متى انخبز؟ وطلب مسبق بسعر واضح قبل ما توصل.">
+<meta property="og:title" content="Pista Cafe — لوحة اليوم">
+<meta property="og:description" content="حالة الفتح، كيك اليوم ووقت خبزه، وطلب مسبق بسعر واضح وتذكرة برقم مرجع.">
+<meta property="og:type" content="website">
+<title>Pista Cafe — لوحة اليوم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f7f3ea;color:#22301f;line-height:1.7}
+.wrap{max-width:480px;margin:auto;padding:16px}
+header{background:#2e5b34;color:#fff;border-radius:18px;padding:20px;text-align:center}
+.logo{width:64px;height:64px;border-radius:50%;background:#e9f2df;color:#2e5b34;display:grid;place-items:center;margin:auto;font-weight:800;font-size:20px}
+h1{margin:8px 0 0;font-size:26px}.sub{opacity:.92;font-size:14px}
+.card{background:#fff;border:1px solid #e3dccb;border-radius:16px;padding:16px;margin-top:14px}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.open{background:#dff2d8;color:#1e5b27}.closed{background:#f6d9d4;color:#8a2a1d}
+.fresh{background:#dff2d8;color:#1e5b27}.yday{background:#fbeecb;color:#7a5a00}.old{background:#f6d9d4;color:#8a2a1d}
+button{background:#2e5b34;color:#fff;border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
+button.alt{background:#fff;color:#2e5b34;border:2px solid #2e5b34}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b7791f;outline-offset:2px}
+select,input{width:100%;padding:10px;min-height:48px;border:1px solid #999;border-radius:10px;font-size:16px;margin:6px 0 12px;background:#fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
+.qty{display:flex;gap:6px;align-items:center}.qty button{width:44px;height:44px;min-height:44px;padding:0;margin:0;border-radius:50%}
+.qty b{min-width:1.5em;text-align:center}
+.note{font-size:13px;color:#555}.total{font-size:20px;font-weight:800}
+pre{white-space:pre-wrap;background:#f7f3ea;border-radius:12px;padding:12px;font-family:inherit}
+a{color:#2e5b34;font-weight:700}
+.owner-strip{margin-top:14px;padding:10px 14px;border:1px dashed #b7791f;border-radius:12px;background:#fff8e6;color:#5b4300;font-size:13px;text-align:center}
+</style></head><body><div class="wrap">
+<header><div class="logo" aria-hidden="true">Pista</div><h1>Pista Cafe</h1>
+<div class="sub">بوشر، بجانب بانوراما مول. قبل ما تتحرك: مفتوح الحين؟ كيك اليوم متى انخبز؟ وكم بتدفع بالضبط؟</div>
+<p><span id="status" class="badge" aria-live="polite">…</span></p>
+<div class="sub" id="hoursLine"></div></header>
+
+<section class="card"><h2>كيك اليوم — متى انخبز؟</h2>
+<p class="note">كل قطعة مكتوب متى انخبزت وكم باقي منها. اللي يعدّي يومين يطلع من العرض، ما ينباع لك على إنه جديد. (بيانات تجريبية في المعاينة، يحدّثها الموظف عند التفعيل.)</p>
+<div id="cakes"></div></section>
+
+<section class="card"><h2>اطلب قبل ما توصل، والسعر واضح</h2>
+<p class="note">الأسعار من قائمة Pista Cafe المنشورة على Talabat، وقد تختلف داخل الفرع — يؤكدها الكافيه قبل الدفع. ما في مفاجأة عند الكاشير.</p>
+<div id="menu"></div>
+<label>اسمك<input id="name" autocomplete="name" placeholder="مثال: سالم"></label>
+<label>وقت الاستلام اليوم (توقيت عُمان)<input id="pickup" type="time"></label>
+<div class="row"><span>المجموع (يؤكده الكافيه قبل الدفع)</span><span class="total" id="total">0.000 ر.ع</span></div>
+<button id="make">جهّز تذكرة الطلب</button>
+<pre id="ticket" hidden aria-live="polite"></pre>
+<button id="copy" class="alt" hidden>انسخ التذكرة</button>
+<p class="note">معاينة تجريبية: ما يُرسل شيء تلقائيًا. عند التفعيل تصل التذكرة للكافيه ويؤكدها برقم مرجع.</p></section>
+
+<section class="card"><h2>تواصل</h2>
+<p>الهاتف: <a href="tel:+96824591005" dir="ltr">+968 24 591005</a><br>
+إنستغرام: <a href="https://www.instagram.com/pista.cafe">@pista.cafe</a></p>
+<p class="note">الأحد–الخميس ٦ صباحًا–١٢ منتصف الليل، الجمعة والسبت ٨ صباحًا–١٢ منتصف الليل.</p></section>
+<p class="owner-strip">هذه معاينة تجريبية من RATM — عند التفعيل تُضبط الأسعار والساعات وبيانات الكيك مع الكافيه.</p>
+</div>
+<script>
+// منطق نقي قابل للاختبار — اليوم: الأحد=0 ... الجمعة=5، السبت=6
+function openHour(day){return (day===5||day===6)?8:6}
+function isOpenParts(day,hourFloat){return hourFloat>=openHour(day)&&hourFloat<24}
+function statusText(day,hourFloat){return isOpenParts(day,hourFloat)?"مفتوح الحين — لين 12 منتصف الليل":"مغلق الحين — يفتح اليوم "+openHour(day)+":00 صباحًا"}
+function freshness(bakeISO,nowMs){var ageH=(nowMs-new Date(bakeISO).getTime())/36e5;
+  if(ageH<0)return{label:"يُخبز قريبًا",cls:"yday",sellable:false,ageH:ageH};
+  if(ageH<=24)return{label:"انخبز اليوم",cls:"fresh",sellable:true,ageH:ageH};
+  if(ageH<=48)return{label:"انخبز أمس",cls:"yday",sellable:true,ageH:ageH};
+  return{label:"انتهت صلاحية العرض",cls:"old",sellable:false,ageH:ageH}}
+function cartTotal(items){return items.reduce(function(s,i){return s+i.price*i.qty},0)}
+// وقت الاستلام: داخل ساعات اليوم وليس في الماضي (بهامش دقيقة واحدة)
+function validPickup(day,timeStr,nowHourFloat){
+  if(!timeStr)return{ok:false,reason:"اختر وقت الاستلام."};
+  var p=timeStr.split(":");var h=+p[0]+(+p[1])/60;
+  if(!(h>=openHour(day)&&h<24))return{ok:false,reason:"وقت الاستلام خارج ساعات العمل اليوم. اختر وقتًا بعد الفتح وقبل منتصف الليل."};
+  if(h<nowHourFloat-1/60)return{ok:false,reason:"هذا الوقت مضى اليوم. اختر وقتًا لاحقًا."};
+  return{ok:true,hour:h}}
+// الآن بتوقيت عُمان مهما كان توقيت جهاز الزبون
+function muscatNow(date){
+  var parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Muscat",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(date||new Date());
+  var m={};parts.forEach(function(p){m[p.type]=p.value});
+  var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  return{day:days[m.weekday],hourFloat:(+m.hour%24)+(+m.minute)/60}}
+if(typeof module!=="undefined"){module.exports={openHour:openHour,isOpenParts:isOpenParts,statusText:statusText,freshness:freshness,cartTotal:cartTotal,validPickup:validPickup,muscatNow:muscatNow}}
+
+if(typeof document!=="undefined"){
+var MENU=[
+ {name:"آيس أمريكانو",price:1.700,qty:0},{name:"آيس كافيه لاتيه",price:1.900,qty:0},
+ {name:"كافيه لاتيه",price:1.700,qty:0},{name:"آيس كافيه موكا",price:2.300,qty:0},
+ {name:"Pista Signature Hot",price:2.500,qty:0},{name:"شاي فراولة مثلج (وسط)",price:2.700,qty:0}];
+// أمثلة معاينة موسومة: أسماء كيك مذكورة في آراء الزبائن
+var nowMs=Date.now();
+function isoHoursAgo(h){return new Date(nowMs-h*36e5).toISOString()}
+var CAKES=[
+ {name:"كيك الشوكولاتة",bake:isoHoursAgo(5),left:6},
+ {name:"تشيز كيك",bake:isoHoursAgo(30),left:3},
+ {name:"كيك الجزر",bake:isoHoursAgo(60),left:2}];
+var ticketRef=null;
+
+function renderStatus(){var n=muscatNow();var el=document.getElementById("status");
+  var open=isOpenParts(n.day,n.hourFloat);el.textContent=statusText(n.day,n.hourFloat);
+  el.className="badge "+(open?"open":"closed");
+  document.getElementById("hoursLine").textContent="يفتح اليوم "+openHour(n.day)+" صباحًا ويغلق ١٢ منتصف الليل — بتوقيت عُمان";}
+function renderCakes(){var el=document.getElementById("cakes");el.innerHTML="";
+  CAKES.forEach(function(c){var f=freshness(c.bake,Date.now());
+    var div=document.createElement("div");div.className="row";
+    div.innerHTML="<span>"+c.name+"<br><small>باقي "+c.left+" قطع</small></span>"+
+      "<span class='badge "+f.cls+"'>"+f.label+"</span>";
+    if(!f.sellable)div.style.opacity=.45;el.appendChild(div);});}
+function renderMenu(){var el=document.getElementById("menu");el.innerHTML="";
+  MENU.forEach(function(m){var div=document.createElement("div");div.className="row";
+    div.innerHTML="<span>"+m.name+"<br><small>"+m.price.toFixed(3)+" ر.ع</small></span>";
+    var q=document.createElement("span");q.className="qty";
+    var minus=document.createElement("button");minus.textContent="−";minus.setAttribute("aria-label","إنقاص "+m.name);
+    var num=document.createElement("b");num.textContent=m.qty;num.setAttribute("aria-label","الكمية "+m.qty);
+    var plus=document.createElement("button");plus.textContent="+";plus.setAttribute("aria-label","زيادة "+m.name);
+    minus.onclick=function(){if(m.qty>0){m.qty--;ticketRef=null;renderMenu()}};
+    plus.onclick=function(){m.qty++;ticketRef=null;renderMenu()};
+    q.append(minus,num,plus);div.appendChild(q);el.appendChild(div);});
+  document.getElementById("total").textContent=cartTotal(MENU).toFixed(3)+" ر.ع";}
+document.getElementById("make").onclick=function(){
+  var t=document.getElementById("ticket");t.hidden=false;
+  var chosen=MENU.filter(function(m){return m.qty>0});
+  if(!chosen.length){t.textContent="اختر صنفًا واحدًا على الأقل.";return}
+  var name=document.getElementById("name").value.trim();
+  if(!name){t.textContent="اكتب اسمك عشان نجهّز التذكرة باسمك.";return}
+  var n=muscatNow();
+  var pickup=document.getElementById("pickup").value;
+  var v=validPickup(n.day,pickup,n.hourFloat);
+  if(!v.ok){t.textContent=v.reason;return}
+  if(!ticketRef)ticketRef="PC-"+Math.floor(1000+Math.random()*9000);
+  var lines=["طلب Pista Cafe — مرجع "+ticketRef,"الاسم: "+name,"الاستلام: "+pickup+" (توقيت عُمان)"];
+  chosen.forEach(function(m){lines.push(m.name+" × "+m.qty+" = "+(m.price*m.qty).toFixed(3)+" ر.ع")});
+  lines.push("المجموع (يؤكده الكافيه قبل الدفع): "+cartTotal(MENU).toFixed(3)+" ر.ع");
+  t.textContent=lines.join("\n");
+  var copyBtn=document.getElementById("copy");copyBtn.hidden=false;copyBtn.textContent="انسخ التذكرة";};
+document.getElementById("copy").onclick=function(){
+  var btn=this;var text=document.getElementById("ticket").textContent;
+  function done(){btn.textContent="اننسخت ✓"}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done()}catch(e){btn.textContent="انسخها يدويًا من فوق"}
+    ta.remove();}};
+renderStatus();renderCakes();renderMenu();
+setInterval(renderStatus,60000);
+}
+</script></body></html>
