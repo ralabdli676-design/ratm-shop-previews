@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molten Chocolate Cafe — معاينة RATM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#14100c;color:#f5ead9}
+header{padding:28px 20px 18px;text-align:center;background:radial-gradient(600px 240px at 50% -60px,#5a3d16,transparent)}
+h1{margin:0;font-size:28px;letter-spacing:.5px}h1 span{color:#d9a441}
+.sub{color:#cbb894;margin-top:6px;font-size:14px}
+.badge{display:inline-block;margin-top:12px;padding:5px 12px;border:1px solid #d9a441;border-radius:999px;color:#e8c476;font-size:12px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#1e1811;border:1px solid #3a2d1b;border-radius:16px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:19px}.hint{color:#b7a37e;font-size:13px;margin:0 0 14px;line-height:1.7}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed #3a2d1b}
+.item:last-child{border-bottom:0}.item b{font-size:16px}.item small{display:block;color:#b7a37e;margin-top:2px}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:36px;height:36px;border-radius:10px;border:1px solid #d9a441;background:transparent;color:#e8c476;font-size:18px;cursor:pointer}
+.qty output{min-width:20px;text-align:center;font-weight:700}
+label{display:block;margin:14px 0 6px;font-size:14px;color:#e8c476}
+select,input{width:100%;padding:12px;border-radius:10px;border:1px solid #3a2d1b;background:#14100c;color:#f5ead9;font-size:15px}
+.cta{width:100%;margin-top:16px;padding:15px;border:0;border-radius:12px;background:#d9a441;color:#1c1305;font-size:17px;font-weight:800;cursor:pointer}
+.cta:disabled{background:#4a3a20;color:#9a8663;cursor:not-allowed}
+.ticket{display:none;text-align:center}.ticket.show{display:block}
+.tnum{font-size:42px;font-weight:900;color:#e8c476;margin:6px 0}
+.promise{font-size:16px}.promise b{color:#e8c476}
+.steps{display:flex;justify-content:space-between;margin:18px 0 4px;font-size:12px;color:#9a8663}
+.steps span.on{color:#e8c476;font-weight:800}
+.bar{height:8px;background:#332818;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#d9a441;transition:width .4s}
+.check{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed #3a2d1b;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:#d9a441}
+.guard{margin-top:12px;padding:12px;border-radius:10px;background:#2a1e0e;color:#e8c476;font-size:14px;line-height:1.7}
+.ready{display:none;margin-top:14px;padding:14px;border-radius:12px;background:#1d2b16;color:#bfe39a;font-weight:800}
+.ready.show{display:block}
+footer{text-align:center;color:#8d7a58;font-size:12px;padding:8px 20px 30px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <h1>MOLTEN <span>CHOCOLATE</span> CAFE</h1>
+  <div class="sub">فرع Mall of Oman — طلبك ما يطلع ناقص، ولا تنتظر بدون ما تعرف متى يجهز</div>
+  <span class="badge">معاينة تجريبية من RATM — الأصناف والأوقات محاكاة، بدون أسعار</span>
+</header>
+<main>
+  <section class="card" id="orderCard">
+    <h2>١) اختر طلبك وراجعه قبل الإرسال</h2>
+    <p class="hint">الملخص يظهر لك قبل التأكيد، فما يوصل المطبخ طلب مختلف عن اللي اخترته.</p>
+    <div id="items"></div>
+    <label for="table">رقم الطاولة (محاكاة)</label>
+    <input id="table" inputmode="numeric" placeholder="مثال: 7">
+    <label for="load">ازدحام الفرع الآن (يحدده الموظفون)</label>
+    <select id="load">
+      <option value="0">هادئ</option>
+      <option value="8" selected>متوسط</option>
+      <option value="18">مزدحم</option>
+    </select>
+    <div class="guard" id="summary">لسا ما اخترت شيء.</div>
+    <button class="cta" id="place" disabled>أكّد الطلب وخذ رقمك</button>
+  </section>
+
+  <section class="card ticket" id="ticketCard">
+    <h2>٢) تذكرتك</h2>
+    <div class="tnum" id="tnum">—</div>
+    <p class="promise" id="promise"></p>
+    <div class="steps"><span id="s1" class="on">استلمنا الطلب</span><span id="s2">قيد التحضير</span><span id="s3">جاهز كامل</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <p class="hint" id="elapsed" style="margin-top:10px"></p>
+  </section>
+
+  <section class="card" id="staffCard" style="display:none">
+    <h2>٣) لوحة الموظفين — حارس الاكتمال</h2>
+    <p class="hint">زر «جاهز» مقفل لين يعلّم الموظف على كل صنف في الطلب. صنف ناقص = الطلب ما يُسلَّم.</p>
+    <div id="checks"></div>
+    <div class="guard" id="guardMsg"></div>
+    <button class="cta" id="readyBtn" disabled>الطلب جاهز وكامل</button>
+    <div class="ready" id="readyMsg"></div>
+    <button class="cta" id="again" style="background:transparent;border:1px solid #d9a441;color:#e8c476;display:none">طلب جديد</button>
+  </section>
+</main>
+<footer>معاينة RATM التوضيحية — ليست صفحة رسمية للفرع، ولا تستقبل طلبات حقيقية.<br>عند التفعيل تُربط بقائمة الفرع وأسعاره المعتمدة وواتسابه.</footer>
+<script>
+const MENU=[
+ {id:'americano',name:'أمريكانو',note:'مشروب — مثال محاكاة',mins:4},
+ {id:'fondue',name:'فوندو شوكولاتة',note:'حلوى — مثال محاكاة',mins:10},
+ {id:'breakfast',name:'طبق فطور',note:'فطور — مثال محاكاة',mins:14},
+ {id:'cake',name:'قطعة كيك شوكولاتة',note:'حلوى — مثال محاكاة',mins:6}
+];
+const qty={}; MENU.forEach(m=>qty[m.id]=0);
+const $=id=>document.getElementById(id);
+const itemsEl=$('items');
+MENU.forEach(m=>{
+  const row=document.createElement('div');row.className='item';
+  row.innerHTML=`<div><b>${m.name}</b><small>${m.note}</small></div>
+   <div class="qty"><button aria-label="إنقاص" data-d="-1" data-id="${m.id}">−</button>
+   <output id="q-${m.id}">0</output>
+   <button aria-label="زيادة" data-d="1" data-id="${m.id}">+</button></div>`;
+  itemsEl.appendChild(row);
+});
+function chosen(){return MENU.filter(m=>qty[m.id]>0)}
+function promiseMins(){
+  const c=chosen(); if(!c.length) return 0;
+  const longest=Math.max(...c.map(m=>m.mins));
+  const extra=c.reduce((s,m)=>s+qty[m.id],0)-1;
+  return longest+extra*2+Number($('load').value);
+}
+function refresh(){
+  MENU.forEach(m=>$('q-'+m.id).textContent=qty[m.id]);
+  const c=chosen();
+  $('place').disabled=!c.length;
+  $('summary').textContent=c.length
+    ? 'ملخص طلبك: '+c.map(m=>`${m.name} × ${qty[m.id]}`).join('، ')+` — الوقت الموعود تقريبًا ${promiseMins()} دقيقة من التأكيد.`
+    : 'لسا ما اخترت شيء.';
+}
+itemsEl.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const id=b.dataset.id;
+  qty[id]=Math.max(0,Math.min(9,qty[id]+Number(b.dataset.d)));
+  refresh();
+});
+$('load').addEventListener('change',refresh);
+let timer=null,startedAt=0,promised=0;
+$('place').addEventListener('click',()=>{
+  const c=chosen(); if(!c.length) return;
+  promised=promiseMins(); startedAt=Date.now();
+  const num='M-'+Math.floor(100+Math.random()*900);
+  $('tnum').textContent=num;
+  const table=$('table').value.trim();
+  $('promise').innerHTML=`طاولة <b>${table||'—'}</b> · يجهز خلال <b>${promised} دقيقة</b> تقريبًا — وإذا تأخر عن الوعد يظهر تنبيه للموظفين.`;
+  $('ticketCard').classList.add('show');
+  $('staffCard').style.display='block';
+  $('orderCard').style.opacity=.55; $('place').disabled=true;
+  const checks=$('checks'); checks.innerHTML='';
+  c.forEach(m=>{
+    for(let i=1;i<=qty[m.id];i++){
+      const lab=document.createElement('label');lab.className='check';
+      lab.innerHTML=`<input type="checkbox" class="chk"> ${m.name}${qty[m.id]>1?' ('+i+' من '+qty[m.id]+')':''} — جاهز على الصينية`;
+      checks.appendChild(lab);
+    }
+  });
+  updateGuard();
+  $('s2').classList.add('on');
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    const sec=Math.floor((Date.now()-startedAt)/1000);
+    $('elapsed').textContent=`مرّ ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')} من الوعد (${promised} دقيقة) — محاكاة مسرّعة للعرض.`;
+    $('barFill').style.width=Math.min(100,sec/(promised*6))+'%';
+  },500);
+  $('ticketCard').scrollIntoView({behavior:'smooth'});
+});
+function updateGuard(){
+  const all=[...document.querySelectorAll('.chk')];
+  const done=all.filter(x=>x.checked).length;
+  $('readyBtn').disabled=done!==all.length||!all.length;
+  $('guardMsg').textContent=done===all.length
+    ? 'كل الأصناف معلّمة — تقدر تسلّم الطلب كاملًا.'
+    : `باقي ${all.length-done} صنف ما تعلّم عليه — زر «جاهز» مقفل حتى يكتمل الطلب.`;
+  $('barFill').style.width=(all.length?done/all.length*100:0)+'%';
+}
+$('checks').addEventListener('change',updateGuard);
+$('readyBtn').addEventListener('click',()=>{
+  clearInterval(timer);
+  $('s3').classList.add('on');
+  $('readyMsg').textContent='طلبك جاهز وكامل — كل صنف تحقق منه الموظف قبل التسليم.';
+  $('readyMsg').classList.add('show');
+  $('again').style.display='block';
+});
+$('again').addEventListener('click',()=>location.reload());
+refresh();
+</script>
+</body>
+</html>
