@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>شاي و شواية — معاينة RATM</title>
+<style>
+:root{--purple:#4b1d8f;--purple2:#673ab7;--yellow:#ffc61a;--ink:#241335;--bg:#faf7ff;--card:#fff;--muted:#6b5b80;--ok:#0a7d4f;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:var(--purple);color:#fff;padding:22px 18px 18px;text-align:center}
+header .logo{font-size:34px;font-weight:900;color:var(--yellow);letter-spacing:.5px}
+header p{margin:4px 0 0;color:#e6dbff;font-size:15px}
+.badge{display:inline-block;background:var(--yellow);color:var(--purple);font-weight:800;border-radius:999px;padding:2px 14px;font-size:13px;margin-top:10px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+.card{background:var(--card);border:1px solid #e7ddf7;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(75,29,143,.06)}
+h2{margin:0 0 6px;font-size:20px;color:var(--purple)}
+.small{color:var(--muted);font-size:14px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #eadffd}
+.item:last-child{border-bottom:none}
+.item b{font-size:16px}.item span{display:block;color:var(--muted);font-size:13px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--purple);background:#fff;color:var(--purple);font-size:20px;font-weight:900;cursor:pointer}
+.qty output{min-width:22px;text-align:center;font-weight:800}
+.lane{font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;background:#efe7ff;color:var(--purple)}
+.lane.grill{background:#fff1c2;color:#7a5b00}
+button.cta{width:100%;background:var(--purple);color:#fff;border:none;border-radius:14px;padding:15px;font-size:18px;font-weight:900;cursor:pointer;margin-top:12px}
+button.cta:disabled{background:#b9a8d6;cursor:not-allowed}
+button.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple)}
+.ticket{text-align:center;border:2px dashed var(--purple2);border-radius:16px;padding:16px;background:#f4efff}
+.ticket .num{font-size:44px;font-weight:900;color:var(--purple)}
+.step{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.step input{width:22px;height:22px;margin-top:4px;accent-color:var(--purple)}
+.timer{font-size:30px;font-weight:900;text-align:center;color:var(--purple);direction:ltr}
+.locked{color:var(--bad);font-weight:800}.ready{color:var(--ok);font-weight:900;font-size:18px;text-align:center}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">شاي و شواية</div>
+  <p>الخوض — بجانب مركز الخوض الصحي · من 6 صباحًا إلى 1 فجرًا</p>
+  <span class="badge">معاينة توضيحية من RATM — محاكاة، لا تستقبل طلبات حقيقية</span>
+</header>
+<main>
+  <section class="card">
+    <h2>اطلب قبل ما توصل، بدون ما تنادي عند الكاونتر</h2>
+    <p class="small">اختر أصنافك من جوالك، ويوصلك رقم تذكرة ووقت استلام. الشاي يمشي في مسار سريع، والشواية لها «حارس استواء» ما يخلي الطلب يطلع قبل ما يستوي من الداخل.</p>
+    <div id="menu"></div>
+    <label class="small">اسم الاستلام (اختياري)
+      <input id="name" type="text" placeholder="مثال: أبو فهد" style="width:100%;padding:11px;border:1px solid #d9c9f5;border-radius:10px;font-size:16px;margin-top:4px">
+    </label>
+    <button class="cta" id="orderBtn" disabled>أكّد الطلب وخُذ رقمك</button>
+    <p class="small" id="summary">ما اخترت شيء بعد.</p>
+  </section>
+
+  <section class="card hidden" id="ticketCard">
+    <div class="ticket">
+      <div class="small">رقم تذكرتك</div>
+      <div class="num" id="ticketNum">—</div>
+      <div id="ticketInfo"></div>
+    </div>
+    <p class="small">عند الوصول اعرض الرقم فقط — طلبك جاهز باسمك، بدون شرح أو انتظار عند الكاونتر.</p>
+  </section>
+
+  <section class="card hidden" id="staffCard">
+    <h2>لوحة الموظفين — حارس الاستواء</h2>
+    <p class="small">زر «جاهز للاستلام» مقفل لين يخلص مؤقّت الشواية الأدنى ويعلّم الموظف على فحص القطع من الداخل. جرّب: المؤقّت هنا مضغوط للمحاكاة (10 ثوانٍ بدل وقت الشوي الحقيقي).</p>
+    <div class="timer" id="timer">00:10</div>
+    <div id="checks"></div>
+    <button class="cta" id="readyBtn" disabled>جاهز للاستلام</button>
+    <p class="locked" id="lockMsg"></p>
+    <p class="ready hidden" id="readyMsg">الطلب جاهز وكامل — ينادى برقم التذكرة.</p>
+    <button class="cta ghost" id="resetBtn">طلب جديد</button>
+  </section>
+</main>
+<footer>معاينة RATM التوضيحية باسم «شاي و شواية» — ليست الصفحة الرسمية للمحل، والأصناف من قائمتهم المنشورة، والأسعار والواتساب المعتمدة تُفعَّل عند الاتفاق.</footer>
+<script>
+"use strict";
+var MENU=[
+ {id:"karak",name:"شاي كرك",desc:"الأشهر عندهم",lane:"tea",mins:3},
+ {id:"shawaya",name:"دجاج شواية",desc:"على الفحم — يحتاج حارس الاستواء",lane:"grill",mins:18},
+ {id:"crispy",name:"برجر كرسبي",desc:"دجاج مقرمش",lane:"grill",mins:12},
+ {id:"hotdog",name:"هوت دوج براتا",desc:"ملفوف بخبز البراتا",lane:"grill",mins:10},
+ {id:"alfredo",name:"باستا ألفريدو",desc:"صوص كريمي",lane:"grill",mins:14},
+ {id:"club",name:"كلوب ساندويش",desc:"مع بطاطس",lane:"grill",mins:10},
+ {id:"mint",name:"ليمون نعناع",desc:"عصير طازج",lane:"tea",mins:4}
+];
+var cart={},ticketSeq=100,grillTimer=null,grillLeft=0,checksState={};
+function el(id){return document.getElementById(id);}
+function laneLabel(l){return l==="tea"?"مسار الشاي السريع":"مسار الشواية";}
+function renderMenu(){
+  var html="";
+  MENU.forEach(function(m){
+    var q=cart[m.id]||0;
+    html+='<div class="item"><div><b>'+m.name+'</b> <span class="lane '+(m.lane==="grill"?"grill":"")+'">'+laneLabel(m.lane)+'</span><span>'+m.desc+'</span></div>'
+      +'<div class="qty"><button data-dec="'+m.id+'" aria-label="إنقاص">−</button><output id="q-'+m.id+'">'+q+'</output><button data-inc="'+m.id+'" aria-label="زيادة">+</button></div></div>';
+  });
+  el("menu").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-inc]"),function(b){b.onclick=function(){cart[b.getAttribute("data-inc")]=(cart[b.getAttribute("data-inc")]||0)+1;renderMenu();renderSummary();};});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-dec]"),function(b){b.onclick=function(){var id=b.getAttribute("data-dec");cart[id]=Math.max(0,(cart[id]||0)-1);renderMenu();renderSummary();};});
+}
+function cartItems(){return MENU.filter(function(m){return (cart[m.id]||0)>0;});}
+function promisedMins(){
+  var items=cartItems();if(!items.length)return 0;
+  var longest=Math.max.apply(null,items.map(function(m){return m.mins;}));
+  var units=items.reduce(function(s,m){return s+cart[m.id];},0);
+  return longest+Math.max(0,units-2)*2;
+}
+function renderSummary(){
+  var items=cartItems();
+  el("orderBtn").disabled=!items.length;
+  el("summary").textContent=items.length
+    ? "طلبك: "+items.map(function(m){return m.name+" ×"+cart[m.id];}).join("، ")+" — جاهز تقريبًا خلال "+promisedMins()+" دقيقة."
+    : "ما اخترت شيء بعد.";
+}
+function requiredChecks(){
+  var list=[];
+  cartItems().forEach(function(m){
+    for(var i=1;i<=cart[m.id];i++){
+      list.push({key:m.id+"-"+i,label:m.name+" ("+i+") — "+(m.lane==="grill"?"فحص الاستواء من الداخل (قطع وتأكد)":"جاهز ومغطى")});
+    }
+  });
+  return list;
+}
+function hasGrill(){return cartItems().some(function(m){return m.lane==="grill";});}
+function updateReady(){
+  var checks=requiredChecks();
+  var allChecked=checks.length>0&&checks.every(function(c){return checksState[c.key];});
+  var timerDone=!hasGrill()||grillLeft<=0;
+  var ok=allChecked&&timerDone;
+  el("readyBtn").disabled=!ok;
+  el("lockMsg").textContent=ok?"":("مقفل: "+(!timerDone?"مؤقّت الشواية ما خلص بعد. ":"")+(!allChecked?"باقي فحوصات ما تعلّمت.":""));
+  return ok;
+}
+function fmt(s){return "00:"+(s<10?"0":"")+s;}
+function startOrder(){
+  ticketSeq+=1;
+  var name=el("name").value.trim();
+  el("ticketNum").textContent=ticketSeq;
+  el("ticketInfo").textContent=(name?("باسم "+name+" — "):"")+"الاستلام المتوقع خلال "+promisedMins()+" دقيقة. الشاي يجهز أول في مساره السريع.";
+  el("ticketCard").classList.remove("hidden");
+  el("staffCard").classList.remove("hidden");
+  el("readyMsg").classList.add("hidden");
+  checksState={};
+  el("checks").innerHTML=requiredChecks().map(function(c){
+    return '<label class="step"><input type="checkbox" data-check="'+c.key+'"><span>'+c.label+'</span></label>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-check]"),function(cb){
+    cb.onchange=function(){checksState[cb.getAttribute("data-check")]=cb.checked;updateReady();};
+  });
+  if(grillTimer)clearInterval(grillTimer);
+  grillLeft=hasGrill()?10:0;
+  el("timer").textContent=fmt(grillLeft);
+  if(grillLeft>0){
+    grillTimer=setInterval(function(){
+      grillLeft-=1;el("timer").textContent=fmt(Math.max(0,grillLeft));
+      if(grillLeft<=0){clearInterval(grillTimer);grillTimer=null;}
+      updateReady();
+    },1000);
+  }
+  updateReady();
+  el("ticketCard").scrollIntoView({behavior:"smooth"});
+}
+el("orderBtn").onclick=startOrder;
+el("readyBtn").onclick=function(){if(updateReady()){el("readyMsg").classList.remove("hidden");el("readyBtn").disabled=true;}};
+el("resetBtn").onclick=function(){cart={};checksState={};if(grillTimer)clearInterval(grillTimer);el("ticketCard").classList.add("hidden");el("staffCard").classList.add("hidden");renderMenu();renderSummary();window.scrollTo({top:0,behavior:"smooth"});};
+renderMenu();renderSummary();
+</script>
+</body>
+</html>
