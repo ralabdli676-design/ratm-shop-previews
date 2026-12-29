@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>روز كافيه — حارس الجلسة | معاينة RATM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#fff7f5;color:#3a2328;line-height:1.7}
+header{background:#7a2436;color:#fff;padding:22px 18px}header h1{margin:0;font-size:28px}header p{margin:4px 0 0;opacity:.92}
+main{max-width:680px;margin:auto;padding:16px}.card{background:#fff;border:1px solid #f0d9dc;border-radius:16px;padding:16px;margin:14px 0}
+.badge{display:inline-block;background:#fbe3e7;color:#7a2436;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+.zone{display:flex;justify-content:space-between;align-items:center;border:2px solid #eee;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;background:#fff;width:100%;text-align:right;font:inherit}
+.zone.sel{border-color:#7a2436;background:#fff0f2}.zone:disabled{opacity:.45;cursor:not-allowed}
+.bar{height:8px;background:#f3e2e4;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#c44a63}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.step{width:44px;height:44px;border-radius:12px;border:1px solid #ddd;background:#fff;font-size:22px;cursor:pointer}
+.item{border:1px solid #eee;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}.item.sel{background:#7a2436;color:#fff;border-color:#7a2436}
+button.main{width:100%;padding:15px;border:0;border-radius:14px;background:#7a2436;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+button.main:disabled{background:#c9a7ad;cursor:not-allowed}
+select,input{padding:11px;border:1px solid #ddd;border-radius:10px;font:inherit;background:#fff}
+#msg{font-weight:700}.ok{color:#137547}.bad{color:#b4232f}footer{padding:18px;text-align:center;color:#8a6a70;font-size:13px}
+label.chk{display:flex;gap:8px;align-items:center;margin:8px 0}
+</style></head><body>
+<header><h1>روز كافيه | Rose Cafe</h1><p>صحار — صلان، مجمع الصواري، الطابق الثاني</p></header>
+<main>
+<p><span class="badge">معاينة توضيحية من RATM — محاكاة، ليست الصفحة الرسمية ولا تستقبل طلبات حقيقية</span></p>
+
+<section class="card"><h2>١) اختر جلستك قبل ما توصل</h2>
+<p>السعة الظاهرة محاكاة توضيحية. إذا امتلأت منطقة، تنقفل ولا يُقبل حجز أكبر من المقاعد الباقية.</p>
+<div id="zones"></div>
+<div class="row"><span>عدد الأشخاص:</span>
+<button class="step" id="minus" aria-label="إنقاص">−</button><strong id="party">4</strong>
+<button class="step" id="plus" aria-label="زيادة">+</button>
+<label>وقت الوصول <select id="time"><option>٧:٠٠ مساءً</option><option>٨:٠٠ مساءً</option><option>٩:٠٠ مساءً</option><option>١٠:٠٠ مساءً</option></select></label></div>
+<p id="msg"></p></section>
+
+<section class="card"><h2>٢) اطلب مسبقًا — والسعر يتأكد قبل وصولك</h2>
+<p>أصناف من قائمة الكافيه ومنشوراته. لا أسعار في المعاينة: الكافيه يؤكد السعر النهائي قبل تثبيت الحجز، فلا مفاجأة عند الفاتورة.</p>
+<div class="row" id="items"></div></section>
+
+<section class="card"><h2>٣) لوحة الموظفين: تأكيدان قبل التثبيت</h2>
+<label class="chk"><input type="checkbox" id="chkZone"> المنطقة والمقاعد متوفرة فعلًا</label>
+<label class="chk"><input type="checkbox" id="chkPrice"> أُرسل السعر النهائي للزبون ووافق عليه</label>
+<button class="main" id="confirm" disabled>ثبّت الحجز وأصدر التذكرة</button>
+<p id="ticket"></p></section>
+</main>
+<footer>معاينة RATM التوضيحية — الأصناف من منشورات روز كافيه وآراء زبائنه، والسعة والأوقات محاكاة. التفعيل الحقيقي بقائمة الكافيه وأسعاره وواتسابه المعتمدة.</footer>
+<script>
+var ZONES=[
+ {id:"family",name:"جلسات العائلات",cap:24,occ:18},
+ {id:"shisha",name:"ركن الشيشة",cap:40,occ:34},
+ {id:"outdoor",name:"الجلسة الخارجية",cap:30,occ:12}];
+var ITEMS=["بيتزا","دجاج مشوي","قهوة تركية","ميلك كيك","ريد فيلفت","عصير بطيخ طازج"];
+function remaining(z){return z.cap-z.occ}
+function canBook(zone,party){return party>=1&&party<=remaining(zone)}
+function suggestZone(party,excludeId){for(var i=0;i<ZONES.length;i++){if(ZONES[i].id!==excludeId&&canBook(ZONES[i],party))return ZONES[i]}return null}
+var selZone=ZONES[0],party=4,selItems={};
+function render(){
+ var z=document.getElementById("zones");z.innerHTML="";
+ ZONES.forEach(function(zone){
+  var b=document.createElement("button");b.className="zone"+(zone===selZone?" sel":"");
+  b.disabled=remaining(zone)<=0;
+  b.innerHTML="<span><strong>"+zone.name+"</strong><br>باقي "+remaining(zone)+" مقعدًا من "+zone.cap+
+   "<span class='bar'><i style='width:"+Math.round(zone.occ/zone.cap*100)+"%'></i></span></span><span>"+(remaining(zone)<=6?"قربت تمتلئ":"متاحة")+"</span>";
+  b.onclick=function(){selZone=zone;render()};z.appendChild(b)});
+ document.getElementById("party").textContent=party;
+ var it=document.getElementById("items");it.innerHTML="";
+ ITEMS.forEach(function(name){var b=document.createElement("button");b.className="item"+(selItems[name]?" sel":"");b.textContent=name;
+  b.onclick=function(){selItems[name]=!selItems[name];render()};it.appendChild(b)});
+ var msg=document.getElementById("msg"),ok=canBook(selZone,party);
+ if(ok){msg.className="ok";msg.textContent="تمام: "+party+" أشخاص في "+selZone.name+" — باقي بعدكم "+(remaining(selZone)-party)+" مقعدًا."}
+ else{var s=suggestZone(party,selZone.id);msg.className="bad";
+  msg.textContent="ما يكفي: باقي في "+selZone.name+" "+remaining(selZone)+" مقاعد فقط."+(s?" جرّبوا "+s.name+" (باقي "+remaining(s)+").":" جرّبوا وقتًا ثانيًا.")}
+ document.getElementById("confirm").disabled=!(ok&&document.getElementById("chkZone").checked&&document.getElementById("chkPrice").checked);
+}
+document.getElementById("minus").onclick=function(){if(party>1)party--;render()};
+document.getElementById("plus").onclick=function(){if(party<20)party++;render()};
+document.getElementById("chkZone").onchange=render;
+document.getElementById("chkPrice").onchange=render;
+document.getElementById("confirm").onclick=function(){
+ var items=Object.keys(selItems).filter(function(k){return selItems[k]});
+ document.getElementById("ticket").innerHTML="<strong>تذكرة حجز رقم R-104</strong><br>"+selZone.name+" — "+party+" أشخاص — الوصول "+document.getElementById("time").value+
+ (items.length?"<br>طلب مسبق: "+items.join("، "):"")+"<br>السعر مؤكد من الكافيه قبل الوصول.";
+};
+render();
+</script></body></html>
