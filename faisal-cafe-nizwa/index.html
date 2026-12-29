@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقهى فيصل — اطلب قبل ما توصل</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+body{margin:0;background:#fff7f2;color:#2b1408}
+header{background:#b91c1c;color:#fff;padding:22px 18px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:6px 0 0;opacity:.92}
+.badge{display:inline-block;background:#fff;color:#b91c1c;border-radius:20px;padding:3px 12px;font-weight:700;font-size:13px;margin-top:10px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #f3d9c8;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(185,28,28,.06)}
+h2{margin:0 0 10px;font-size:20px;color:#991b1b}
+.queue{display:flex;gap:10px;text-align:center}
+.queue div{flex:1;background:#fef2f2;border-radius:12px;padding:12px 6px}
+.queue b{display:block;font-size:26px;color:#b91c1c}
+.queue span{font-size:13px;color:#7c4a2d}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #f0d5c0}
+.item:last-child{border-bottom:none}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;border-radius:50%;border:none;background:#b91c1c;color:#fff;font-size:18px;cursor:pointer}
+.qty button:disabled{background:#e5c4b8}
+button.main{width:100%;padding:15px;border:none;border-radius:14px;background:#b91c1c;color:#fff;font-size:18px;font-weight:700;cursor:pointer;margin-top:12px}
+button.main:disabled{background:#d8b4a6;cursor:not-allowed}
+.ticket{background:#2b1408;color:#fff;border-radius:16px;padding:18px;text-align:center;display:none}
+.ticket .num{font-size:44px;font-weight:800;color:#fbbf24}
+.stage{display:flex;justify-content:space-between;margin:14px 0;font-size:13px}
+.stage span{opacity:.45}.stage span.on{opacity:1;color:#fbbf24;font-weight:700}
+.bar{height:10px;background:#4a2c1a;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#f59e0b;transition:width .6s}
+.note{font-size:13px;color:#7c4a2d;line-height:1.7}
+.staff button{padding:10px 14px;border-radius:10px;border:1px solid #b91c1c;background:#fff;color:#b91c1c;font-weight:700;cursor:pointer;margin:4px}
+.staff button:disabled{opacity:.4}
+.alert{display:none;background:#fef3c7;border:1px solid #f59e0b;border-radius:12px;padding:12px;margin-top:12px;font-weight:700}
+footer{text-align:center;padding:20px;color:#7c4a2d;font-size:13px}
+label{font-weight:700}
+select{width:100%;padding:12px;border-radius:10px;border:1px solid #e8c9b4;margin-top:6px;font-size:16px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔥 مقهى فيصل</h1>
+  <p>نزوى — غاف الشيخ، مقابل أسواق القبائل · من 2005</p>
+  <span class="badge">معاينة تجريبية — محاكاة، ليست طلبًا حقيقيًا</span>
+</header>
+<main>
+  <section class="card">
+    <h2>⏱️ حارس الوقت: اعرف متى يجهز طلبك قبل ما تطلب</h2>
+    <p class="note">بدل ما توصل وتنتظر وما تدري كم باقي، تشوف الزحمة الحالية ووقت الجاهزية الموعود قبل التأكيد. وإذا تأخرنا عن الوعد، يظهر تنبيه تلقائي للموظفين.</p>
+    <div class="queue">
+      <div><b id="ahead">4</b><span>طلب قبلك</span></div>
+      <div><b id="wait">18</b><span>دقيقة انتظار تقريبية</span></div>
+      <div><b id="readyAt">—</b><span>وقت الجاهزية الموعود</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>اختر طلبك</h2>
+    <div id="menu"></div>
+    <p class="note">أصناف من قائمتكم المنشورة. الأسعار تُفعَّل بقائمتكم المعتمدة عند التفعيل — لا أسعار في هذه المعاينة.</p>
+    <label for="when">متى توصّل؟</label>
+    <select id="when">
+      <option value="0">أنا قريب — جهّزوه بأسرع وقت</option>
+      <option value="15">بعد 15 دقيقة</option>
+      <option value="30">بعد 30 دقيقة</option>
+      <option value="45">بعد 45 دقيقة</option>
+    </select>
+    <button class="main" id="orderBtn" disabled>اختر صنفًا أولًا</button>
+  </section>
+
+  <section class="ticket" id="ticket">
+    <div>رقم تذكرتك</div>
+    <div class="num" id="ticketNum">F-000</div>
+    <div id="ticketItems"></div>
+    <div class="stage"><span id="s0">استلمنا الطلب</span><span id="s1">قيد التحضير</span><span id="s2">جاهز للاستلام</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <p id="countdown"></p>
+    <div class="alert" id="lateAlert">⚠️ تأخرنا عن الوقت الموعود — التنبيه وصل للموظفين، وحقك علينا: راجع الكاونتر برقم تذكرتك.</div>
+  </section>
+
+  <section class="card staff">
+    <h2>لوحة الموظفين (محاكاة)</h2>
+    <p class="note">جرّب: قدّم الطلب خطوة، أو حرّك الزحمة وشوف كيف يتغيّر وقت الوعد للزبون فورًا.</p>
+    <button id="advanceBtn" disabled>تقديم الطلب خطوة ←</button>
+    <button id="rushBtn">محاكاة زحمة مفاجئة</button>
+    <button id="calmBtn">محاكاة هدوء</button>
+    <button id="resetBtn">إعادة المحاكاة</button>
+  </section>
+</main>
+<footer>معاينة أعدّتها RATM لمقهى فيصل — الأرقام والطلبات هنا محاكاة للتجربة فقط.</footer>
+
+<script>
+const MENU=["سوبر كلوب","دبل زنجر برجر","أفوكادو فندنسي","كروسان ميكس","موهيتو"];
+const qty=MENU.map(()=>0);
+let ahead=4, stage=-1, promisedMin=0, elapsedSim=0, timer=null;
+const $=id=>document.getElementById(id);
+const menuEl=$("menu");
+MENU.forEach((name,i)=>{
+  const d=document.createElement("div");d.className="item";
+  d.innerHTML=`<span>${name}</span><span class="qty"><button data-i="${i}" data-d="1">+</button><b id="q${i}">0</b><button data-i="${i}" data-d="-1">−</button></span>`;
+  menuEl.appendChild(d);
+});
+menuEl.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const i=+b.dataset.i;qty[i]=Math.max(0,Math.min(9,qty[i]+ +b.dataset.d));
+  $("q"+i).textContent=qty[i];refresh();
+});
+function waitMin(){return 6+ahead*3+qty.reduce((a,b)=>a+b,0)*2;}
+function fmtTime(minFromNow){const t=new Date(Date.now()+minFromNow*60000);return t.toLocaleTimeString("ar-OM",{hour:"2-digit",minute:"2-digit"});}
+function refresh(){
+  const w=waitMin(), arrive=+$("when").value;
+  promisedMin=Math.max(w,arrive);
+  $("ahead").textContent=ahead;$("wait").textContent=w;
+  $("readyAt").textContent=fmtTime(promisedMin);
+  const total=qty.reduce((a,b)=>a+b,0);
+  $("orderBtn").disabled=total===0||stage>=0;
+  $("orderBtn").textContent=total===0?"اختر صنفًا أولًا":`أكّد الطلب — جاهز ${fmtTime(promisedMin)} تقريبًا`;
+}
+$("when").addEventListener("change",refresh);
+$("orderBtn").addEventListener("click",()=>{
+  stage=0;elapsedSim=0;
+  $("ticket").style.display="block";
+  $("ticketNum").textContent="F-"+Math.floor(100+Math.random()*900);
+  $("ticketItems").textContent=MENU.map((n,i)=>qty[i]?`${n} ×${qty[i]}`:"").filter(Boolean).join(" · ");
+  $("advanceBtn").disabled=false;
+  paintStage();refresh();
+  clearInterval(timer);
+  timer=setInterval(()=>{ // محاكاة مسرّعة: كل ثانية = دقيقة
+    if(stage>=2){clearInterval(timer);return;}
+    elapsedSim++;
+    const left=promisedMin-elapsedSim;
+    $("countdown").textContent=left>0?`باقي على الوعد: ${left} دقيقة (محاكاة مسرّعة)`:"";
+    $("barFill").style.width=Math.min(100,elapsedSim/Math.max(1,promisedMin)*100)+"%";
+    if(left<0)$("lateAlert").style.display="block";
+  },1000);
+  $("ticket").scrollIntoView({behavior:"smooth"});
+});
+function paintStage(){[0,1,2].forEach(i=>$("s"+i).classList.toggle("on",i<=stage));
+  if(stage===2){$("countdown").textContent="✅ طلبك جاهز — تفضّل للكاونتر برقم تذكرتك";$("barFill").style.width="100%";$("lateAlert").style.display="none";}}
+$("advanceBtn").addEventListener("click",()=>{if(stage<2){stage++;paintStage();if(stage===2)$("advanceBtn").disabled=true;}});
+$("rushBtn").addEventListener("click",()=>{ahead=Math.min(12,ahead+4);refresh();});
+$("calmBtn").addEventListener("click",()=>{ahead=Math.max(0,ahead-3);refresh();});
+$("resetBtn").addEventListener("click",()=>location.reload());
+refresh();
+</script>
+</body>
+</html>
