@@ -1,490 +1,380 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>باسيليكو | Basilico — مطعم إيطالي على شاطئ القرم، مسقط</title>
-<meta name="description" content="باسيليكو — مطعم إيطالي راقٍ على شاطئ القرم، مسقط. ابنِ طبقك مكوّنًا مكوّنًا، تصفّح القائمة، واحجز طاولتك.">
-<link rel="icon" href="https://talabat.dhmedia.io/image/talabat/restaurants/LOGO638986124740367614.jpg?width=400">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>باسيليكو — شاطئ القرم، مسقط</title>
+<meta name="description" content="مطعم باسيليكو الإيطالي، شاطئ القرم مسقط. القائمة والحجز والطلب عبر واتساب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07231a;--bg2:#0a2f22;--panel:#0e3a2a;--brass:#c9a35c;--brass2:#e8cd92;--cream:#f5eedd;--muted:#a9c2b2;--line:rgba(201,163,92,.32);--serif:'Amiri',serif;--sans:'IBM Plex Sans Arabic',sans-serif;--latin:'Marcellus',serif}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--cream);font-family:var(--sans);overflow-x:hidden}
-img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font-family:var(--sans);cursor:pointer}
-header{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px clamp(16px,4vw,44px);background:rgba(246,239,225,.92);color:#0b2e21;border-bottom:1px solid rgba(160,124,62,.35);backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--brass)}
-.brand b{font-family:var(--latin);font-weight:400;letter-spacing:.32em;font-size:1rem}.brand small{display:block;font-size:.66rem;color:#8a6a33;letter-spacing:0}
-nav{display:flex;gap:24px;font-size:.92rem}nav a{opacity:.85}nav a:hover{opacity:1;color:#8a6a33}
-.head-actions{display:flex;gap:10px;align-items:center}
-.cart-btn{position:relative;border:1px solid rgba(11,46,33,.4);background:transparent;color:#0b2e21;border-radius:999px;padding:9px 16px;font-size:.9rem}
-.cart-count{position:absolute;top:-7px;inset-inline-start:-7px;background:var(--brass);color:var(--bg);font-weight:700;font-size:.72rem;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
-.reserve-btn{border:1px solid #0b2e21;background:#0b2e21;color:#f3ead8;padding:9px 18px;border-radius:999px;font-size:.9rem;white-space:nowrap}
-.reserve-btn:hover{background:var(--brass);border-color:var(--brass);color:#0b2e21}
-@media(max-width:860px){nav{display:none}.brand small{display:none}}
-[hidden]{display:none!important}
-@media(max-width:560px){.reserve-btn{display:none}.brand b{font-size:.86rem;letter-spacing:.22em}.hero-cta .btn{flex:1;text-align:center;padding:13px 10px}.cartbar button{white-space:nowrap;padding:13px 16px}}
-/* quadrant crops: show ONE clean panel of a collage photo, never the collage */
+*{box-sizing:border-box;margin:0}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:#1c2b22;background:#fff;line-height:1.6}
+a{color:inherit}
+img{display:block;max-width:100%}
 .crop{background-repeat:no-repeat;background-size:200% auto}
-.crop.tl{background-position:0 0}.crop.tr{background-position:100% 0}.crop.bl{background-position:0 100%}.crop.br{background-position:100% 100%}
-.crop.c3{background-size:300% auto}.crop.c3.l{background-position:0 0}.crop.c3.m{background-position:50% 0}.crop.c3.r{background-position:100% 0}
+.crop.tl{background-position:0 0}.crop.tr{background-position:100% 0}
+.crop.bl{background-position:0 100%}.crop.br{background-position:100% 100%}
+.crop.c3{background-size:330% auto}.crop.c3.l{background-position:0 0}
+.crop.c3.m{background-position:50% 0}.crop.c3.r{background-position:100% 0}
 .crop.single{background-size:cover;background-position:center}
-/* hero v3: ivory editorial luxury — light, spacious, image in first viewport */
-.hero{position:relative;padding:118px clamp(16px,4vw,44px) 64px;color:#0b2e21;background:radial-gradient(760px 460px at 88% -8%,rgba(201,163,92,.28),transparent 62%),radial-gradient(640px 520px at -10% 108%,rgba(20,90,64,.14),transparent 60%),linear-gradient(180deg,#f7f0df,#f1e7d0)}
-.hero::before{content:"";position:absolute;inset:86px 14px 14px;border:1px solid rgba(160,124,62,.4);border-radius:26px;pointer-events:none}
-.hero-grid{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(30px,5vw,68px);align-items:center}
-.tag{display:flex;align-items:center;gap:14px;font-family:var(--latin);letter-spacing:.42em;color:#8a6a33;font-size:.72rem;margin-bottom:20px}
-.tag::after{content:"";height:1px;flex:0 0 54px;background:linear-gradient(90deg,#c9a35c,transparent)}
-.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.9rem,5.6vw,4.6rem);line-height:1.22;color:#0b2e21}
-.hero h1 em{font-style:normal;color:#a07c3e;box-shadow:inset 0 -.14em 0 rgba(201,163,92,.35)}
-.lead{margin-top:16px;font-weight:400;font-size:clamp(1rem,1.5vw,1.12rem);line-height:1.9;color:#43584c;max-width:46ch}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{padding:14px 30px;border-radius:999px;font-weight:600;border:1px solid #0b2e21;font-size:1rem;transition:.25s}
-.btn.gold{background:#0b2e21;color:#f3ead8;box-shadow:0 14px 30px rgba(11,46,33,.28)}
-.btn.gold:hover{background:#14503c;transform:translateY(-2px)}
-.btn.ghost{color:#0b2e21;background:transparent}.btn.ghost:hover{border-color:#a07c3e;color:#8a6a33}
-.hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:34px;border-top:1px solid rgba(160,124,62,.45);padding-top:18px}
-.hero-meta>span{padding-inline-end:22px;margin-inline-end:22px;border-inline-end:1px solid rgba(160,124,62,.4);font-size:.8rem;color:#6b7d70;line-height:1.7}
-.hero-meta>span:last-child{border-inline-end:none;margin-inline-end:0;padding-inline-end:0}
-.hero-meta b{display:block;white-space:nowrap;font-family:var(--serif);font-size:1.18rem;color:#0b2e21;line-height:1.35}
-.dot{width:8px;height:8px;border-radius:50%;background:#1faa55;display:inline-block;margin-inline-end:6px}
-.dot.closed{background:#d96b62}
-.hero-media{position:relative;padding:14px;border:1px solid rgba(160,124,62,.55);border-radius:230px 230px 26px 26px;background:rgba(255,252,244,.55)}
-.hero-img{aspect-ratio:3/3.15;border-radius:218px 218px 18px 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.hero-dish{background-size:290% auto;background-position:16% 0;position:absolute;bottom:34px;inset-inline-start:-34px;width:148px;height:148px;border-radius:50%;border:5px solid #f7f0df;box-shadow:0 22px 44px rgba(11,46,33,.35)}
-.hero-card{position:absolute;bottom:-20px;inset-inline-end:26px;background:#0b2e21;color:#f3ead8;border:1px solid rgba(201,163,92,.6);border-radius:16px;padding:12px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 42px rgba(11,46,33,.35)}
-.hero-card b{font-family:var(--serif);font-size:1.55rem;color:var(--brass2);line-height:1}
-.hero-card span{font-size:.78rem;color:#cfdccf;line-height:1.65}
-@media(max-width:900px){
- .hero{padding:92px 16px 52px}.hero::before{inset:76px 8px 8px;border-radius:20px}
- .hero-grid{grid-template-columns:1fr;gap:30px}
- .tag{margin-bottom:12px;font-size:.66rem}
- .hero h1{font-size:clamp(2.35rem,10.5vw,2.9rem);line-height:1.28}
- .lead{margin-top:10px;font-size:.98rem;line-height:1.85}
- .hero-cta{margin-top:20px}.hero-cta .btn{flex:1;text-align:center;padding:14px 10px}
- .hero-meta{margin-top:24px;padding-top:14px;grid-template-columns:repeat(3,1fr)}
- .hero-meta>span{padding-inline-end:10px;margin-inline-end:10px;font-size:.72rem}
- .hero-meta b{font-size:1.02rem}
- .hero-media{margin-top:6px;padding:10px;border-radius:190px 190px 22px 22px}
- .hero-img{aspect-ratio:3/2.5;border-radius:180px 180px 14px 14px}
- .hero-dish{width:104px;height:104px;bottom:26px;inset-inline-start:-6px;border-width:4px}
- .hero-card{inset-inline-end:14px;bottom:-18px;padding:10px 16px}
-}
-section{padding:clamp(54px,8vh,92px) clamp(16px,4vw,44px)}
-.wrap{max-width:1220px;margin:0 auto}
-.kicker{font-family:var(--latin);letter-spacing:.45em;color:var(--brass);font-size:.74rem;margin-bottom:12px}
-h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.3}
-.sub{color:var(--muted);font-weight:300;line-height:1.9;margin-top:12px;max-width:62ch}
-/* builder */
-.builder{background:var(--bg2)}
-.b-grid{display:grid;grid-template-columns:1fr .92fr;gap:clamp(26px,4vw,54px);margin-top:38px;align-items:start}
-.step{margin-bottom:28px}.step h3{font-size:1.04rem;margin-bottom:13px;display:flex;align-items:center;gap:10px}
-.step h3 i{font-style:normal;font-family:var(--latin);background:var(--brass);color:var(--bg);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.85rem}
-.step h3 small{color:var(--muted);font-weight:300;font-size:.8rem}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{border:1px solid var(--line);background:rgba(245,238,221,.04);color:var(--cream);padding:10px 17px;border-radius:999px;font-size:.94rem;transition:.2s}
-.chip:hover{border-color:var(--brass)}.chip.on{background:var(--brass);color:var(--bg);border-color:var(--brass);font-weight:600}
-.plate-card{position:sticky;top:92px;background:linear-gradient(165deg,#11402e,#081f16);border:1px solid var(--line);border-radius:24px;padding:24px}
-.plate-stage{position:relative;height:300px;display:grid;place-items:center;background:radial-gradient(circle at 50% 46%,rgba(201,163,92,.16),transparent 62%)}
-.plate{position:relative;width:262px;height:262px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffaf0 0 44%,#eee1c6 63%,#c8ae7d 100%);box-shadow:0 28px 54px rgba(0,0,0,.55),inset 0 0 0 12px rgba(201,163,92,.22),inset 0 0 34px rgba(120,90,40,.35)}
-.plate::after{content:"";position:absolute;inset:30px;border-radius:50%;border:1px solid rgba(150,118,62,.35)}
-.comp{position:absolute;opacity:0;transform:scale(.4) translateY(14px);transition:.45s cubic-bezier(.2,1.5,.35,1);pointer-events:none;z-index:2}
-.comp.show{opacity:1;transform:scale(1)}
-.comp .tagname{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);white-space:nowrap;font-size:.62rem;font-weight:600;color:#6d5626;background:rgba(255,250,240,.88);padding:2px 8px;border-radius:999px}
-.slot-main{width:132px;height:104px;left:50%;top:50%;margin:-52px 0 0 -66px;z-index:3}
-.slot-s1{width:76px;height:64px;left:26px;top:34px}.slot-s2{width:76px;height:64px;right:26px;top:34px}
-.slot-s3{width:76px;height:64px;left:30px;bottom:40px}.slot-s4{width:76px;height:64px;right:30px;bottom:40px}
-.slot-s5{width:70px;height:58px;left:50%;bottom:8px;margin-left:-35px}
-.slot-soup{width:74px;height:74px;left:-16px;bottom:-4px;z-index:4}
-.slot-dessert{width:88px;height:88px;right:-20px;bottom:-8px;z-index:4}
-.empty-plate{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#8a744a;font-family:var(--serif);font-size:1.12rem;line-height:1.6;padding:44px;z-index:1}
-.empty-plate small{display:block;font-family:var(--sans);font-size:.74rem}
-.plate-card h3{font-family:var(--serif);font-size:1.35rem;text-align:center;margin-top:6px}
-.tray{list-style:none;margin:14px 0;border-top:1px dashed var(--line)}
-.tray li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed rgba(201,163,92,.18);font-size:.94rem}
-.tray .empty{color:var(--muted);justify-content:center;font-weight:300}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:27px;height:27px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:1rem;line-height:1}
-.qty button:hover{border-color:var(--brass);color:var(--brass2)}.qty b{min-width:16px;text-align:center}
-.send{width:100%;padding:15px;border:none;border-radius:14px;background:#1faa55;color:#fff;font-size:1.02rem;font-weight:700}
-.send:hover:not(:disabled){background:#25c163}.send:disabled{opacity:.38;cursor:not-allowed}
-.note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px;font-weight:300;line-height:1.7}
-.clear{background:none;border:none;color:var(--muted);font-size:.82rem;text-decoration:underline;display:block;margin:10px auto 0}
-@media(max-width:900px){.b-grid{grid-template-columns:1fr}.plate-card{position:static;order:-1}.plate-stage{height:284px}}
-@media(max-width:380px){.plate{width:232px;height:232px}.slot-main{width:116px;height:92px;margin:-46px 0 0 -58px}}
-/* food component art (pure CSS, layered on the plate) */
-.art{position:relative;width:100%;height:100%}
-.art i{position:absolute;display:block}
-.steak i{width:64%;height:38%;border-radius:46% 54% 50% 50%;background:repeating-linear-gradient(100deg,#9a5a34 0 10px,#6e3a1e 10px 15px,#8a4a2b 15px 26px);box-shadow:inset 0 0 0 3px rgba(255,214,170,.25),0 5px 9px rgba(0,0,0,.3)}
-.steak i:nth-child(1){left:4%;top:12%;transform:rotate(-14deg)}.steak i:nth-child(2){left:24%;top:34%;transform:rotate(-6deg)}
-.steak i:nth-child(3){left:42%;top:56%;transform:rotate(4deg)}
-.steak::after{content:"";position:absolute;inset:18% 22%;background:radial-gradient(circle,#3f7a3a 2.2px,transparent 2.6px) 0 0/13px 11px;opacity:.8}
-.shrimp i{width:34%;height:30%;border-radius:50%;border:9px solid #f0916d;border-color:#f0916d transparent #e2704d #f5a583;transform:rotate(24deg)}
-.shrimp i:nth-child(1){right:2%;top:2%}.shrimp i:nth-child(2){right:16%;bottom:4%;transform:rotate(-30deg)}
-.salmon i{width:82%;height:58%;left:9%;top:20%;border-radius:48% 52% 46% 54%/62% 62% 38% 38%;background:repeating-linear-gradient(115deg,#f59a63 0 12px,#f7b183 12px 17px);box-shadow:0 7px 13px rgba(0,0,0,.28)}
-.salmon::after{content:"";position:absolute;left:34%;top:8%;width:34%;height:16%;border-radius:50%;background:#3f7a3a;transform:rotate(-12deg)}
-.chicken i{width:76%;height:46%;left:12%;top:26%;border-radius:999px;background:linear-gradient(180deg,#e8b36a,#b97a33);box-shadow:inset 0 -8px 14px rgba(90,50,10,.4),0 7px 12px rgba(0,0,0,.28)}
-.chicken i:nth-child(2){width:60%;height:12%;left:20%;top:20%;background:#3f7a3a;border-radius:999px;transform:rotate(-4deg)}
-.mound i{width:86%;height:66%;left:7%;top:20%;border-radius:50% 50% 46% 46%/72% 72% 30% 30%;background:radial-gradient(circle at 38% 30%,#f2c879,#c98d3e 58%,#8a5a22);box-shadow:0 8px 14px rgba(0,0,0,.3)}
-.mound::after{content:"";position:absolute;inset:16% 24% 40%;background:radial-gradient(circle,#a52a2a 2.6px,transparent 3px) 0 0/15px 12px,radial-gradient(circle,#3f7a3a 2px,transparent 2.4px) 6px 5px/14px 12px}
-.rice i{width:88%;height:68%;left:6%;top:18%;border-radius:50% 50% 46% 46%/74% 74% 28% 28%;background:radial-gradient(circle at 40% 28%,#fffdf4,#f3e3b8 55%,#dfc084);box-shadow:0 7px 12px rgba(0,0,0,.24)}
-.rice::after{content:"";position:absolute;inset:20% 22% 44%;background:radial-gradient(circle,#e08a1e 2.4px,transparent 2.8px) 0 0/13px 11px,radial-gradient(circle,#a52a2a 2px,transparent 2.4px) 5px 6px/16px 13px}
-.mash i{width:80%;height:62%;left:10%;top:22%;border-radius:52% 48% 46% 54%/68% 70% 32% 34%;background:radial-gradient(circle at 50% 42%,#fffef8 0 26%,#f1e6cb 27% 46%,#fff8e8 47% 60%,#d9c69c 78%);box-shadow:0 6px 11px rgba(0,0,0,.22)}
-.mash::after{content:"";position:absolute;left:40%;top:16%;width:22%;height:14%;border-radius:50%;background:#f5c542;transform:rotate(-8deg)}
-.veg i{width:30%;height:30%;border-radius:50%}
-.veg i:nth-child(1){left:8%;top:22%;background:#4c8a3f}.veg i:nth-child(2){left:38%;top:12%;background:#e07b2a}
-.veg i:nth-child(3){right:8%;top:26%;background:#7ab648}.veg i:nth-child(4){left:26%;bottom:14%;background:#d94f3d}
-.veg i:nth-child(5){right:24%;bottom:10%;background:#f2c14e}
-.fries i{width:13%;height:74%;top:12%;border-radius:4px;background:linear-gradient(180deg,#f7cf6b,#e0a83c);box-shadow:0 4px 7px rgba(0,0,0,.22)}
-.fries i:nth-child(1){left:14%;transform:rotate(-13deg)}.fries i:nth-child(2){left:32%;transform:rotate(-4deg)}
-.fries i:nth-child(3){left:50%;transform:rotate(5deg)}.fries i:nth-child(4){left:68%;transform:rotate(14deg)}
-.salad i{width:44%;height:34%;border-radius:60% 8px 60% 8px;background:linear-gradient(135deg,#5da24a,#2f6b2c)}
-.salad i:nth-child(1){left:6%;top:26%;transform:rotate(-18deg)}.salad i:nth-child(2){right:6%;top:18%;transform:rotate(24deg)}
-.salad i:nth-child(3){left:28%;bottom:12%;transform:rotate(6deg);background:linear-gradient(135deg,#8fce6e,#4c8a3f)}
-.salad::after{content:"";position:absolute;left:42%;top:36%;width:17%;height:17%;border-radius:50%;background:#e2543e;box-shadow:18px 10px 0 #f5f0e2}
-.bowl i{inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#f7ead0 0 52%,#e4d2ab 54% 66%,#fffaf0 68%);box-shadow:0 10px 18px rgba(0,0,0,.35)}
-.bowl::after{content:"";position:absolute;inset:26%;border-radius:50%;background:radial-gradient(circle,#3f7a3a 2px,transparent 2.4px) 0 0/12px 10px,radial-gradient(circle at 62% 40%,#f0916d 7px,transparent 8px)}
-.saucer i{inset:4%;border-radius:50%;background:radial-gradient(circle,#fffaf0 0 58%,#e7dbc0 72%,#bfa87c);box-shadow:0 12px 22px rgba(0,0,0,.4)}
-.tira i{width:52%;height:44%;left:24%;top:28%;border-radius:7px;background:linear-gradient(180deg,#5a3a22 0 26%,#f3e3c2 27% 55%,#8a5a33 56% 74%,#f3e3c2 75%);box-shadow:0 6px 10px rgba(0,0,0,.3);transform:rotate(-5deg)}
-.tira::after{content:"";position:absolute;left:56%;top:14%;width:15%;height:18%;border-radius:50% 50% 46% 46%;background:#d94f3d;transform:rotate(14deg)}
-/* menu */
-.filters{display:flex;flex-wrap:wrap;gap:9px;margin:32px 0 24px}
-.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:20px}
-.dish{background:var(--panel);border:1px solid rgba(201,163,92,.18);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
-.dish:hover{transform:translateY(-5px);border-color:var(--brass)}
-.dish .ph{aspect-ratio:3/2;position:relative}
-.dish .badge{position:absolute;top:12px;inset-inline-start:12px;background:rgba(7,35,26,.88);color:var(--brass2);font-size:.72rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line)}
-.dish .bd{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.dish h3{font-family:var(--serif);font-size:1.24rem}.dish h3 span{font-family:var(--latin);font-size:.7rem;letter-spacing:.14em;color:var(--brass);display:block;margin-top:2px}
-.dish p{color:var(--muted);font-size:.9rem;font-weight:300;line-height:1.8;flex:1}
-.dish .ft{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.price{color:var(--brass2);font-size:.86rem}
-.add{border:1px solid var(--brass);background:transparent;color:var(--brass2);padding:8px 17px;border-radius:999px;font-size:.88rem}
-.add:hover,.add.added{background:var(--brass);color:var(--bg)}
-/* story / visit */
-.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,54px);align-items:center}
-.story .imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.story .imgs .crop{border-radius:18px;aspect-ratio:3/2.6}
-.story .imgs .crop:first-child{grid-column:span 2;aspect-ratio:3/1.7}
-.stats{display:flex;gap:34px;margin-top:28px;flex-wrap:wrap}.stats b{font-family:var(--serif);font-size:1.9rem;color:var(--brass2);display:block}.stats span{font-size:.84rem;color:var(--muted)}
-@media(max-width:900px){.story{grid-template-columns:1fr}}
-.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,54px);margin-top:38px}
-@media(max-width:900px){.v-grid{grid-template-columns:1fr}}
-form{display:grid;gap:14px}label{font-size:.88rem;color:var(--muted);display:grid;gap:7px}
-input,select{background:rgba(245,238,221,.05);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--cream);font-family:var(--sans);font-size:1rem;width:100%}
-input:focus,select:focus{outline:2px solid var(--brass)}select option{color:#12211a}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.info-card{border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:17px;align-content:start;background:rgba(245,238,221,.03)}
-.info-card b{display:block;color:var(--brass2);font-size:.82rem;margin-bottom:4px}
-.maplink{display:inline-block;border:1px solid var(--brass);padding:10px 22px;border-radius:999px;color:var(--brass2);font-size:.92rem}
-footer{padding:42px clamp(16px,4vw,44px) 96px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--muted);font-size:.88rem}
-footer .latin{font-family:var(--latin);letter-spacing:.35em;color:var(--cream)}
-.toast{position:fixed;bottom:86px;inset-inline-start:50%;transform:translate(50%,90px);background:var(--brass);color:var(--bg);font-weight:600;padding:12px 24px;border-radius:999px;z-index:99;transition:.4s;box-shadow:0 14px 34px rgba(0,0,0,.45);max-width:92vw;text-align:center}
-.toast.show{transform:translate(50%,0)}
-.cartbar{position:fixed;bottom:0;inset-inline:0;z-index:70;display:none;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(7,35,26,.97);border-top:1px solid var(--line)}
-.cartbar.show{display:flex}.cartbar b{font-size:.95rem}.cartbar span{color:var(--muted);font-size:.82rem;display:block}
-.cartbar button{background:#1faa55;color:#fff;border:none;border-radius:12px;padding:13px 22px;font-weight:700;font-size:.98rem}
+
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e7e4dc;
+ display:flex;align-items:center;justify-content:space-between;padding:8px 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.brand b{font-size:1.05rem}
+.brand small{display:block;color:#6d7a6f;font-size:.78rem;line-height:1.2}
+.call{background:#14532d;color:#fff;text-decoration:none;padding:9px 18px;border-radius:999px;font-weight:600;font-size:.92rem}
+
+.hero{position:relative;height:min(78svh,640px);min-height:440px}
+.hero .ph{position:absolute;inset:0;background-image:url('https://img02.restaurantguru.com/c6e9-The-Basilico-Restaurant-mtam-basylykw-interior.jpg');
+ background-size:210% auto;background-position:0 8%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,25,16,.72),rgba(10,25,16,.05) 55%)}
+.hero .txt{position:absolute;inset-inline:0;bottom:0;padding:22px 20px;color:#fff}
+.hero h1{font-size:clamp(1.9rem,6vw,3rem);font-weight:700;line-height:1.25}
+.hero p{opacity:.92;margin-top:4px}
+.hero .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{background:#fff;color:#14532d;text-decoration:none;font-weight:700;
+ padding:12px 24px;border-radius:999px;border:0;font:inherit;cursor:pointer}
+.btn.green{background:#14532d;color:#fff}
+.btn.line{background:transparent;color:#fff;border:1.5px solid #fff}
+
+.wrap{max-width:1080px;margin:auto;padding:0 16px}
+section{padding:44px 0 8px}
+h2{font-size:1.55rem;font-weight:700}
+.sub{color:#6d7a6f;margin-top:2px}
+
+.filters{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;border:1px solid #d8d5cb;background:#fff;border-radius:999px;
+ padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;color:#41544a}
+.filters button.on{background:#14532d;border-color:#14532d;color:#fff}
+
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px 18px;padding:16px 0 8px}
+.dish .ph{aspect-ratio:4/3;border-radius:14px;background-color:#eee}
+.dish h3{font-size:1.05rem;margin-top:10px}
+.dish p{color:#6d7a6f;font-size:.9rem}
+.dish .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.dish .price{color:#8a6a33;font-weight:600;font-size:.9rem}
+.add{border:1.5px solid #14532d;color:#14532d;background:#fff;border-radius:999px;
+ padding:7px 18px;font:inherit;font-weight:700;cursor:pointer}
+.add.on{background:#14532d;color:#fff}
+
+.gallery{display:grid;grid-template-columns:2fr 1fr;gap:10px;padding-top:18px}
+.gallery .g{border-radius:14px;aspect-ratio:4/3;background-color:#eee}
+.gallery .g:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
+@media(max-width:640px){.gallery{grid-template-columns:1fr 1fr}
+ .gallery .g:first-child{grid-column:span 2;aspect-ratio:16/10}}
+
+.builder{background:#f7f5ef;border-radius:18px;padding:22px;margin-top:18px}
+.step{margin-top:18px}
+.step b{display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #d8d5cb;background:#fff;border-radius:999px;padding:9px 16px;
+ font:inherit;cursor:pointer}
+.chip.on{background:#14532d;border-color:#14532d;color:#fff;font-weight:600}
+.tray{list-style:none;margin-top:20px;border-top:1px solid #e3ded0}
+.tray li{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;
+ border-bottom:1px solid #e3ded0}
+.tray .empty{color:#6d7a6f;justify-content:center}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #c9c4b4;
+ background:#fff;font:inherit;cursor:pointer;line-height:1}
+.send{width:100%;margin-top:18px;background:#14532d;color:#fff;border:0;border-radius:12px;
+ padding:15px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.send:disabled{background:#b9c4bb;cursor:default}
+.note{color:#6d7a6f;font-size:.86rem;margin-top:8px;text-align:center}
+
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding-top:18px}
+@media(max-width:760px){.visit{grid-template-columns:1fr}}
+form label{display:block;font-weight:600;font-size:.92rem;margin-bottom:14px}
+form input,form select{width:100%;margin-top:5px;padding:12px;border:1px solid #d8d5cb;
+ border-radius:10px;font:inherit;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info div{padding:12px 0;border-bottom:1px solid #eee9dd}
+.info b{display:block;color:#6d7a6f;font-size:.84rem;font-weight:600}
+.info a{color:#14532d;font-weight:600}
+footer{margin-top:52px;padding:26px 16px 96px;border-top:1px solid #e7e4dc;
+ display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#6d7a6f;font-size:.9rem}
+
+.cartbar{position:fixed;inset-inline:12px;bottom:12px;z-index:60;background:#14532d;color:#fff;
+ border-radius:14px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;gap:12px;
+ box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cartbar.show{display:flex}
+.cartbar button{background:#fff;color:#14532d;border:0;border-radius:999px;
+ padding:10px 22px;font:inherit;font-weight:700;cursor:pointer}
+.toast{position:fixed;bottom:84px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;
+ background:#1c2b22;color:#fff;padding:10px 20px;border-radius:999px;opacity:0;
+ pointer-events:none;transition:.25s;z-index:70}
+.toast.show{opacity:1}
+:focus-visible{outline:3px solid #c9a35c;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
+<body id="top">
+
 <header>
- <a class="brand" href="#top"><img src="https://talabat.dhmedia.io/image/talabat/restaurants/LOGO638986124740367614.jpg?width=400" alt="شعار باسيليكو"><span><b>BASILICO</b><small>مطعم باسيليكو · شاطئ القرم</small></span></a>
- <nav><a href="#builder">ابنِ طبقك</a><a href="#menu">القائمة</a><a href="#story">حكايتنا</a><a href="#visit">زورونا</a></nav>
- <div class="head-actions">
-  <button class="cart-btn" id="cartBtn" type="button">صينيتي<span class="cart-count" id="cartCount" hidden>0</span></button>
-  <a class="reserve-btn" href="#visit">احجز طاولة</a>
- </div>
+ <a class="brand" href="#top">
+  <img src="https://talabat.dhmedia.io/image/talabat/restaurants/LOGO638986124740367614.jpg?width=400" alt="باسيليكو">
+  <span><b>باسيليكو</b><small>شاطئ القرم، مسقط</small></span>
+ </a>
+ <a class="call" href="tel:+96890909174">اتصل بنا</a>
 </header>
 
-<div class="hero" id="top"><div class="hero-grid">
- <div>
-  <div class="tag">BASILICO · SHATI AL QURM</div>
-  <h1>إيطاليا على مائدتك،<br>والبحر <em>أمامك</em></h1>
-  <p class="lead">باستا طازجة وستيك مشوي ومأكولات بحرية على شاطئ القرم — اختر مكوّنات طبقك وشاهده يتشكّل أمامك.</p>
-  <div class="hero-cta"><a class="btn gold" href="#builder">ابنِ طبقك الآن</a><a class="btn ghost" href="#menu">تصفّح القائمة</a></div>
-  <div class="hero-meta">
-   <span><b>4.6 ★</b>تقييم Google</span>
-   <span><b>شاطئ القرم</b>مسقط</span>
-   <span><b><span class="dot" id="openDot"></span><span id="openTxt">…</span></b>يوميًا 8 صباحًا – 12 ليلًا</span>
+<div class="hero">
+ <div class="ph" role="img" aria-label="جلسات مطعم باسيليكو"></div>
+ <div class="shade"></div>
+ <div class="txt">
+  <h1>مطعم باسيليكو الإيطالي</h1>
+  <p>شاطئ القرم، مسقط · ★ 4.6</p>
+  <div class="row">
+   <a class="btn" href="#menu">القائمة</a>
+   <a class="btn line" href="#reserve">احجز طاولة</a>
   </div>
  </div>
- <div class="hero-media">
-  <div class="hero-img crop tl" style="background-image:url('https://img02.restaurantguru.com/c6e9-The-Basilico-Restaurant-mtam-basylykw-interior.jpg');background-position:0 13%" role="img" aria-label="أجواء مطعم باسيليكو على شاطئ القرم"></div>
-  <div class="hero-dish crop tl" style="background-image:url('https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg')" role="img" aria-label="باستا باسيليكو الطازجة"></div>
-  <div class="hero-card"><b>4.6★</b><span>تقييم زوّار Google<br>أجواء راقية على البحر</span></div>
- </div>
-</div></div>
+</div>
 
-<section class="builder" id="builder"><div class="wrap">
- <div class="kicker">BUILD YOUR PLATE</div>
- <h2>ابنِ طبقك، وشاهده يتشكّل</h2>
- <p class="sub">كل اختيار يظهر على الصحن فورًا: البروتين في الوسط، الجوانب حوله، الشوربة والحلوى بجانبه. عدّل الكميات، ثم أرسل صينيتك عبر واتساب بضغطة واحدة.</p>
- <div class="b-grid">
+<main class="wrap">
+
+<section id="menu">
+ <h2>القائمة</h2>
+ <p class="sub">اضغط «أضف» واطلب عبر واتساب. السعر يؤكده المطعم عند الطلب.</p>
+ <div class="filters" id="filters"></div>
+ <div class="dishes" id="dishes"></div>
+</section>
+
+<section>
+ <h2>من المطعم</h2>
+ <div class="gallery">
+  <div class="g crop" style="background-image:url('https://img02.restaurantguru.com/c47c-The-Basilico-Restaurant-mtam-basylykw-Muscat-interior.jpg');background-size:200% 230%;background-position:0 100%" role="img" aria-label="جلسات باسيليكو"></div>
+  <div class="g crop tl" style="background-image:url('https://img02.restaurantguru.com/c6f4-The-Basilico-Restaurant-mtam-basylykw-Muscat-food.jpg')" role="img" aria-label="طبق من باسيليكو"></div>
+  <div class="g crop bl" style="background-image:url('https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg')" role="img" aria-label="حلوى باسيليكو"></div>
+ </div>
+</section>
+
+<section id="builder">
+ <h2>جهّز طلبك</h2>
+ <p class="sub">اختر طبقك الرئيسي وإضافاتك، ويرسل الطلب للمطعم عبر واتساب.</p>
+ <div class="builder">
   <div id="steps"></div>
-  <aside class="plate-card" id="trayCard" aria-live="polite">
-   <div class="plate-stage">
-    <div class="plate" id="plate"><div class="empty-plate" id="emptyPlate">صحنك ينتظر<small>ابدأ باختيار البروتين</small></div></div>
-   </div>
-   <h3>صينيتك</h3>
-   <ul class="tray" id="tray"></ul>
-   <button class="send" id="sendBtn" disabled>أرسل الطلب عبر واتساب</button>
-   <button class="clear" id="clearBtn" hidden>إفراغ الصينية</button>
-   <p class="note">يصل الطلب إلى رقم المطعم الرسمي، ويؤكّد لك الفريق السعر والوقت قبل التحضير.</p>
-  </aside>
+  <ul class="tray" id="tray"></ul>
+  <button class="send" id="sendBtn" disabled>أرسل الطلب عبر واتساب</button>
+  <p class="note">الدفع والتأكيد عند المطعم.</p>
  </div>
-</div></section>
+</section>
 
-<section id="menu"><div class="wrap">
- <div class="kicker">THE MENU</div><h2>من مطبخ باسيليكو</h2>
- <p class="sub">أطباق حقيقية من قائمتنا — إيطالية الأصل بلمسات عُمانية وبحرية. الأسعار للشخص عادة بين 4 و14 ريالًا، ويؤكّدها المطعم عند الطلب.</p>
- <div class="filters" id="filters"></div><div class="dishes" id="dishes"></div>
-</div></section>
-
-<section id="story" style="background:var(--bg2)"><div class="wrap story">
- <div>
-  <div class="kicker">OUR STORY</div><h2>كل طبق له حكاية</h2>
-  <p class="sub">في باسيليكو التجربة تبدأ من المكان: إضاءة دافئة، جلسات راقية، ونكهات تجمع إيطاليا وعُمان والبحر — من شوربة المأكولات البحرية إلى الشواء العُماني، ومن البيتزا الذهبية إلى التيراميسو.</p>
-  <div class="stats">
-   <div><b>4.6★</b><span>تقييم Google</span></div>
-   <div><b>10K</b><span>متابع إنستغرام</span></div>
-   <div><b>16 ساعة</b><span>مفتوح كل يوم</span></div>
-  </div>
- </div>
- <div class="imgs">
-  <div class="crop" style="background-image:url('https://img02.restaurantguru.com/c47c-The-Basilico-Restaurant-mtam-basylykw-Muscat-interior.jpg');background-size:200% 230%;background-position:0 100%" role="img" aria-label="جلسات باسيليكو"></div>
-  <div class="crop tl" style="background-image:url('https://img02.restaurantguru.com/c6f4-The-Basilico-Restaurant-mtam-basylykw-Muscat-food.jpg')" role="img" aria-label="طبق سالمون باسيليكو"></div>
-  <div class="crop bl" style="background-image:url('https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg')" role="img" aria-label="حلوى باسيليكو"></div>
- </div>
-</div></section>
-
-<section id="visit"><div class="wrap">
- <div class="kicker">RESERVE &amp; VISIT</div><h2>احجز طاولتك على البحر</h2>
- <div class="v-grid">
+<section id="reserve">
+ <h2>الحجز والزيارة</h2>
+ <div class="visit">
   <form id="resForm">
-   <label>الاسم<input required id="rName" placeholder="اسمك الكريم" autocomplete="name"></label>
+   <label>الاسم<input required id="rName" autocomplete="name" placeholder="اسمك"></label>
    <div class="row2">
-    <label>عدد الأشخاص<select id="rGuests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
-    <label>المناسبة<select id="rOcc"><option>عشاء عادي</option><option>عيد ميلاد</option><option>ذكرى زواج</option><option>اجتماع عمل</option><option>لمة عائلية</option></select></label>
+    <label>عدد الأشخاص
+     <select id="rGuests"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
+    <label>المناسبة
+     <select id="rOcc"><option>عشاء</option><option>عيد ميلاد</option><option>ذكرى زواج</option><option>اجتماع عمل</option><option>لمة عائلية</option></select></label>
    </div>
    <div class="row2">
     <label>اليوم<input type="date" required id="rDate"></label>
     <label>الوقت<input type="time" required id="rTime" value="20:00"></label>
    </div>
-   <button class="send" type="submit">أكّد الحجز عبر واتساب</button>
-   <p class="note" style="text-align:start">يصل طلبك مباشرة إلى فريق باسيليكو لتأكيد الطاولة.</p>
+   <button class="send" type="submit">اطلب الحجز عبر واتساب</button>
+   <p class="note">الحجز يتأكد برد المطعم.</p>
   </form>
-  <div class="info-card">
+  <div class="info">
    <div><b>العنوان</b>جوهرة الشاطئ، شارع الشاطئ، شاطئ القرم، مسقط</div>
    <div><b>ساعات العمل</b>يوميًا من 8 صباحًا حتى 12 منتصف الليل</div>
    <div><b>الهاتف / واتساب</b><a href="tel:+96890909174" dir="ltr">+968 9090 9174</a></div>
    <div><b>إنستغرام</b><a href="https://www.instagram.com/basilico_restaurant.om/" target="_blank" rel="noopener" dir="ltr">@basilico_restaurant.om</a></div>
-   <div><b>التوصيل</b>متاح عبر طلبات — <a href="https://www.talabat.com/oman/the-basilico-restaurant" target="_blank" rel="noopener">اطلب من هنا</a></div>
-   <a class="maplink" href="https://www.google.com/maps/dir/?api=1&amp;destination=23.61569850,58.46293140" target="_blank" rel="noopener">الاتجاهات في خرائط Google</a>
+   <div><b>التوصيل</b><a href="https://www.talabat.com/oman/the-basilico-restaurant" target="_blank" rel="noopener">اطلب عبر طلبات</a></div>
+   <div><b>الموقع</b><a href="https://www.google.com/maps/dir/?api=1&amp;destination=23.61569850,58.46293140" target="_blank" rel="noopener">الاتجاهات في خرائط Google</a></div>
   </div>
  </div>
-</div></section>
+</section>
+
+</main>
 
 <footer>
- <span class="latin">BASILICO</span>
  <span>مطعم باسيليكو · شاطئ القرم، مسقط</span>
  <span dir="ltr">+968 9090 9174</span>
 </footer>
-<div class="cartbar" id="cartbar"><div><b id="cartbarTxt"></b><span>اضغط الإرسال لإتمام الطلب عبر واتساب</span></div><button id="cartbarSend" type="button">أرسل الطلب</button></div>
-<div class="toast" id="toast"></div>
+
+<div class="cartbar" id="cartbar">
+ <span id="cartbarTxt"></span>
+ <button id="cartbarSend" type="button">أرسل الطلب</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
 const WA='96890909174';
 const $=s=>document.querySelector(s);
 
-/* open now (Muscat) */
-(function(){
- const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Muscat'}).format(new Date());
- const open=h>=8;
- $('#openDot').classList.toggle('closed',!open);
- $('#openTxt').textContent=open?'مفتوح الآن':'مغلق الآن';
-})();
-
-/* ============ unified cart: builder + menu share ONE cart with quantities ============ */
-const cart=new Map();           // name -> qty
-const builderPick={0:null,2:null}; // single-choice steps: currently picked name
-const builderSides=new Set();   // multi-choice step 1
-function cartCount(){let n=0;cart.forEach(q=>n+=q);return n;}
-function addToCart(name,delta=1){
- const q=(cart.get(name)||0)+delta;
- if(q<=0)cart.delete(name);else cart.set(name,q);
- render();
-}
-function setSingle(step,name){
- const prev=builderPick[step];
- if(prev===name){builderPick[step]=null;addToCart(name,-1);return;}
- if(prev)addToCart(prev,-1);
- builderPick[step]=name;addToCart(name,1);
-}
-function toggleSide(name){
- if(builderSides.has(name)){builderSides.delete(name);addToCart(name,-1);}
- else{builderSides.add(name);addToCart(name,1);toast('أُضيف إلى الصحن: '+name);}
-}
-
-/* ============ plate components: each choice = a visual layer on the plate ============ */
-const ART={
- 'ستيك ريب آي مشوي':{slot:'slot-main',cls:'steak',n:3},
- 'سيرف آند تيرف (لحم وروبيان)':{slot:'slot-main',cls:'steak shrimp',n:3,extra:'shrimp'},
- 'سالمون مشوي':{slot:'slot-main',cls:'salmon',n:1},
- 'دجاج بولو إنفولتينو':{slot:'slot-main',cls:'chicken',n:2},
- 'شواء لحم عُماني':{slot:'slot-main',cls:'mound',n:1},
- 'برياني دجاج':{slot:'slot-main',cls:'rice',n:1},
- 'بطاطس مهروسة كريمية':{slot:'slot-s1',cls:'mash',n:1},
- 'خضار مشكّلة على البخار':{slot:'slot-s2',cls:'veg',n:5},
- 'بطاطس مقلية':{slot:'slot-s3',cls:'fries',n:4},
- 'أرز أبيض':{slot:'slot-s4',cls:'rice',n:1},
- 'سلطة جرجير وفيتا':{slot:'slot-s5',cls:'salad',n:3},
- 'شوربة مأكولات بحرية':{slot:'slot-soup',cls:'bowl',n:1},
- 'تيراميسو':{slot:'slot-dessert',cls:'saucer tira',n:2},
-};
-const plate=$('#plate'),compEls={};
-Object.entries(ART).forEach(([name,a])=>{
- const d=document.createElement('div');
- d.className='comp '+a.slot;
- let inner='';
- if(a.extra){inner=`<div class="art steak"><i></i><i></i><i></i></div><div class="art shrimp" style="position:absolute;inset:0"><i></i><i></i></div>`;}
- else inner=`<div class="art ${a.cls}">${'<i></i>'.repeat(a.n)}</div>`;
- d.innerHTML=inner;
- plate.appendChild(d);compEls[name]=d;
-});
-function renderPlate(){
- let any=false;
- Object.keys(ART).forEach(name=>{
-  const on=cart.has(name);if(on)any=true;
-  compEls[name].classList.toggle('show',on);
- });
- $('#emptyPlate').style.display=any?'none':'grid';
-}
-
-/* ============ builder steps ============ */
-const STEPS=[
- {title:'اختر البروتين',hint:'واحد فقط — قلب الصحن',multi:false,items:['ستيك ريب آي مشوي','سيرف آند تيرف (لحم وروبيان)','سالمون مشوي','دجاج بولو إنفولتينو','شواء لحم عُماني','برياني دجاج']},
- {title:'أضف الجوانب',hint:'اختر ما تشاء — تتوزع حول البروتين',multi:true,items:['بطاطس مهروسة كريمية','خضار مشكّلة على البخار','بطاطس مقلية','أرز أبيض','سلطة جرجير وفيتا','شوربة مأكولات بحرية']},
- {title:'اختمها بحلوى',hint:'تُقدَّم بجانب الصحن',multi:false,items:['تيراميسو','بدون حلوى اليوم']},
+const MENU=[
+ {n:'أرانشيني الترافل',c:'مقبلات',img:'https://img02.restaurantguru.com/c7d4-The-Basilico-Restaurant-mtam-basylykw-Muscat-dishes.jpg',pos:'c3 r',d:'كرات أرز بالترافل على بطاطس مهروسة.'},
+ {n:'بوراتا بالطماطم والبيستو',c:'مقبلات',img:'https://img02.restaurantguru.com/c9bc-The-Basilico-Restaurant-mtam-basylykw-Muscat-design.jpg',pos:'tl',bgp:'0 30%',d:'بوراتا مع طماطم وبيستو ريحان.'},
+ {n:'سلطة مانزو باسيليكو',c:'مقبلات',img:'https://img02.restaurantguru.com/c6e9-The-Basilico-Restaurant-mtam-basylykw-interior.jpg',pos:'tr',bgp:'100% 38%',d:'شرائح لحم مع بيستو وخضار.'},
+ {n:'شوربة مأكولات بحرية',c:'شوربات',img:'https://talabat.dhmedia.io/image/talabat/Menuitems/Mix_sea_food_soup638986120983480145.jpg',pos:'single',d:'الأكثر طلبًا عندنا.'},
+ {n:'شوربة الجزر الكريمية',c:'شوربات',img:'https://img02.restaurantguru.com/cd4d-The-Basilico-Restaurant-mtam-basylykw-Muscat-meals.jpg',pos:'c3 m',d:'مع كروتون بارميزان وزيت زيتون.'},
+ {n:'ستيك ريب آي مشوي',c:'أطباق رئيسية',img:'https://talabat.dhmedia.io/image/talabat/Menuitems/Top_up_shuwa638986120984583790.jpg',pos:'single',d:'مع خضار وبطاطس وصوص أعشاب.'},
+ {n:'سيرف آند تيرف (لحم وروبيان)',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c6f4-The-Basilico-Restaurant-mtam-basylykw-Muscat-food.jpg',pos:'tl',d:'تندرلوين وروبيان بالزبدة.'},
+ {n:'سالمون مشوي',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c6f4-The-Basilico-Restaurant-mtam-basylykw-Muscat-food.jpg',pos:'tl',d:'على بولينتا وخضار.'},
+ {n:'شواء لحم عُماني',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c6f4-The-Basilico-Restaurant-mtam-basylykw-Muscat-food.jpg',pos:'bl',d:'موزة لحم فوق أرز متبّل.'},
+ {n:'دجاج بولو إنفولتينو',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c8b3-The-Basilico-Restaurant-mtam-basylykw-Muscat-grilled-salmon.jpg',pos:'tl',bgp:'0 16%',d:'صدر دجاج محشو بالأعشاب.'},
+ {n:'برياني دجاج',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg',pos:'tr',d:'أرز زعفران وبصل مقرمش.'},
+ {n:'ريغاتوني مخبوزة',c:'باستا وبيتزا',img:'https://img02.restaurantguru.com/c7d4-The-Basilico-Restaurant-mtam-basylykw-Muscat-dishes.jpg',pos:'c3 r',d:'بجبن ذائب وزيتون وريحان.'},
+ {n:'فيتوتشيني باكانارا',c:'باستا وبيتزا',img:'https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg',pos:'tl',d:'بالروبيان والريحان.'},
+ {n:'بيتزا باسيليكو',c:'باستا وبيتزا',img:'https://img02.restaurantguru.com/c7d4-The-Basilico-Restaurant-mtam-basylykw-Muscat-dishes.jpg',pos:'c3 l',d:'عجينة ذهبية وجبنة ذائبة.'},
+ {n:'تيراميسو',c:'حلويات',img:'https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg',pos:'bl',d:'ماسكاربوني وكاكاو وفراولة.'}
 ];
-const chipEls={};
-STEPS.forEach((st,i)=>{
+
+const STEPS=[
+ {title:'الطبق الرئيسي',multi:false,items:['ستيك ريب آي مشوي','سيرف آند تيرف (لحم وروبيان)','سالمون مشوي','دجاج بولو إنفولتينو','شواء لحم عُماني','برياني دجاج']},
+ {title:'إضافات',multi:true,items:['بطاطس مهروسة','خضار مشكّلة','بطاطس مقلية','أرز أبيض','سلطة جرجير وفيتا','شوربة مأكولات بحرية']},
+ {title:'حلوى',multi:false,items:['تيراميسو','بدون حلوى']}
+];
+
+const cart=new Map(); // name -> qty
+const pick={0:null,2:null};
+
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');
+ clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
+
+function setQty(name,q){
+ if(q<=0)cart.delete(name);else cart.set(name,q);
+ renderTray();syncButtons();
+}
+function addOne(name){setQty(name,(cart.get(name)||0)+1);}
+
+/* builder */
+const stepsEl=$('#steps');
+STEPS.forEach((s,i)=>{
  const d=document.createElement('div');d.className='step';
- d.innerHTML=`<h3><i>${i+1}</i>${st.title} <small>${st.hint}</small></h3><div class="chips"></div>`;
- const box=d.querySelector('.chips');
- st.items.forEach(name=>{
-  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=name;
+ d.innerHTML='<b>'+s.title+'</b>';
+ const box=document.createElement('div');box.className='chips';
+ s.items.forEach(name=>{
+  const b=document.createElement('button');b.type='button';b.className='chip';
+  b.textContent=name;b.dataset.step=i;b.dataset.name=name;
   b.setAttribute('aria-pressed','false');
   b.onclick=()=>{
-   if(name==='بدون حلوى اليوم'){if(builderPick[2])setSingle(2,builderPick[2]);toast('بدون حلوى — تمام');return;}
-   if(st.multi)toggleSide(name);else{setSingle(i,name);if(builderPick[i]===name)toast('على الصحن: '+name);}
+   if(s.multi){
+    cart.has(name)?setQty(name,0):addOne(name);
+   }else{
+    const prev=pick[i];
+    if(prev===name){pick[i]=null;setQty(name,0);}
+    else{
+     if(prev&&cart.has(prev))cart.delete(prev);
+     pick[i]=name;
+     if(name!=='بدون حلوى')cart.set(name,1);
+     renderTray();syncButtons();
+    }
+   }
   };
-  box.appendChild(b);chipEls[name]=b;
+  box.appendChild(b);
  });
- $('#steps').appendChild(d);
+ d.appendChild(box);stepsEl.appendChild(d);
 });
-function syncChips(){
- Object.entries(chipEls).forEach(([name,b])=>{
-  const on=builderPick[0]===name||builderPick[2]===name||builderSides.has(name);
-  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
- });
-}
 
-/* ============ tray / cart UI ============ */
-function render(){
- renderPlate();syncChips();
- const tray=$('#tray');tray.innerHTML='';
- if(!cart.size)tray.innerHTML='<li class="empty">لا شيء بعد — اختر أول مكوّن</li>';
- cart.forEach((qty,name)=>{
-  const li=document.createElement('li');
-  const label=document.createElement('span');label.textContent=name;
-  const q=document.createElement('span');q.className='qty';
-  const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','إنقاص '+name);
-  const num=document.createElement('b');num.textContent=qty;
-  const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','زيادة '+name);
-  minus.onclick=()=>{addToCart(name,-1);if(!cart.has(name))forgetPick(name);};
-  plus.onclick=()=>addToCart(name,1);
-  q.append(minus,num,plus);li.append(label,q);tray.appendChild(li);
- });
- const n=cartCount();
- $('#sendBtn').disabled=!n;
- $('#clearBtn').hidden=!n;
- const cc=$('#cartCount');cc.hidden=!n;cc.textContent=n;
- $('#cartbar').classList.toggle('show',n>0);
- $('#cartbarTxt').textContent=n?`صينيتك فيها ${n} ${n===1?'صنف':'أصناف'}`:'';
-}
-function forgetPick(name){
- if(builderPick[0]===name)builderPick[0]=null;
- if(builderPick[2]===name)builderPick[2]=null;
- builderSides.delete(name);syncChips();
-}
-function sendOrder(){
- if(!cart.size)return;
- const lines=[...cart.entries()].map(([n,q])=>`• ${n}${q>1?' × '+q:''}`).join('\n');
- open(`https://wa.me/${WA}?text=${encodeURIComponent('مرحبًا باسيليكو، أبغى أطلب:\n'+lines+'\nشكرًا لكم.')}`,'_blank');
-}
-$('#sendBtn').onclick=sendOrder;
-$('#cartbarSend').onclick=sendOrder;
-$('#clearBtn').onclick=()=>{cart.clear();builderPick[0]=builderPick[2]=null;builderSides.clear();render();};
-$('#cartBtn').onclick=()=>$('#trayCard').scrollIntoView({behavior:'smooth',block:'center'});
-
-/* ============ menu ============ */
-const MENU=[
- {n:'أرانشيني الترافل',en:'TRUFFLE ARANCINI',c:'مقبلات',img:'https://img02.restaurantguru.com/c7d4-The-Basilico-Restaurant-mtam-basylykw-Muscat-dishes.jpg',pos:'c3 r',d:'كرات أرز ذهبية بالترافل على قاعدة بطاطس مهروسة ناعمة.',b:'توقيع الشيف'},
- {n:'بوراتا بالطماطم والبيستو',en:'BURRATA & PESTO',c:'مقبلات',img:'https://img02.restaurantguru.com/c9bc-The-Basilico-Restaurant-mtam-basylykw-Muscat-design.jpg',pos:'tl',bgp:'0 30%',d:'بوراتا كريمية مع طماطم ناضجة وبيستو الريحان الطازج.'},
- {n:'سلطة مانزو باسيليكو',en:'BASILICO MANZO SALAD',c:'مقبلات',img:'https://img02.restaurantguru.com/c6e9-The-Basilico-Restaurant-mtam-basylykw-interior.jpg',pos:'tr',bgp:'100% 38%',d:'شرائح لحم فاخرة مع بيستو حرفي وخضار منعشة.'},
- {n:'شوربة مأكولات بحرية',en:'MIX SEAFOOD SOUP',c:'شوربات',img:'https://talabat.dhmedia.io/image/talabat/Menuitems/Mix_sea_food_soup638986120983480145.jpg',pos:'single',d:'من الأكثر طلبًا عندنا — نكهة البحر بلمسة إيطالية.',b:'الأكثر طلبًا'},
- {n:'شوربة الجزر الكريمية',en:'VELLUTATA DI CAROTE',c:'شوربات',img:'https://img02.restaurantguru.com/cd4d-The-Basilico-Restaurant-mtam-basylykw-Muscat-meals.jpg',pos:'c3 m',d:'فيلوتاتا جزر دافئة مع كروتون البارميزان وقطرات زيت الزيتون.'},
- {n:'ستيك ريب آي مشوي',en:'MANZO RIBEYE STEAK',c:'أطباق رئيسية',img:'https://talabat.dhmedia.io/image/talabat/Menuitems/Top_up_shuwa638986120984583790.jpg',pos:'single',d:'ريب آي مشوي بعلامات الشواء، خضار على البخار وبطاطس مقلية وصوص أعشاب كريمي.',b:'توقيع الشيف'},
- {n:'سيرف آند تيرف (لحم وروبيان)',en:'SURF AND TURF',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c6f4-The-Basilico-Restaurant-mtam-basylykw-Muscat-food.jpg',pos:'tl',d:'تندرلوين مشوي على اللهب مع روبيان بالزبدة فوق بطاطس مهروسة.'},
- {n:'سالمون مشوي',en:'SALMON GRIGLIA',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c6f4-The-Basilico-Restaurant-mtam-basylykw-Muscat-food.jpg',pos:'tl',d:'فيليه سالمون مشوي على بولينتا وخضار ملوّنة — ألذ من أن يُشارك.'},
- {n:'شواء لحم عُماني',en:'OMANI LAHAM SHUWA',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c6f4-The-Basilico-Restaurant-mtam-basylykw-Muscat-food.jpg',pos:'bl',d:'موزة لحم كاملة فوق أرز متبّل — نكهة عُمانية تقليدية بتقديم فاخر.',b:'الأكثر طلبًا'},
- {n:'دجاج بولو إنفولتينو',en:'POLO INVOLTINO',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c8b3-The-Basilico-Restaurant-mtam-basylykw-Muscat-grilled-salmon.jpg',pos:'tl',bgp:'0 16%',d:'صدر دجاج ملفوف محشو بالأعشاب والخضار الموسمية.'},
- {n:'برياني دجاج',en:'CHICKEN BIRYANI',c:'أطباق رئيسية',img:'https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg',pos:'tr',d:'أرز بالزعفران وبصل مقرمش ودجاج متبّل — غني بالنكهات.'},
- {n:'ريغاتوني مخبوزة',en:'RIGATONI BAKED PASTA',c:'باستا وبيتزا',img:'https://img02.restaurantguru.com/c7d4-The-Basilico-Restaurant-mtam-basylykw-Muscat-dishes.jpg',pos:'c3 r',d:'باستا مخبوزة بجبن ذائب وزيتون وريحان.'},
- {n:'فيتوتشيني باكانارا',en:'FETTUCCINI BACANARRA',c:'باستا وبيتزا',img:'https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg',pos:'tl',d:'فيتوتشيني فاخرة بالروبيان والريحان وقرمشة ذهبية.'},
- {n:'بيتزا باسيليكو',en:'BASILICO PIZZA',c:'باستا وبيتزا',img:'https://img02.restaurantguru.com/c7d4-The-Basilico-Restaurant-mtam-basylykw-Muscat-dishes.jpg',pos:'c3 l',d:'عجينة ذهبية وجبنة ذائبة ونكهات إيطالية — آخر قطعة من نصيبك.'},
- {n:'تيراميسو',en:'TIRAMISU',c:'حلويات',img:'https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg',pos:'bl',d:'طبقات ماسكاربوني كريمية مغطاة بالكاكاو مع فراولة.',b:'خاتمة مثالية'},
-];
+/* menu */
 const cats=['الكل',...new Set(MENU.map(m=>m.c))];
 const filtersEl=$('#filters'),dishesEl=$('#dishes');
 cats.forEach((c,i)=>{
- const b=document.createElement('button');b.type='button';b.className='chip'+(i===0?' on':'');b.textContent=c;
- b.onclick=()=>{filtersEl.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(c);};
+ const b=document.createElement('button');b.type='button';b.textContent=c;
+ if(i===0)b.classList.add('on');
+ b.onclick=()=>{filtersEl.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');draw(c);};
  filtersEl.appendChild(b);
 });
 function draw(cat){
  dishesEl.innerHTML='';
  MENU.filter(m=>cat==='الكل'||m.c===cat).forEach(m=>{
-  const card=document.createElement('article');card.className='dish';
-  card.innerHTML=`<div class="ph crop ${m.pos}" style="background-image:url('${m.img}')${m.bgp?';background-position:'+m.bgp:''}" role="img" aria-label="${m.n}">${m.b?`<span class="badge">${m.b}</span>`:''}</div>
-   <div class="bd"><h3>${m.n}<span>${m.en}</span></h3><p>${m.d}</p>
-   <div class="ft"><span class="price">السعر عند الطلب</span><button type="button" class="add">أضف لصينيتي</button></div></div>`;
-  const btn=card.querySelector('.add');
-  btn.onclick=()=>{
-   /* plate components route through builder logic so two proteins never overlap on the plate */
-   if(STEPS[0].items.includes(m.n)){builderPick[0]===m.n?addToCart(m.n,1):setSingle(0,m.n);}
-   else if(STEPS[1].items.includes(m.n)){builderSides.has(m.n)?addToCart(m.n,1):toggleSide(m.n);}
-   else if(m.n==='تيراميسو'){builderPick[2]===m.n?addToCart(m.n,1):setSingle(2,m.n);}
-   else addToCart(m.n,1);
-   toast('في صينيتك: '+m.n+' × '+cart.get(m.n));
-   btn.textContent='أضف واحدًا آخر +';btn.classList.add('added');
-   setTimeout(()=>{btn.textContent='أضف لصينيتي';btn.classList.remove('added')},2000);
+  const d=document.createElement('article');d.className='dish';
+  const pos=m.bgp?' style="background-position:'+m.bgp+'"':'';
+  d.innerHTML='<div class="ph crop '+m.pos+'"'+pos+' role="img" aria-label="'+m.n+'"></div>'
+   +'<h3>'+m.n+'</h3><p>'+m.d+'</p>'
+   +'<div class="ft"><span class="price">السعر عند الطلب</span>'
+   +'<button type="button" class="add" data-name="'+m.n+'">أضف</button></div>';
+  d.querySelector('.ph').style.backgroundImage="url('"+m.img+"')";
+  d.querySelector('.add').onclick=e=>{
+   const name=m.n;
+   if(STEPS[0].items.includes(name)){ // main dish: replace, don't stack
+    const prev=pick[0];
+    if(prev&&prev!==name)cart.delete(prev);
+    pick[0]=name;cart.set(name,1);renderTray();syncButtons();
+   }else addOne(name);
+   toast('انضاف: '+name);
   };
-  dishesEl.appendChild(card);
+  dishesEl.appendChild(d);
+ });
+ syncButtons();
+}
+draw('الكل');
+
+function syncButtons(){
+ document.querySelectorAll('.chip').forEach(b=>{
+  const i=+b.dataset.step,name=b.dataset.name;
+  const on=STEPS[i].multi?cart.has(name):pick[i]===name;
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+ });
+ document.querySelectorAll('.add').forEach(b=>{
+  const q=cart.get(b.dataset.name)||0;
+  b.classList.toggle('on',q>0);
+  b.textContent=q>0?'انضاف ✓':'أضف';
  });
 }
-draw('الكل');render();
+
+function renderTray(){
+ const tray=$('#tray');tray.innerHTML='';
+ let count=0;
+ if(!cart.size){
+  tray.innerHTML='<li class="empty">طلبك فاضي — اختر طبقًا من فوق</li>';
+ }else{
+  cart.forEach((q,name)=>{
+   count+=q;
+   const li=document.createElement('li');
+   li.innerHTML='<span>'+name+'</span><span class="qty">'
+    +'<button type="button" aria-label="إنقاص '+name+'">−</button><b>'+q+'</b>'
+    +'<button type="button" aria-label="زيادة '+name+'">+</button></span>';
+   const[minus,plus]=li.querySelectorAll('button');
+   minus.onclick=()=>{setQty(name,q-1);
+    if(pick[0]===name&&q-1<=0)pick[0]=null;
+    if(pick[2]===name&&q-1<=0)pick[2]=null;syncButtons();};
+   plus.onclick=()=>setQty(name,q+1);
+   tray.appendChild(li);
+  });
+ }
+ $('#sendBtn').disabled=!cart.size;
+ const bar=$('#cartbar');
+ bar.classList.toggle('show',cart.size>0);
+ $('#cartbarTxt').textContent=count+' صنف في طلبك';
+}
+
+function sendOrder(){
+ if(!cart.size)return;
+ const lines=[...cart].map(([n,q])=>'- '+n+(q>1?' ×'+q:'')).join('\n');
+ const url='https://wa.me/'+WA+'?text='+encodeURIComponent(
+  'مرحبًا باسيليكو، أبغى أطلب:\n'+lines+'\nشكرًا لكم.');
+ const w=open(url,'_blank');
+ if(!w)toast('اسمح بالنوافذ المنبثقة لإرسال الطلب');
+}
+$('#sendBtn').onclick=sendOrder;
+$('#cartbarSend').onclick=sendOrder;
+renderTray();
 
 /* reservation */
-$('#rDate').min=new Date().toISOString().slice(0,10);
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Muscat'}).format(new Date());
+$('#rDate').min=today;
 $('#resForm').onsubmit=e=>{
  e.preventDefault();
- const msg=`مرحبًا باسيليكو، أبغى أحجز طاولة.\nالاسم: ${$('#rName').value}\nالأشخاص: ${$('#rGuests').value}\nاليوم: ${$('#rDate').value} — الوقت: ${$('#rTime').value}\nالمناسبة: ${$('#rOcc').value}`;
- open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+ const msg='مرحبًا باسيليكو، أبغى أحجز طاولة:\n'
+  +'الاسم: '+$('#rName').value+'\n'
+  +'عدد الأشخاص: '+$('#rGuests').value+'\n'
+  +'المناسبة: '+$('#rOcc').value+'\n'
+  +'اليوم: '+$('#rDate').value+'\n'
+  +'الوقت: '+$('#rTime').value;
+ const w=open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+ if(!w)toast('اسمح بالنوافذ المنبثقة لإرسال الحجز');
 };
-let toastT;
-function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2400);}
 </script>
 </body>
 </html>
