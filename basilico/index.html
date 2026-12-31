@@ -13,15 +13,15 @@
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--cream);font-family:var(--sans);overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font-family:var(--sans);cursor:pointer}
-header{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px clamp(16px,4vw,44px);background:rgba(7,35,26,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+header{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px clamp(16px,4vw,44px);background:rgba(246,239,225,.92);color:#0b2e21;border-bottom:1px solid rgba(160,124,62,.35);backdrop-filter:blur(12px)}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--brass)}
-.brand b{font-family:var(--latin);font-weight:400;letter-spacing:.32em;font-size:1rem}.brand small{display:block;font-size:.66rem;color:var(--brass2);letter-spacing:0}
-nav{display:flex;gap:24px;font-size:.92rem}nav a{opacity:.85}nav a:hover{opacity:1;color:var(--brass2)}
+.brand b{font-family:var(--latin);font-weight:400;letter-spacing:.32em;font-size:1rem}.brand small{display:block;font-size:.66rem;color:#8a6a33;letter-spacing:0}
+nav{display:flex;gap:24px;font-size:.92rem}nav a{opacity:.85}nav a:hover{opacity:1;color:#8a6a33}
 .head-actions{display:flex;gap:10px;align-items:center}
-.cart-btn{position:relative;border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:999px;padding:9px 16px;font-size:.9rem}
+.cart-btn{position:relative;border:1px solid rgba(11,46,33,.4);background:transparent;color:#0b2e21;border-radius:999px;padding:9px 16px;font-size:.9rem}
 .cart-count{position:absolute;top:-7px;inset-inline-start:-7px;background:var(--brass);color:var(--bg);font-weight:700;font-size:.72rem;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
-.reserve-btn{border:1px solid var(--brass);color:var(--brass2);padding:9px 18px;border-radius:999px;font-size:.9rem;white-space:nowrap}
-.reserve-btn:hover{background:var(--brass);color:var(--bg)}
+.reserve-btn{border:1px solid #0b2e21;background:#0b2e21;color:#f3ead8;padding:9px 18px;border-radius:999px;font-size:.9rem;white-space:nowrap}
+.reserve-btn:hover{background:var(--brass);border-color:var(--brass);color:#0b2e21}
 @media(max-width:860px){nav{display:none}.brand small{display:none}}
 [hidden]{display:none!important}
 @media(max-width:560px){.reserve-btn{display:none}.brand b{font-size:.86rem;letter-spacing:.22em}.hero-cta .btn{flex:1;text-align:center;padding:13px 10px}.cartbar button{white-space:nowrap;padding:13px 16px}}
@@ -30,27 +30,47 @@ nav{display:flex;gap:24px;font-size:.92rem}nav a{opacity:.85}nav a:hover{opacity
 .crop.tl{background-position:0 0}.crop.tr{background-position:100% 0}.crop.bl{background-position:0 100%}.crop.br{background-position:100% 100%}
 .crop.c3{background-size:300% auto}.crop.c3.l{background-position:0 0}.crop.c3.m{background-position:50% 0}.crop.c3.r{background-position:100% 0}
 .crop.single{background-size:cover;background-position:center}
-/* hero: editorial split, text never sits on a busy photo */
-.hero{padding:128px clamp(16px,4vw,44px) 54px;background:radial-gradient(900px 520px at 12% -10%,rgba(20,90,64,.65),transparent),var(--bg)}
-.hero-grid{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,5vw,64px);align-items:center}
-.tag{font-family:var(--latin);letter-spacing:.48em;color:var(--brass);font-size:.76rem;margin-bottom:16px}
-.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.7rem,6.4vw,5rem);line-height:1.18}
-.hero h1 em{font-style:normal;color:var(--brass2)}
-.lead{margin-top:18px;font-weight:300;font-size:clamp(1rem,1.6vw,1.16rem);line-height:1.95;color:#e7dcc4;max-width:50ch}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{padding:14px 28px;border-radius:999px;font-weight:600;border:1px solid var(--brass);font-size:1rem}
-.btn.gold{background:var(--brass);color:var(--bg)}.btn.gold:hover{background:var(--brass2)}
-.btn.ghost{color:var(--cream)}.btn.ghost:hover{color:var(--brass2)}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
-.hero-meta b{color:var(--cream)}
-.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;margin-inline-end:6px}
-.dot.closed{background:#f87171}
-.hero-media{position:relative}
-.hero-img{aspect-ratio:3/2.35;border-radius:190px 190px 22px 22px;border:1px solid var(--line);box-shadow:0 34px 70px rgba(0,0,0,.5)}
-.hero-card{position:absolute;bottom:-22px;inset-inline-start:-14px;background:rgba(7,35,26,.96);border:1px solid var(--line);border-radius:16px;padding:13px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.hero-card b{font-family:var(--serif);font-size:1.5rem;color:var(--brass2);line-height:1}
-.hero-card span{font-size:.8rem;color:var(--muted);line-height:1.6}
-@media(max-width:900px){.hero{padding-top:104px}.hero-grid{grid-template-columns:1fr}.hero-img{aspect-ratio:3/2}.hero-card{inset-inline-start:10px;bottom:-18px}}
+/* hero v3: ivory editorial luxury — light, spacious, image in first viewport */
+.hero{position:relative;padding:118px clamp(16px,4vw,44px) 64px;color:#0b2e21;background:radial-gradient(760px 460px at 88% -8%,rgba(201,163,92,.28),transparent 62%),radial-gradient(640px 520px at -10% 108%,rgba(20,90,64,.14),transparent 60%),linear-gradient(180deg,#f7f0df,#f1e7d0)}
+.hero::before{content:"";position:absolute;inset:86px 14px 14px;border:1px solid rgba(160,124,62,.4);border-radius:26px;pointer-events:none}
+.hero-grid{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(30px,5vw,68px);align-items:center}
+.tag{display:flex;align-items:center;gap:14px;font-family:var(--latin);letter-spacing:.42em;color:#8a6a33;font-size:.72rem;margin-bottom:20px}
+.tag::after{content:"";height:1px;flex:0 0 54px;background:linear-gradient(90deg,#c9a35c,transparent)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.9rem,5.6vw,4.6rem);line-height:1.22;color:#0b2e21}
+.hero h1 em{font-style:normal;color:#a07c3e;box-shadow:inset 0 -.14em 0 rgba(201,163,92,.35)}
+.lead{margin-top:16px;font-weight:400;font-size:clamp(1rem,1.5vw,1.12rem);line-height:1.9;color:#43584c;max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{padding:14px 30px;border-radius:999px;font-weight:600;border:1px solid #0b2e21;font-size:1rem;transition:.25s}
+.btn.gold{background:#0b2e21;color:#f3ead8;box-shadow:0 14px 30px rgba(11,46,33,.28)}
+.btn.gold:hover{background:#14503c;transform:translateY(-2px)}
+.btn.ghost{color:#0b2e21;background:transparent}.btn.ghost:hover{border-color:#a07c3e;color:#8a6a33}
+.hero-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:34px;border-top:1px solid rgba(160,124,62,.45);padding-top:18px}
+.hero-meta>span{padding-inline-end:22px;margin-inline-end:22px;border-inline-end:1px solid rgba(160,124,62,.4);font-size:.8rem;color:#6b7d70;line-height:1.7}
+.hero-meta>span:last-child{border-inline-end:none;margin-inline-end:0;padding-inline-end:0}
+.hero-meta b{display:block;white-space:nowrap;font-family:var(--serif);font-size:1.18rem;color:#0b2e21;line-height:1.35}
+.dot{width:8px;height:8px;border-radius:50%;background:#1faa55;display:inline-block;margin-inline-end:6px}
+.dot.closed{background:#d96b62}
+.hero-media{position:relative;padding:14px;border:1px solid rgba(160,124,62,.55);border-radius:230px 230px 26px 26px;background:rgba(255,252,244,.55)}
+.hero-img{aspect-ratio:3/3.15;border-radius:218px 218px 18px 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.hero-dish{background-size:290% auto;background-position:16% 0;position:absolute;bottom:34px;inset-inline-start:-34px;width:148px;height:148px;border-radius:50%;border:5px solid #f7f0df;box-shadow:0 22px 44px rgba(11,46,33,.35)}
+.hero-card{position:absolute;bottom:-20px;inset-inline-end:26px;background:#0b2e21;color:#f3ead8;border:1px solid rgba(201,163,92,.6);border-radius:16px;padding:12px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 42px rgba(11,46,33,.35)}
+.hero-card b{font-family:var(--serif);font-size:1.55rem;color:var(--brass2);line-height:1}
+.hero-card span{font-size:.78rem;color:#cfdccf;line-height:1.65}
+@media(max-width:900px){
+ .hero{padding:92px 16px 52px}.hero::before{inset:76px 8px 8px;border-radius:20px}
+ .hero-grid{grid-template-columns:1fr;gap:30px}
+ .tag{margin-bottom:12px;font-size:.66rem}
+ .hero h1{font-size:clamp(2.35rem,10.5vw,2.9rem);line-height:1.28}
+ .lead{margin-top:10px;font-size:.98rem;line-height:1.85}
+ .hero-cta{margin-top:20px}.hero-cta .btn{flex:1;text-align:center;padding:14px 10px}
+ .hero-meta{margin-top:24px;padding-top:14px;grid-template-columns:repeat(3,1fr)}
+ .hero-meta>span{padding-inline-end:10px;margin-inline-end:10px;font-size:.72rem}
+ .hero-meta b{font-size:1.02rem}
+ .hero-media{margin-top:6px;padding:10px;border-radius:190px 190px 22px 22px}
+ .hero-img{aspect-ratio:3/2.5;border-radius:180px 180px 14px 14px}
+ .hero-dish{width:104px;height:104px;bottom:26px;inset-inline-start:-6px;border-width:4px}
+ .hero-card{inset-inline-end:14px;bottom:-18px;padding:10px 16px}
+}
 section{padding:clamp(54px,8vh,92px) clamp(16px,4vw,44px)}
 .wrap{max-width:1220px;margin:0 auto}
 .kicker{font-family:var(--latin);letter-spacing:.45em;color:var(--brass);font-size:.74rem;margin-bottom:12px}
@@ -182,16 +202,17 @@ footer .latin{font-family:var(--latin);letter-spacing:.35em;color:var(--cream)}
  <div>
   <div class="tag">BASILICO · SHATI AL QURM</div>
   <h1>إيطاليا على مائدتك،<br>والبحر <em>أمامك</em></h1>
-  <p class="lead">مطعم إيطالي راقٍ على شاطئ القرم في مسقط: باستا طازجة، ستيك مشوي، ومأكولات بحرية — في أجواء مخملية هادئة. ابنِ طبقك مكوّنًا مكوّنًا وشاهده يتشكّل على الصحن.</p>
+  <p class="lead">باستا طازجة وستيك مشوي ومأكولات بحرية على شاطئ القرم — اختر مكوّنات طبقك وشاهده يتشكّل أمامك.</p>
   <div class="hero-cta"><a class="btn gold" href="#builder">ابنِ طبقك الآن</a><a class="btn ghost" href="#menu">تصفّح القائمة</a></div>
   <div class="hero-meta">
-   <span><span class="dot" id="openDot"></span><b id="openTxt">…</b></span>
-   <span>تقييم Google <b>4.6 ★</b></span><span>شاطئ القرم، <b>مسقط</b></span>
-   <span>يوميًا <b>8 صباحًا – 12 منتصف الليل</b></span>
+   <span><b>4.6 ★</b>تقييم Google</span>
+   <span><b>شاطئ القرم</b>مسقط</span>
+   <span><b><span class="dot" id="openDot"></span><span id="openTxt">…</span></b>يوميًا 8 صباحًا – 12 ليلًا</span>
   </div>
  </div>
  <div class="hero-media">
-  <div class="hero-img crop tl" style="background-image:url('https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg')" role="img" aria-label="باستا باسيليكو الطازجة"></div>
+  <div class="hero-img crop tl" style="background-image:url('https://img02.restaurantguru.com/c6e9-The-Basilico-Restaurant-mtam-basylykw-interior.jpg');background-position:0 13%" role="img" aria-label="أجواء مطعم باسيليكو على شاطئ القرم"></div>
+  <div class="hero-dish crop tl" style="background-image:url('https://img02.restaurantguru.com/c65c-The-Basilico-Restaurant-mtam-basylykw-Muscat-spaghetti-carbonara.jpg')" role="img" aria-label="باستا باسيليكو الطازجة"></div>
   <div class="hero-card"><b>4.6★</b><span>تقييم زوّار Google<br>أجواء راقية على البحر</span></div>
  </div>
 </div></div>
@@ -281,7 +302,7 @@ const $=s=>document.querySelector(s);
  const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Muscat'}).format(new Date());
  const open=h>=8;
  $('#openDot').classList.toggle('closed',!open);
- $('#openTxt').textContent=open?'مفتوح الآن — حتى 12 منتصف الليل':'مغلق الآن — يفتح 8 صباحًا';
+ $('#openTxt').textContent=open?'مفتوح الآن':'مغلق الآن';
 })();
 
 /* ============ unified cart: builder + menu share ONE cart with quantities ============ */
